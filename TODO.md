@@ -30,6 +30,10 @@ Active, uncompleted items only. Shipped milestones are tracked in [`CHANGELOG.md
 - [x] **Browser-level smoke & E2E matrix:** Covered automated checks for clipboard copy, Web Crypto SHA-256, Base64/URL/JWT encoding, responsive 390px overflow, WCAG 2.1 AA axe audits, offline starter pack PWA, `#state=` permalinks, `/embed/[slug]`, and real file download bytes (remaining niche edge cases: Regex worker timeout recovery in live browser).
 - [ ] **Station architecture cleanup:** Continue replacing any legacy workbench paths with typed station-specific handlers (`lib/engine/`) and add station-level examples/related-tool links where sparse.
 
+## Companion Product Follow-up
+
+- [ ] Verify the Speed product, About, and privacy links on the production custom domain after its deployment and DNS configuration are complete.
+
 ## Future Product Candidates (When Explicitly Scoped)
 
 - [ ] Expand Productivity / Business tools if prioritized (e.g., `quote-generator`, `receipt-generator`, `timesheet-calculator`) and expand connected workflow source formats based on user feedback.

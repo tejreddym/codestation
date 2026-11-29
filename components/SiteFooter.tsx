@@ -56,6 +56,7 @@ export default function SiteFooter() {
         </div>
         <nav aria-label="Footer">
           <Link href="/about">About</Link>
+          <a href="https://speed.codestation.in/?auto=0">Code Station Speed</a>
           <Link href="/compare">Compare</Link>
           <Link href="/docs">Docs</Link>
           <Link href="/pro">Pro</Link>

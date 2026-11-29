@@ -11,6 +11,20 @@ Code Station is a browser-first developer toolbox featuring **383 utilities (380
 - **WebMCP Native Integration:** Supported tools expose the browser-native `document.modelContext` protocol so AI browser agents can discover and execute utilities directly on the page.
 - **Local MCP Server (`codestation-mcp` v1.2.1):** Connect local developer utilities directly to Claude Desktop, Cursor, and MCP-compatible agents (`npx codestation-mcp`).
 
+## Code Station Speed
+
+[Code Station Speed](https://speed.codestation.in/?auto=0) is a separate companion
+product for measuring internet download/upload speed, latency, jitter, packet
+loss, bufferbloat, and connection stability. It includes local history,
+JSON/CSV exports, one themed summary PNG, and self-contained summary links.
+Tests transfer generated data to and from a Cloudflare edge and use bandwidth.
+The link above opens without automatic testing; normal homepage visits start a
+Standard test. Read its [About](https://speed.codestation.in/about) and
+[Privacy](https://speed.codestation.in/privacy) pages for details.
+
+Speed is maintained in a separate private repository and has its own proprietary
+license. This repository's license and registered tool/station counts are unchanged.
+
 ## Visual Overview
 
 | Light Mode | Dark Mode |

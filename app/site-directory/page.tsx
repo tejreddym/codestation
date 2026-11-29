@@ -17,6 +17,10 @@ export default function SiteDirectoryPage() {
           <li key={href}><Link href={href}>{name}</Link></li>
         ))}
       </ul>
+      <h2>Companion products</h2>
+      <ul className={informationalStyles.directory}>
+        <li><a href="https://speed.codestation.in/?auto=0">Code Station Speed</a><small>Internet speed, latency, bufferbloat, and stability testing</small></li>
+      </ul>
       <h2>Stations</h2>
       <ul className={informationalStyles.directory}>
         {stationRoutes.map((station) => (

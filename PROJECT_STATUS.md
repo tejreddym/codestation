@@ -2,6 +2,13 @@
 
 **Updated:** 2026-11-27 · **Baseline:** **383 browser tools** across **30 stations** · **Companion MCP:** `codestation-mcp` v1.2.1
 
+## Companion Product Discovery — 2026-11-29
+
+The About page describes Code Station Speed and links to its product and privacy
+pages. Footer and site-directory links open Speed with `?auto=0` so navigation
+does not immediately run a bandwidth test. Speed is a separate product, outside
+the toolbox's station counts and browser-native tool contracts.
+
 ## Implemented Platform Summary
 
 - **Browser-First Toolbox (`codestation.in`):** Next.js 15 App Router, React 19, strict TypeScript, deployed to Cloudflare Workers via `@opennextjs/cloudflare`.

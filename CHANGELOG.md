@@ -1,5 +1,12 @@
 # Changelog
 
+## Code Station Speed Discovery — 2026-11-29
+
+- Added the companion internet speed test to the About page, footer, and site directory.
+- Described generated network transfers, automatic testing, local history, summary sharing, JSON/CSV exports, and measurement limits.
+- Discovery links use `?auto=0`. Added product documentation without changing toolbox station/tool counts or licensing.
+- Validation: typecheck, lint, unit/component suite, production build, UI audit, and MCP docs drift check passed. Eight Chromium checks covered About/directory pages at 390/1440px in both themes, correct links, no overflow, no WCAG A/AA findings, and no page errors. Existing CSS build warnings and UI audit advisories remain.
+
 ## Repository Governance, ESLint 9 & Build Hygiene — 2026-11-27
 
 - **Open-source trust & GitHub workflows:** Added root `LICENSE` (MIT, Tej Reddy 2026), `SECURITY.md`, `CONTRIBUTING.md`, `.github/dependabot.yml`, `.github/ISSUE_TEMPLATE/{bug_report,tool_request}.yml`, and `.github/pull_request_template.md`; updated `README.md` with badges, homepage light/dark screenshots, and synchronized tool/station counts (`383` tools across `30` stations, `codestation-mcp` v1.2.1).
