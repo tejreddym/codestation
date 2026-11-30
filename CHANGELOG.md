@@ -1,5 +1,10 @@
 # Changelog
 
+## Retry-prone CI cases — 2026-11-30
+
+- Scoped home file discovery to the main region so a previously mounted palette cannot create ambiguous selectors. Tokenizer checks now wait for the initial worker result before editing. The shared-redaction check confirms app interactivity before setting native input.
+- Both affected suites passed twice with four workers and zero retries: **54 browser cases**. Assertions and timeouts are unchanged. These are the four retry-only cases observed in the otherwise successful `46452083429` run.
+
 ## Playwright CI Recovery — 2026-11-30
 
 - Investigated both failed Chromium jobs from run `46395133980`: Linux docs search overflow at 310px, three stale command-palette selectors and flaky early batch/paste interactions. The dependency audit, unit verification and cross-browser media job passed in that run.

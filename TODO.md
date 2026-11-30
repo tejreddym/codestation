@@ -1,5 +1,9 @@
 # TODO
 
+- [x] Stabilize the four remaining retry-only cases; affected suites passed twice (54 cases) with zero retries.
+- [ ] Expand reviewed redaction to logs/.env after CI verification.
+
+
 
 ## Playwright CI recovery — 2026-11-30
 

@@ -5,7 +5,7 @@ import { zipSync, strToU8 } from "fflate";
 async function fits(page: Page) { expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true); }
 async function upload(page: Page, name: string, buffer: Buffer, mimeType = "application/octet-stream") {
   await page.goto("/");
-  const detector = page.locator(".local-file-discovery"); await detector.locator("summary").click();
+  const detector = page.getByRole("main").locator(".local-file-discovery"); await detector.locator("summary").click();
   await detector.locator('input[type="file"]').setInputFiles({ name, mimeType, buffer });
   await expect(detector.getByText("Checking this file locally…")).toBeHidden();
   return detector;
@@ -29,8 +29,9 @@ for (const width of [310, 768, 1440]) {
       await page.goto("/tools/json-minifier"); await page.getByText("Save to collection", { exact: true }).click(); await page.locator(".collection-picker select").selectOption(stored[0].id); await page.getByRole("button", { name: "Save tool", exact: true }).click(); await expect(page.getByText("Tool saved to collection.")).toBeVisible();
     });
     test("exact tokenizer worker and explicit estimates", async ({ page }) => {
-      await page.goto("/tools/ai-token-counter"); await page.locator("#token-text-input").fill("Hello, world!");
+      await page.goto("/tools/ai-token-counter");
       await expect(page.getByText(/Exact text-token count · o200k_base/)).toBeVisible();
+      await page.locator("#token-text-input").fill("Hello, world!");
       await expect(page.locator('[class*="metricCard"]').filter({ hasText: "Total Tokens" }).locator('[class*="metricValue"]')).toHaveText("4");
       await page.locator("#token-model-select").selectOption("gpt-4"); await expect(page.getByText(/Exact text-token count · cl100k_base/)).toBeVisible();
       await page.locator("#token-model-select").selectOption("claude-3-5"); await expect(page.getByText(/Estimated tokens and approximate segment boundaries/)).toBeVisible(); await fits(page);
