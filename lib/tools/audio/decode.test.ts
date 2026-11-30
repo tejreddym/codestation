@@ -48,7 +48,7 @@ describe("audio decode helpers", () => {
   it("prefers OfflineAudioContext over hardware AudioContext when decoding", async () => {
     const fakeBuffer = { duration: 0.1, sampleRate: 44100 } as AudioBuffer;
     const decodeAudioData = vi.fn().mockResolvedValue(fakeBuffer);
-    const offlineCtor = vi.fn().mockImplementation(() => ({ decodeAudioData }));
+    const offlineCtor = vi.fn().mockImplementation(function () { return { decodeAudioData }; });
     const audioCtor = vi.fn();
 
     Object.defineProperty(window, "OfflineAudioContext", {
@@ -73,7 +73,7 @@ describe("audio decode helpers", () => {
     const fakeBuffer = { duration: 0.1, sampleRate: 44100 } as AudioBuffer;
     const close = vi.fn().mockResolvedValue(undefined);
     const decodeAudioData = vi.fn().mockResolvedValue(fakeBuffer);
-    const audioCtor = vi.fn().mockImplementation(() => ({ decodeAudioData, close }));
+    const audioCtor = vi.fn().mockImplementation(function () { return { decodeAudioData, close }; });
 
     Object.defineProperty(window, "AudioContext", {
       configurable: true,
@@ -91,7 +91,7 @@ describe("audio decode helpers", () => {
   it("closes fallback AudioContext even when decoding rejects", async () => {
     const close = vi.fn().mockResolvedValue(undefined);
     const decodeAudioData = vi.fn().mockRejectedValue(new Error("EncodingError"));
-    const audioCtor = vi.fn().mockImplementation(() => ({ decodeAudioData, close }));
+    const audioCtor = vi.fn().mockImplementation(function () { return { decodeAudioData, close }; });
 
     Object.defineProperty(window, "AudioContext", {
       configurable: true,

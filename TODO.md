@@ -1,6 +1,12 @@
 # TODO
 
 
+## Dependency remediation — 2026-11-30
+
+- [x] Resolve all 13 reported advisory ranges with patched dependencies/overrides; clean npm ci and full audit report zero vulnerabilities.
+- [x] Migrate Vitest 4 JSX and constructor mocks without relaxing assertions; add full-graph moderate+ CI audit.
+- [x] Finish full regression (7,097 passed / 20 skipped), production/OpenNext builds and 42 browser file/workbench checks; prepare the user-authorized source delivery. Remote Dependabot evaluates the pushed lockfile.
+
 ## Workspace superpowers — 2026-11-30
 
 - [x] Prepare the validated source delivery for the user-authorized push to `origin/main`; npm package publication remains separate.

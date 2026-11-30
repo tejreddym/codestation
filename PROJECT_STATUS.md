@@ -1,5 +1,13 @@
 # Project Status
 
+## Dependency Security Remediation — 2026-11-30
+
+- Replaced all vulnerable resolutions associated with the 13 original Dependabot advisories (2 critical / 3 high / 8 moderate). Upgraded OpenNext Cloudflare to 1.20.19 and Vitest to 4.1.12; the latter removes Tinypool. Scoped overrides select PostCSS 8.5.34, minimatch 11.0.9 for affected major ranges, and ExcelJS's CommonJS-compatible uuid 11.1.1.
+- Clean `npm ci` and full `npm audit` report zero known vulnerabilities, including development dependencies. All lockfile entries were compared with each of the 13 original vulnerable-version ranges: zero matches. No advisories were dismissed and no audit exceptions were added.
+- Migrated the test JSX transform to Vite 8's Oxc setting and corrected three Web Audio constructor mocks for Vitest 4. Assertions, skips, timeouts and production behavior are preserved. CI now audits the entire dependency graph at moderate+ severity before verification.
+- Verification passed: **7,097 unit/component tests / 20 existing skips**, **42 Chromium browser tests**, clean install, full npm audit, TypeScript, strict lint, MCP bundle, generated catalog drift and whitespace checks. Next.js production build generated **834 pages / 248 offline assets**, and the OpenNext Worker bundle completed. Browser checks include actual XLSX/PDF/image bytes and handoffs at phone/tablet/desktop widths. UI audit: 0 errors / 29 existing advisories. Existing CSS/autoprefixer and the non-blocking Vite future config-loader warning remain.
+- See [dependency contracts and remediation evidence](docs/DEPENDENCY_SECURITY.md). The user authorized pushing the completed fixes to `origin/main`; no npm package publication or deployment is included. Remote Dependabot re-evaluates the committed lockfile after the push.
+
 ## Source Delivery — 2026-11-30
 
 - This delivery bundles the completed workspace superpowers, connected file/batch workflows, HAR comparison, portable collections, reviewed JSON/CSV redaction, declarative checks and hero-background changes since `4e50f59`.
