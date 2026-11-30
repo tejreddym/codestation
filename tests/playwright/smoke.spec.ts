@@ -51,7 +51,7 @@ test.describe("Code Station production smoke & accessibility suite", () => {
     const trigger = page.getByRole("button", { name: /Open command palette/i });
     await trigger.click();
 
-    const searchInput = page.getByPlaceholder("Search tools, stations, and actions…");
+    const searchInput = page.getByRole("dialog", { name: "Command palette", exact: true }).getByRole("combobox");
     await expect(searchInput).toBeVisible();
     await searchInput.fill("json formatter");
 
@@ -165,7 +165,7 @@ test.describe("Code Station production smoke & accessibility suite", () => {
     const initialTheme = await page.evaluate(() => document.documentElement.dataset.theme || "light");
 
     await page.getByRole("button", { name: /Open command palette/i }).click();
-    const searchInput = page.getByPlaceholder("Search tools, stations, and actions…");
+    const searchInput = page.getByRole("dialog", { name: "Command palette", exact: true }).getByRole("combobox");
     await searchInput.fill("toggle theme");
     await page.getByRole("option", { name: /Toggle theme/i }).click();
 
@@ -414,13 +414,22 @@ test.describe("Code Station production smoke & accessibility suite", () => {
     await expect(paletteDialog).toBeVisible();
     await expectNoSeriousA11yViolations(page, "CommandPalette modal");
 
-    const searchInput = page.getByPlaceholder("Search tools, stations, and actions…");
+    const searchInput = paletteDialog.getByRole("combobox");
     const paletteClose = page.getByRole("button", { name: "Close command palette" });
     await expect(searchInput).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(paletteClose).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(searchInput).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(paletteDialog.locator("summary", { hasText: "Try an example" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    const localFileSummary = paletteDialog.locator("summary", { hasText: "Open a local file" });
+    await expect(localFileSummary).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(paletteClose).toBeFocused();
     await page.keyboard.press("Shift+Tab");
-    await expect(searchInput).toBeFocused();
+    await expect(localFileSummary).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(paletteDialog).toBeHidden();
     await expect(paletteTrigger).toBeFocused();

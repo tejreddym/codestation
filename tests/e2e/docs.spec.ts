@@ -8,6 +8,19 @@ import {
 } from "./helpers";
 
 test.describe("Documentation Repository (/docs) & MCP Catalog Explorer", () => {
+  test("documentation search remains usable at 310px with wider input font metrics", async ({ page }) => {
+    await page.setViewportSize({ width: 310, height: 900 });
+    await page.goto("/docs");
+    await page.addStyleTag({ content: 'input[type="search"] { font-family: monospace !important; font-size: 18px !important; letter-spacing: .8px !important; }' });
+    const search = page.getByRole("searchbox", { name: "Filter documentation topics", exact: true });
+    const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    expect(await fits()).toBe(true);
+    await search.fill("privacy");
+    await expect(search).toHaveValue("privacy"); expect(await fits()).toBe(true);
+    await page.getByRole("button", { name: "Clear", exact: true }).click();
+    await expect(search).toHaveValue(""); expect(await fits()).toBe(true);
+  });
+
   test("renders quickstart IDE tabs, searchable 330+ tool catalog, 0 axe violations, and 0 mobile overflow", async ({
     page,
     context,

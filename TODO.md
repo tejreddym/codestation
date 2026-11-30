@@ -1,6 +1,12 @@
 # TODO
 
 
+## Playwright CI recovery — 2026-11-30
+
+- [x] Inspect both failed job logs and reproduce stale search selectors.
+- [x] Fix Linux-width docs search, linked-recipe file readiness, disclosure focus trapping and native-paste test readiness; add targeted regressions.
+- [x] Complete both local shards with zero retries (127 tests), prepare the verified delivery and retain GitHub checks for the pushed commit.
+
 ## Dependency remediation — 2026-11-30
 
 - [x] Resolve all 13 reported advisory ranges with patched dependencies/overrides; clean npm ci and full audit report zero vulnerabilities.

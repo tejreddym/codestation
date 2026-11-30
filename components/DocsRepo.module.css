@@ -120,6 +120,7 @@
 
 .searchInput {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: 0;
   outline: 0;
@@ -132,6 +133,8 @@
 }
 
 .searchKbd {
+  flex-shrink: 0;
+  white-space: nowrap;
   font: 11px ui-monospace, monospace;
   background: var(--surface);
   border: 1px solid var(--line);

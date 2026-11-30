@@ -5,6 +5,22 @@ const jsonRecipe = { version: 2, source: "json", steps: ["json-formatter", "json
 async function bytes(download: Download) { const stream = await download.createReadStream(); const chunks: Buffer[] = []; for await (const chunk of stream!) chunks.push(Buffer.from(chunk)); return Buffer.concat(chunks); }
 async function fits(page: Page) { expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true); }
 async function pixel(page: Page) { return Buffer.from(await page.evaluate(() => { const canvas = document.createElement("canvas"); canvas.width = 80; canvas.height = 40; const ctx = canvas.getContext("2d")!; ctx.fillStyle = "#d9f975"; ctx.fillRect(0, 0, 80, 40); return canvas.toDataURL("image/png").split(",")[1]; }), "base64"); }
+test("batch file selection waits for linked recipe initialization under delayed hydration", async ({ page }) => {
+  let release!: () => void;
+  const scripts = new Promise<void>(resolve => { release = resolve; });
+  await page.route(/\/_next\/static\/.*\.js(?:\?.*)?$/, async route => { await scripts; await route.continue(); });
+  try {
+    await page.goto(`/workflows#recipe=${encodeURIComponent(JSON.stringify(jsonRecipe))}`, { waitUntil: "commit" });
+    await expect(page.getByText("Preparing workflow file controls…", { exact: true })).toBeVisible();
+    await expect(page.getByLabel("Batch input files", { exact: true })).toHaveCount(0);
+  } finally { release(); }
+  const batch = page.getByRole("region", { name: "Batch workflow execution", exact: true });
+  await batch.getByLabel("Batch input files", { exact: true }).setInputFiles({ name: "ready.json", mimeType: "application/json", buffer: Buffer.from('{"ready":true}') });
+  await expect(batch.getByRole("listitem", { name: "Batch file 1: ready.json", exact: true })).toBeVisible();
+  await batch.getByRole("button", { name: "Run batch", exact: true }).click();
+  await expect(batch.getByText("1 of 1 files succeeded.", { exact: true })).toBeVisible();
+});
+
 for (const width of [310, 768, 1440]) {
   test.describe(`${width}px connected workflows`, () => {
     test.use({ viewport: { width, height: 900 } });

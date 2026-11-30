@@ -58,6 +58,7 @@ const ALL_SOURCES: RecipeSource[] = [
 const CATEGORIES = ['All', 'JSON & Data', 'Text', 'Encoding', 'Markdown', 'Code'] as const;
 
 export default function WorkflowBuilder() {
+  const [initialized, setInitialized] = useState(false);
   const [recipe, setRecipe] = useState<Recipe>(studioPresets[0].recipe);
   const [recipeName, setRecipeName] = useState<string>('My Custom Pipeline');
   const [input, setInput] = useState<string>(studioPresets[0].sample);
@@ -103,6 +104,7 @@ export default function WorkflowBuilder() {
       } catch { setMessage('This recipe link is invalid. No input was loaded.'); }
     };
     loadHash();
+    setInitialized(true);
     window.addEventListener('hashchange', loadHash);
     setSavedRecipes(loadSavedRecipes());
     return () => { window.removeEventListener('hashchange', loadHash); runController.current?.abort(); };
@@ -979,7 +981,7 @@ export default function WorkflowBuilder() {
           </div>
         </details>
       </section>
-      <BatchWorkflowRunner key={JSON.stringify([recipe.source, recipe.steps])} recipe={recipe} onRecipeChange={changeRecipe} />
+      {initialized ? <BatchWorkflowRunner key={JSON.stringify([recipe.source, recipe.steps])} recipe={recipe} onRecipeChange={changeRecipe} /> : <p role="status">Preparing workflow file controls…</p>}
     </div>
   );
 }

@@ -7,6 +7,7 @@ const FOCUSABLE_SELECTOR = [
   "input:not([disabled]):not([type='hidden'])",
   "select:not([disabled])",
   "textarea:not([disabled])",
+  "summary",
   "[tabindex]:not([tabindex='-1'])",
 ].join(", ");
 
@@ -17,13 +18,18 @@ const FOCUSABLE_SELECTOR = [
 export function getFocusableElements(container: HTMLElement | null): HTMLElement[] {
   if (!container) return [];
   const candidates = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+  const closedDetails = Array.from(container.querySelectorAll<HTMLDetailsElement>("details:not([open])"));
   return candidates.filter(
     (el) =>
       !el.hasAttribute("disabled") &&
       el.getAttribute("aria-hidden") !== "true" &&
       el.tabIndex >= 0 &&
       !el.closest("[aria-hidden='true']") &&
-      !el.closest("[inert]")
+      !el.closest("[inert]") &&
+      !el.closest("[hidden]") &&
+      !closedDetails.some(
+        details => details.contains(el) && !details.querySelector(":scope > summary")?.contains(el)
+      )
   );
 }
 

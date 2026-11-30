@@ -1,5 +1,11 @@
 # Changelog
 
+## Playwright CI Recovery — 2026-11-30
+
+- Investigated both failed Chromium jobs from run `46395133980`: Linux docs search overflow at 310px, three stale command-palette selectors and flaky early batch/paste interactions. The dependency audit, unit verification and cross-browser media job passed in that run.
+- Corrected docs search shrinking, accessible smoke selectors, closed-disclosure focus trapping and initial linked-recipe readiness before exposing batch file controls. The synthetic paste check now confirms app interactivity before dispatch. Added deterministic delayed-hydration, wider-font and nested-disclosure regressions without changing retries, worker counts, timeouts or skips.
+- Focused verification: 24 unit/component tests and 5 targeted Chromium tests passed. TypeScript, strict lint, generated catalog drift and production build passed (834 pages / 248 offline assets). UI audit: 0 errors / 29 existing advisories. Both complete local Chromium shards passed with **zero retries: 64 + 63 = 127 tests**. This includes all 437 routes at 310/768/1440px, all 30 stations and the full smoke/accessibility suite. The verified fixes are prepared for the user-authorized push; GitHub checks verify the resulting commit; see [recovery details](docs/CI_PLAYWRIGHT_RECOVERY.md).
+
 ## Dependency Security Remediation — 2026-11-30
 
 - Replaced all vulnerable resolutions associated with the 13 original Dependabot advisories (2 critical / 3 high / 8 moderate). Upgraded OpenNext Cloudflare to 1.20.19 and Vitest to 4.1.12; the latter removes Tinypool. Scoped overrides select PostCSS 8.5.34, minimatch 11.0.9 for affected major ranges, and ExcelJS's CommonJS-compatible uuid 11.1.1.
