@@ -1,4 +1,6 @@
 
+import { searchAliases } from "@/config/search-aliases";
+
 /** Normalize user-entered search text without changing the metadata itself. */
 export function normalizeToolSearch(value: string): string {
   return value.trim().replace(/\s+/g, " ").toLowerCase();
@@ -37,11 +39,13 @@ export function searchTools<T extends ToolSearchMetadata>(tools: readonly T[], q
   const normalized = normalizeToolSearch(query);
   const best = new Map<string, { tool: T; rank: number; index: number }>();
   const parts = normalized ? normalized.split(" ") : [];
+  const aliases = searchAliases[normalized] ?? [];
 
   tools.forEach((tool, index) => {
     const { name, keywords, description, combined } = getNormalizedTool(tool);
     let rank = 4;
-    if (!normalized) rank = 0;
+    if (aliases.includes(String(tool.id))) rank = -1;
+    else if (!normalized) rank = 0;
     else if (name === normalized) rank = 0;
     else if (name.includes(normalized)) rank = 1;
     else if (keywords.some(keyword => keyword === normalized || keyword.includes(normalized))) rank = 2;

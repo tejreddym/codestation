@@ -1,4 +1,5 @@
 "use client";
+import { useFileHandoff } from "./WorkbenchProvider";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { getSpreadsheetDefinition, type SpreadsheetToolId } from "@/config/spreadsheet-tools";
@@ -27,6 +28,8 @@ type InputError = { message: string; field?: string };
 
 function Station({ definition }: { definition: Definition }) {
   const contract = definition.localContract;
+  const fileHandoffApplied = useRef(false);
+  useFileHandoff(definition.slug, file => { fileHandoffApplied.current = true; if (contract.fields.some(field => field.name === "file")) void chooseFiles("file", [file]); });
   const id = `spreadsheet-${definition.id}`;
   const [values, setValues] = useState<SpreadsheetValues>(() => ({ ...contract.defaults }));
   const [info, setInfo] = useState<SpreadsheetInfo | null>(null);
@@ -66,7 +69,7 @@ function Station({ definition }: { definition: Definition }) {
     if (control) control.focus(); else errorRef.current?.focus();
   }, [error]);
   useEffect(() => {
-    if (!saved) return;
+    if (!saved || fileHandoffApplied.current) return;
     if (saved.value instanceof File && definition.localContract.fields.some(field => field.name === "file") && !info) void chooseFiles("file", [saved.value]);
     if (typeof saved.value === "string" && definition.localContract.fields.some(field => field.name === "source")) setValues(previous => ({ ...previous, source: saved.value }));
   // Source sessions intentionally live above the route boundary and are memory-only.

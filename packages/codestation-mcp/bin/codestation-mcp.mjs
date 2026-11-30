@@ -181,10 +181,10 @@ function formatSource(input4, pretty) {
 function serialize(value, pretty = true, direction) {
   let length2 = 0;
   let work = 0;
-  const append = (text15) => {
-    length2 += text15.length;
+  const append = (text16) => {
+    length2 += text16.length;
     if (length2 > MAX_OUTPUT2) throw new Error("Result exceeds the 8,000,000-character limit. Use a smaller input or narrower query.");
-    return text15;
+    return text16;
   };
   const render = (node, depth) => {
     if (++work > MAX_WORK || depth > MAX_DEPTH * 3) throw new Error("Serialization exceeds the nesting or operation limit.");
@@ -377,26 +377,26 @@ function checkSchema(root, draft) {
       if (draft === "2020-12" && ["additionalItems", "dependencies"].includes(key2)) error(at, "use items / dependentRequired / dependentSchemas in draft 2020-12");
       if (schemaStrings.has(key2)) {
         if (typeof value !== "string") error(at, "expected a string");
-        const text15 = value;
+        const text16 = value;
         if ((key2 === "$id" || key2 === "id") && path7 !== "#") error(at, "nested schema resource IDs are unsupported; use local definitions and fragment references");
         if (key2 === "$id" || key2 === "id") {
           try {
-            new URL(text15, "https://code-station.invalid/");
+            new URL(text16, "https://code-station.invalid/");
           } catch {
             error(at, "invalid schema URI");
           }
         }
         if (key2 === "$schema" && schemaDraft(rule) !== draft) error(at, "mixed schema dialects are unsupported");
-        if (key2 === "pattern") regex(text15, at);
-        if (key2 === "format" && !own(schemaFormats, text15)) error(at, `unsupported format ${JSON.stringify(text15)}`);
+        if (key2 === "pattern") regex(text16, at);
+        if (key2 === "format" && !own(schemaFormats, text16)) error(at, `unsupported format ${JSON.stringify(text16)}`);
         if (key2 === "$anchor") {
-          if (!/^[A-Za-z][A-Za-z0-9._:-]*$/.test(text15) || anchors.has(text15)) error(at, "invalid or duplicate anchor");
-          anchors.set(text15, rule);
+          if (!/^[A-Za-z][A-Za-z0-9._:-]*$/.test(text16) || anchors.has(text16)) error(at, "invalid or duplicate anchor");
+          anchors.set(text16, rule);
         }
         if (key2 === "$ref" || key2 === "$recursiveRef") {
-          if (!text15.startsWith("#")) error(at, "only local fragment references are supported; remote references are never fetched");
-          if (key2 === "$recursiveRef" && text15 !== "#") error(at, "$recursiveRef must be '#'");
-          refs.push({ node: rule, ref: text15, path: at });
+          if (!text16.startsWith("#")) error(at, "only local fragment references are supported; remote references are never fetched");
+          if (key2 === "$recursiveRef" && text16 !== "#") error(at, "$recursiveRef must be '#'");
+          refs.push({ node: rule, ref: text16, path: at });
         }
       } else if (key2 === "type") {
         const types = Array.isArray(value) ? value : [value];
@@ -674,10 +674,10 @@ var init_json = __esm({
       white() {
         while (/\s/.test(this.source[this.position] ?? "") && this.position < this.source.length) this.position++;
       }
-      consume(text15) {
+      consume(text16) {
         this.white();
-        if (!this.source.startsWith(text15, this.position)) return false;
-        this.position += text15.length;
+        if (!this.source.startsWith(text16, this.position)) return false;
+        this.position += text16.length;
         return true;
       }
       quoted() {
@@ -880,12 +880,12 @@ function readRecords(input4, delimiter) {
 function rectangular(records) {
   if (!records.length) throw new Error("Input is empty. Enter at least one nonblank CSV row.");
   const width2 = records[0].values.length;
-  for (const record2 of records) {
-    if (record2.values.length !== width2) {
-      throw csvError(`Expected ${width2} columns but found ${record2.values.length}.`, record2.row, Math.min(width2, record2.values.length) + 1);
+  for (const record3 of records) {
+    if (record3.values.length !== width2) {
+      throw csvError(`Expected ${width2} columns but found ${record3.values.length}.`, record3.row, Math.min(width2, record3.values.length) + 1);
     }
   }
-  return records.map((record2) => record2.values);
+  return records.map((record3) => record3.values);
 }
 function parseCsv2(input4, delimiter = ",") {
   return rectangular(readRecords(input4, delimiter));
@@ -908,9 +908,9 @@ function headersOf(rows3) {
   });
   return rows3[0];
 }
-function columnIndex(headers2, name3) {
+function columnIndex(headers3, name3) {
   if (!name3) throw new Error("Choose a column by its exact header name.");
-  const index = headers2.indexOf(name3);
+  const index = headers3.indexOf(name3);
   if (index < 0) throw new Error(`Unknown column ${JSON.stringify(name3)}. Use an exact header name.`);
   return index;
 }
@@ -947,15 +947,15 @@ function jsonToCsv2(input4) {
     if (item === null || typeof item !== "object" || Array.isArray(item)) throw new Error(`JSON row ${index + 1} must be an object.`);
     return item;
   });
-  const headers2 = jsonObjectKeys(objects[0]);
-  if (!headers2.length) throw new Error("The first JSON object must have at least one key.");
-  const keySet = new Set(headers2);
+  const headers3 = jsonObjectKeys(objects[0]);
+  if (!headers3.length) throw new Error("The first JSON object must have at least one key.");
+  const keySet = new Set(headers3);
   const rows3 = objects.map((object3, index) => {
     const keys2 = Object.keys(object3);
-    if (keys2.length !== headers2.length || keys2.some((key2) => !keySet.has(key2))) {
+    if (keys2.length !== headers3.length || keys2.some((key2) => !keySet.has(key2))) {
       throw new Error(`JSON row ${index + 1} has incompatible keys. Every object must have exactly the first object's keys.`);
     }
-    return headers2.map((key2) => {
+    return headers3.map((key2) => {
       const value = object3[key2];
       if (typeof value === "string") return value;
       return JSON.stringify(value, (_key, nested) => {
@@ -964,7 +964,7 @@ function jsonToCsv2(input4) {
       });
     });
   });
-  return stringifyCsv([headers2, ...rows3]);
+  return stringifyCsv([headers3, ...rows3]);
 }
 function finiteNumber(value) {
   if (!numericPattern.test(value.trim())) return void 0;
@@ -1093,14 +1093,14 @@ function runCsvTool(id, inputs) {
   if (id === "json-to-csv") return { text: jsonToCsv2(input4) };
   if (id === "csv-delimiter-detector") return { text: detectDelimiter(input4) };
   if (id === "csv-cleaner") {
-    const records = readRecords(input4, ",").map((record2) => ({ ...record2, values: record2.values.map((value) => value.replace(/^[^\S\u000b\u000c]+|[^\S\u000b\u000c]+$/gu, "")) })).filter((record2) => record2.values.some((value) => value !== ""));
+    const records = readRecords(input4, ",").map((record3) => ({ ...record3, values: record3.values.map((value) => value.replace(/^[^\S\u000b\u000c]+|[^\S\u000b\u000c]+$/gu, "")) })).filter((record3) => record3.values.some((value) => value !== ""));
     return { text: stringifyCsv(rectangular(records)) };
   }
   const rows3 = parseCsv2(input4, id === "tsv-to-csv" ? "	" : ",");
   switch (id) {
     case "csv-to-json": {
-      const headers2 = headersOf(rows3);
-      const tree = rows3.slice(1).map((row2) => Object.fromEntries(headers2.map((header, index) => [header, row2[index]])));
+      const headers3 = headersOf(rows3);
+      const tree = rows3.slice(1).map((row2) => Object.fromEntries(headers3.map((header, index) => [header, row2[index]])));
       return { text: JSON.stringify(tree, null, 2), tree };
     }
     case "csv-formatter":
@@ -1116,18 +1116,18 @@ function runCsvTool(id, inputs) {
     case "csv-to-html-table":
       return { text: htmlTable(rows3) };
     case "csv-column-reorderer": {
-      const headers2 = headersOf(rows3);
+      const headers3 = headersOf(rows3);
       const names = columnNames(inputs.order ?? "", "the column order");
-      const indexes = names.map((name3) => columnIndex(headers2, name3));
+      const indexes = names.map((name3) => columnIndex(headers3, name3));
       return { text: stringifyCsv(rows3.map((row2) => indexes.map((index) => row2[index]))) };
     }
     case "csv-row-filter":
       return { text: stringifyCsv(filterRows(rows3, inputs)) };
     case "csv-data-deduplicator":
     case "csv-deduplicator": {
-      const headers2 = headersOf(rows3);
-      const names = inputs.keys?.trim() ? columnNames(inputs.keys, "key columns") : headers2;
-      const indexes = names.map((name3) => columnIndex(headers2, name3));
+      const headers3 = headersOf(rows3);
+      const names = inputs.keys?.trim() ? columnNames(inputs.keys, "key columns") : headers3;
+      const indexes = names.map((name3) => columnIndex(headers3, name3));
       const seen = /* @__PURE__ */ new Set();
       const unique2 = rows3.slice(1).filter((row2) => {
         const key2 = JSON.stringify(indexes.map((index) => row2[index]));
@@ -1135,7 +1135,7 @@ function runCsvTool(id, inputs) {
         seen.add(key2);
         return true;
       });
-      return { text: stringifyCsv([headers2, ...unique2]) };
+      return { text: stringifyCsv([headers3, ...unique2]) };
     }
     case "csv-transposer":
       return { text: stringifyCsv(rows3[0].map((_, index) => rows3.map((row2) => row2[index]))) };
@@ -1371,8 +1371,8 @@ function xmlValue(nodes) {
   if (!root) throw new Error("XML must contain one root element.");
   const walk = (node) => {
     const children = node.children.filter((child) => child.kind === "element");
-    const text15 = node.children.filter((child) => child.kind === "text" || child.kind === "cdata").map((child) => child.value).join("");
-    if (!children.length && !Object.keys(node.attributes).length) return text15;
+    const text16 = node.children.filter((child) => child.kind === "text" || child.kind === "cdata").map((child) => child.value).join("");
+    if (!children.length && !Object.keys(node.attributes).length) return text16;
     const entries = /* @__PURE__ */ new Map();
     if (Object.keys(node.attributes).length) entries.set("@attributes", node.attributes);
     const grouped2 = /* @__PURE__ */ new Map();
@@ -1382,7 +1382,7 @@ function xmlValue(nodes) {
       grouped2.set(child.name, group);
     }
     for (const [name3, values] of grouped2) entries.set(name3, values.length === 1 ? values[0] : values);
-    if (text15 || !children.length) entries.set("#text", text15);
+    if (text16 || !children.length) entries.set("#text", text16);
     return Object.fromEntries(entries);
   };
   return { [root.name]: walk(root) };
@@ -1395,14 +1395,14 @@ function jsonXml(value) {
     if (Array.isArray(node)) body = node.map((item) => element("item", item)).join("");
     else if (node !== null && typeof node === "object") body = Object.entries(node).map(([key2, item]) => element(key2, item)).join("");
     else {
-      const text15 = String(node);
-      for (const char of text15) {
+      const text16 = String(node);
+      for (const char of text16) {
         const code = char.codePointAt(0);
         if (!(code === 9 || code === 10 || code === 13 || code >= 32 && code <= 55295 || code >= 57344 && code <= 65533 || code >= 65536 && code <= 1114111)) {
           throw new Error(`Element ${name3} contains a character forbidden by XML 1.0 (U+${code.toString(16).toUpperCase()}).`);
         }
       }
-      body = escapeXml(text15);
+      body = escapeXml(text16);
     }
     return body ? `<${name3}>${body}</${name3}>` : `<${name3}/>`;
   };
@@ -1415,57 +1415,57 @@ function message2(cause) {
 function runMarkupTool(id, inputs) {
   const input4 = inputs.input ?? "";
   try {
-    let text15;
+    let text16;
     switch (id) {
       case "json-to-yaml":
-        text15 = stringifyYaml2(readJson2(input4));
+        text16 = stringifyYaml2(readJson2(input4));
         break;
       case "yaml-to-json":
-        text15 = JSON.stringify(yamlValue(input4), null, 2);
+        text16 = JSON.stringify(yamlValue(input4), null, 2);
         break;
       case "yaml-formatter":
-        text15 = readYaml(input4, true).toString({ indent: 2, lineWidth: 0 });
+        text16 = readYaml(input4, true).toString({ indent: 2, lineWidth: 0 });
         break;
       case "yaml-validator":
         readYaml(input4);
-        text15 = "Valid YAML.";
+        text16 = "Valid YAML.";
         break;
       case "yaml-diff":
-        text15 = JSON.stringify(diffYaml(yamlValue(input4), yamlValue(inputs.secondary ?? "")), null, 2);
+        text16 = JSON.stringify(diffYaml(yamlValue(input4), yamlValue(inputs.secondary ?? "")), null, 2);
         break;
       case "json-to-xml":
-        text15 = renderXml(readXml(jsonXml(readJson2(input4))), true);
+        text16 = renderXml(readXml(jsonXml(readJson2(input4))), true);
         break;
       case "xml-to-json":
-        text15 = JSON.stringify(xmlValue(readXml(input4)), null, 2);
+        text16 = JSON.stringify(xmlValue(readXml(input4)), null, 2);
         break;
       case "xml-formatter":
-        text15 = renderXml(readXml(input4), true);
+        text16 = renderXml(readXml(input4), true);
         break;
       case "xml-minifier":
-        text15 = renderXml(readXml(input4), false);
+        text16 = renderXml(readXml(input4), false);
         break;
       case "xml-validator":
         readXml(input4);
-        text15 = "Valid XML.";
+        text16 = "Valid XML.";
         break;
       case "json-to-toml": {
         const value = readJson2(input4, true);
         if (!value || Array.isArray(value) || typeof value !== "object") throw new Error("TOML requires a JSON object root.");
-        text15 = stringifyToml(value, { maxDepth: MAX_DEPTH2 });
+        text16 = stringifyToml(value, { maxDepth: MAX_DEPTH2 });
         break;
       }
       case "toml-to-json": {
         requireInput(input4, "TOML");
         const value = parseToml(input4, { integersAsBigInt: "asNeeded", maxDepth: MAX_DEPTH2, unsafeKeyBehaviour: "keep" });
-        text15 = JSON.stringify(jsonCompatible(value, "TOML"), null, 2);
+        text16 = JSON.stringify(jsonCompatible(value, "TOML"), null, 2);
         break;
       }
       default:
         throw new Error(`Unsupported markup tool: ${id}.`);
     }
-    if (text15.length > MAX_OUTPUT3) throw new Error(`Output exceeds the ${MAX_OUTPUT3.toLocaleString("en-US")}-character limit.`);
-    return { text: text15 };
+    if (text16.length > MAX_OUTPUT3) throw new Error(`Output exceeds the ${MAX_OUTPUT3.toLocaleString("en-US")}-character limit.`);
+    return { text: text16 };
   } catch (cause) {
     return { text: `Invalid input: ${message2(cause)}`, invalid: true };
   }
@@ -1780,9 +1780,9 @@ function decodeUnicodeEscapes(value) {
       output3.push("\\");
     }
   }
-  const text15 = output3.join("");
-  assertWellFormedUnicode(text15);
-  return text15;
+  const text16 = output3.join("");
+  assertWellFormedUnicode(text16);
+  return text16;
 }
 function runByteTool(slug2, inputs) {
   const operation = Object.hasOwn(OPERATIONS, slug2) ? OPERATIONS[slug2] : void 0;
@@ -1852,10 +1852,10 @@ function formatJsonObject(source3, name3) {
   let depth = 0;
   let outputLength = 0;
   let previous = "";
-  const append = (text15) => {
-    outputLength += text15.length;
+  const append = (text16) => {
+    outputLength += text16.length;
     if (outputLength > OUTPUT_LIMIT) throw new Error("Formatted JWT exceeds the output size limit.");
-    chunks.push(text15);
+    chunks.push(text16);
   };
   const newline = () => append(`
 ${"  ".repeat(depth)}`);
@@ -1999,16 +1999,16 @@ function decodeDataUri(input4) {
   if (metadata.charset === "us-ascii" && bytes2.some((byte2) => byte2 > 127)) {
     throw new Error("Data URI declares US-ASCII but contains non-ASCII bytes.");
   }
-  let text15;
+  let text16;
   try {
-    text15 = decodeUtf8(bytes2);
+    text16 = decodeUtf8(bytes2);
   } catch {
     throw new Error("Data URI contains binary or invalid UTF-8 data that cannot be displayed faithfully as text.");
   }
   return multipart([
     { label: "MIME type", value: metadata.text },
     { label: "Encoding mode", value: metadata.base64 ? "Base64" : "Percent-encoded" },
-    { label: "Decoded data", value: text15 }
+    { label: "Decoded data", value: text16 }
   ]);
 }
 async function convertDomain(input4, decode2) {
@@ -2736,26 +2736,26 @@ function assertOutputSize(size) {
     throw new Error("The result exceeds the 4,000,000-character output limit. Use a smaller input.");
   }
 }
-function assertLineCount(text15) {
-  if (!text15) return;
+function assertLineCount(text16) {
+  if (!text16) return;
   let count = 0;
   const endings = /\r\n|\r|\n/g;
   let match;
   let end = 0;
-  while (match = endings.exec(text15)) {
+  while (match = endings.exec(text16)) {
     count++;
     end = match.index + match[0].length;
     if (count > LINE_LIMIT) throw new Error("Input exceeds the 100,000-line limit.");
   }
-  if (end < text15.length) count++;
+  if (end < text16.length) count++;
   if (count > LINE_LIMIT) throw new Error("Input exceeds the 100,000-line limit.");
 }
-function readLines(text15) {
-  assertLineCount(text15);
-  if (!text15) return { records: [], separator: "\n", terminal: false };
-  const separator = /\r\n|\r|\n/.exec(text15)?.[0] ?? "\n";
-  const terminal = /[\r\n]$/.test(text15);
-  const records = text15.split(/\r\n|\r|\n/);
+function readLines(text16) {
+  assertLineCount(text16);
+  if (!text16) return { records: [], separator: "\n", terminal: false };
+  const separator = /\r\n|\r|\n/.exec(text16)?.[0] ?? "\n";
+  const terminal = /[\r\n]$/.test(text16);
+  const records = text16.split(/\r\n|\r|\n/);
   if (terminal) records.pop();
   return { records, separator, terminal };
 }
@@ -2798,8 +2798,8 @@ var diff_exports = {};
 __export(diff_exports, {
   diffText: () => diffText2
 });
-function tokens(text15) {
-  const result3 = text15.match(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$/g) ?? [];
+function tokens(text16) {
+  const result3 = text16.match(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$/g) ?? [];
   if (result3.length > 2e3) throw new Error("Text Diff supports at most 2,000 lines in each input.");
   return result3;
 }
@@ -2823,12 +2823,12 @@ function diffText2(textA, textB) {
   let i = 0;
   let j = 0;
   let size = "Diff resultAdded contentRemoved contentUnchanged content".length;
-  const add = (kind, text15) => {
-    const endingLength = text15.endsWith("\r\n") ? 2 : /[\r\n]$/.test(text15) ? 1 : 0;
+  const add = (kind, text16) => {
+    const endingLength = text16.endsWith("\r\n") ? 2 : /[\r\n]$/.test(text16) ? 1 : 0;
     const tagLength = endingLength === 2 ? 4 : endingLength === 1 ? 2 : 14;
-    size += text15.length * 3 - endingLength + 5 + tagLength + kind.length + Number(diff.length > 0);
+    size += text16.length * 3 - endingLength + 5 + tagLength + kind.length + Number(diff.length > 0);
     assertOutputSize(size);
-    diff.push({ kind, text: text15 });
+    diff.push({ kind, text: text16 });
   };
   while (i < a.length || j < b.length) {
     if (i < a.length && j < b.length && a[i] === b[j]) {
@@ -2931,8 +2931,8 @@ var init_literals = __esm({
 });
 
 // lib/tools/sql/lexer.ts
-function dollarDelimiter(text15) {
-  return /^(?:\$\$|\$[\p{L}_][\p{L}\p{M}\p{N}_]*\$)/u.exec(text15)?.[0];
+function dollarDelimiter(text16) {
+  return /^(?:\$\$|\$[\p{L}_][\p{L}\p{M}\p{N}_]*\$)/u.exec(text16)?.[0];
 }
 function lexSql(sql2, dialect2) {
   if (typeof sql2 !== "string" || !sql2.trim()) throw new SqlSyntaxError("Enter SQL to process.");
@@ -2943,8 +2943,8 @@ function lexSql(sql2, dialect2) {
     throw new SqlSyntaxError(message3, { line, column: column3 });
   };
   const push = (kind, end) => {
-    const text15 = sql2.slice(i, end);
-    tokens2.push({ kind, text: text15, start: i, end, line, column: column3 });
+    const text16 = sql2.slice(i, end);
+    tokens2.push({ kind, text: text16, start: i, end, line, column: column3 });
     for (let j = i; j < end; j++) {
       if (sql2[j] === "\n" || sql2[j] === "\r" && sql2[j + 1] !== "\n") {
         line++;
@@ -3084,21 +3084,21 @@ var init_lexer = __esm({
       peek() {
         return this.tokens[this.index];
       }
-      is(text15) {
-        return this.peek()?.text.toUpperCase() === text15.toUpperCase();
+      is(text16) {
+        return this.peek()?.text.toUpperCase() === text16.toUpperCase();
       }
       take() {
         const token = this.tokens[this.index++];
         if (!token) this.fail("Unexpected end of SQL.");
         return token;
       }
-      accept(text15) {
-        if (!this.is(text15)) return false;
+      accept(text16) {
+        if (!this.is(text16)) return false;
         this.index++;
         return true;
       }
-      expect(text15) {
-        if (!this.accept(text15)) this.fail("Unexpected SQL syntax in the supported statement subset.");
+      expect(text16) {
+        if (!this.accept(text16)) this.fail("Unexpected SQL syntax in the supported statement subset.");
       }
       identifier() {
         return identifierValue(this.take());
@@ -3134,9 +3134,9 @@ async function parseSql(sql2, dialect2) {
       while (pending.length) {
         const value = pending.pop();
         if (!value || typeof value !== "object") continue;
-        const record2 = value;
-        if (record2.type === "select" && record2.limit) throw new SqlSyntaxError("LIMIT is unsupported for SQL Server; use its native TOP or OFFSET/FETCH syntax.");
-        pending.push(...Object.values(record2).filter((child) => child && typeof child === "object"));
+        const record3 = value;
+        if (record3.type === "select" && record3.limit) throw new SqlSyntaxError("LIMIT is unsupported for SQL Server; use its native TOP or OFFSET/FETCH syntax.");
+        pending.push(...Object.values(record3).filter((child) => child && typeof child === "object"));
       }
     }
     return statements;
@@ -3546,8 +3546,8 @@ async function formatSqlTool(sql2, dialect2) {
   for (const fix of fixes.reverse()) output3 = output3.slice(0, fix.start) + fix.value + output3.slice(fix.end);
   return { rows: [{ label: "Formatted SQL", value: output3 }], ...warning ? { warnings: [warning] } : {} };
 }
-function canonicalNumber(text15) {
-  const match = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(text15);
+function canonicalNumber(text16) {
+  const match = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(text16);
   let digits = (match[2] + (match[3] ?? "")).replace(/^0+/, "");
   if (!digits) return "0";
   let exponent = Number(match[4] ?? 0) - (match[3]?.length ?? 0);
@@ -3557,31 +3557,31 @@ function canonicalNumber(text15) {
   }
   return `${match[1] === "-" ? "-" : ""}${digits}e${exponent}`;
 }
-function exactNumber(text15, token) {
-  const value = Number(text15);
-  if (!Number.isFinite(value) || Number.isInteger(value) && !Number.isSafeInteger(value) || canonicalNumber(text15) !== canonicalNumber(String(value))) {
+function exactNumber(text16, token) {
+  const value = Number(text16);
+  if (!Number.isFinite(value) || Number.isInteger(value) && !Number.isSafeInteger(value) || canonicalNumber(text16) !== canonicalNumber(String(value))) {
     throw new SqlSyntaxError("A SQL number cannot be represented safely as a JavaScript/JSON number; conversion would lose precision.", token);
   }
   return value;
 }
 function decodeString(token, dialect2) {
-  let text15 = token.text;
-  if (text15[0] === "$") {
-    const tag = dollarDelimiter(text15);
-    return text15.slice(tag.length, -tag.length);
+  let text16 = token.text;
+  if (text16[0] === "$") {
+    const tag = dollarDelimiter(text16);
+    return text16.slice(tag.length, -tag.length);
   }
-  const prefix = /^[eEnN]'/.test(text15) ? text15[0].toUpperCase() : "";
-  if (prefix) text15 = text15.slice(1);
-  const quote = text15[0];
-  text15 = text15.slice(1, -1).split(quote + quote).join(quote);
-  if (dialect2 !== "MySQL" && !(dialect2 === "PostgreSQL" && prefix === "E")) return text15;
+  const prefix = /^[eEnN]'/.test(text16) ? text16[0].toUpperCase() : "";
+  if (prefix) text16 = text16.slice(1);
+  const quote = text16[0];
+  text16 = text16.slice(1, -1).split(quote + quote).join(quote);
+  if (dialect2 !== "MySQL" && !(dialect2 === "PostgreSQL" && prefix === "E")) return text16;
   let output3 = "";
-  for (let i = 0; i < text15.length; i++) {
-    if (text15[i] !== "\\") {
-      output3 += text15[i];
+  for (let i = 0; i < text16.length; i++) {
+    if (text16[i] !== "\\") {
+      output3 += text16[i];
       continue;
     }
-    const next = text15[++i];
+    const next = text16[++i];
     if (next === void 0) throw new SqlSyntaxError("Incomplete SQL string escape.", token);
     const common = { "0": "\0", b: "\b", f: "\f", n: "\n", r: "\r", t: "	", v: "\v", "\\": "\\", "'": "'", '"': '"' };
     if (dialect2 === "MySQL") {
@@ -3590,13 +3590,13 @@ function decodeString(token, dialect2) {
       continue;
     }
     if (/[0-7]/.test(next)) {
-      const digits = /^[0-7]{1,3}/.exec(text15.slice(i))[0], value = parseInt(digits, 8);
+      const digits = /^[0-7]{1,3}/.exec(text16.slice(i))[0], value = parseInt(digits, 8);
       if (value > 127) throw new SqlSyntaxError("Non-ASCII PostgreSQL byte escapes need a database encoding and are unsupported.", token);
       if (value === 0) throw new SqlSyntaxError("PostgreSQL string literals cannot contain a zero byte.", token);
       output3 += String.fromCharCode(value);
       i += digits.length - 1;
     } else if (next === "x") {
-      const digits = /^[0-9a-fA-F]{1,2}/.exec(text15.slice(i + 1))?.[0];
+      const digits = /^[0-9a-fA-F]{1,2}/.exec(text16.slice(i + 1))?.[0];
       if (!digits) throw new SqlSyntaxError("Invalid PostgreSQL hexadecimal string escape.", token);
       const value = parseInt(digits, 16);
       if (value > 127) throw new SqlSyntaxError("Non-ASCII PostgreSQL byte escapes need a database encoding and are unsupported.", token);
@@ -3604,7 +3604,7 @@ function decodeString(token, dialect2) {
       output3 += String.fromCharCode(value);
       i += digits.length;
     } else if (next === "u" || next === "U") {
-      const length2 = next === "u" ? 4 : 8, digits = text15.slice(i + 1, i + 1 + length2);
+      const length2 = next === "u" ? 4 : 8, digits = text16.slice(i + 1, i + 1 + length2);
       if (!new RegExp(`^[0-9a-fA-F]{${length2}}$`).test(digits)) throw new SqlSyntaxError("Invalid PostgreSQL Unicode string escape.", token);
       const value = parseInt(digits, 16);
       if (value === 0 || value > 1114111 || value >= 55296 && value <= 57343) throw new SqlSyntaxError("Unsupported Unicode code point in PostgreSQL escape.", token);
@@ -3724,6 +3724,102 @@ var init_transforms = __esm({
     init_literals();
     formatterLanguages = { PostgreSQL: "postgresql", MySQL: "mysql", SQLite: "sqlite", "SQL Server": "transactsql" };
     parserWarning = "Acceptance is limited to the selected dialect's local parser subset; this does not check database objects, permissions, or execution semantics.";
+  }
+});
+
+// lib/tools/har/engine.ts
+var engine_exports = {};
+__export(engine_exports, {
+  HAR_MAX_BYTES: () => HAR_MAX_BYTES,
+  HAR_MAX_ENTRIES: () => HAR_MAX_ENTRIES,
+  analyzeHar: () => analyzeHar
+});
+function record2(value, label) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`${label} must be an object.`);
+  return value;
+}
+function headers2(value) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, 2e3).flatMap((value2) => {
+    if (!value2 || typeof value2 !== "object") return [];
+    const name3 = text15(value2.name, 256);
+    return name3 ? [{ name: name3, value: "[redacted]" }] : [];
+  });
+}
+function analyzeHar(input4) {
+  if (typeof input4 !== "string" || !input4.trim()) throw new Error("Choose a local HAR file or paste HAR JSON.");
+  if (input4.length > HAR_MAX_BYTES || new TextEncoder().encode(input4).byteLength > HAR_MAX_BYTES) throw new Error("HAR input must be no larger than 10 MiB.");
+  let parsed;
+  try {
+    parsed = JSON.parse(input4);
+  } catch {
+    throw new Error("HAR must be valid JSON. No content was fetched or executed.");
+  }
+  const log = record2(record2(parsed, "HAR").log, "HAR log");
+  if (log.version !== "1.2") throw new Error("This analyzer supports HAR version 1.2.");
+  if (!Array.isArray(log.entries)) throw new Error("HAR log.entries must be an array.");
+  if (log.entries.length > HAR_MAX_ENTRIES) throw new Error("HAR supports up to 10,000 requests. Export a smaller capture.");
+  const starts = [];
+  const entries = log.entries.map((value, index) => {
+    const entry = record2(value, `Request ${index + 1}`);
+    const request = record2(entry.request, `Request ${index + 1} request`);
+    const response = record2(entry.response, `Request ${index + 1} response`);
+    const startedAt = text15(entry.startedDateTime, 80);
+    const start = Date.parse(startedAt);
+    if (!Number.isFinite(start) || !/(?:Z|[+-]\d{2}:\d{2})$/i.test(startedAt)) throw new Error(`Request ${index + 1} needs an ISO timestamp with a timezone.`);
+    if (typeof response.status !== "number" || !Number.isInteger(response.status) || !(response.status === 0 || response.status >= 100 && response.status <= 599)) throw new Error(`Request ${index + 1} has an invalid HTTP status.`);
+    if (typeof request.url !== "string" || typeof request.method !== "string") throw new Error(`Request ${index + 1} needs a method and URL.`);
+    let url4 = "[invalid URL]", host2 = "";
+    try {
+      const source3 = new URL(request.url);
+      if (["http:", "https:"].includes(source3.protocol)) {
+        url4 = `${source3.origin}${source3.pathname}${source3.search ? "?[redacted]" : ""}`;
+        host2 = source3.hostname;
+      } else url4 = "[non-HTTP URL omitted]";
+    } catch {
+    }
+    starts.push(start);
+    const timing = entry.timings && typeof entry.timings === "object" ? entry.timings : {};
+    const content = response.content && typeof response.content === "object" ? response.content : {};
+    return {
+      index: index + 1,
+      method: text15(request.method, 30),
+      url: text15(url4),
+      host: host2,
+      status: response.status,
+      mimeType: text15(content.mimeType, 128),
+      startedAt,
+      offsetMs: 0,
+      durationMs: known(entry.time),
+      bodyBytes: known(response.bodySize),
+      resourceBytes: known(content.size),
+      timings: { blocked: known(timing.blocked), dns: known(timing.dns), connect: known(timing.connect), ssl: known(timing.ssl), send: known(timing.send), wait: known(timing.wait), receive: known(timing.receive) },
+      requestHeaders: headers2(request.headers),
+      responseHeaders: headers2(response.headers)
+    };
+  });
+  const first = starts.length ? Math.min(...starts) : 0;
+  for (let index = 0; index < entries.length; index++) entries[index].offsetMs = starts[index] - first;
+  return {
+    version: "1.2",
+    requestCount: entries.length,
+    httpErrors: entries.filter((entry) => entry.status >= 400).length,
+    noStatus: entries.filter((entry) => entry.status === 0).length,
+    recordedSpanMs: entries.reduce((max, entry) => Math.max(max, entry.offsetMs + (entry.durationMs ?? 0)), 0),
+    knownBodyBytes: entries.reduce((sum, entry) => sum + (entry.bodyBytes ?? 0), 0),
+    unknownBodySizeCount: entries.filter((entry) => entry.bodyBytes === null).length,
+    redaction: "Summary only: bodies and cookies omitted; all header values, URL credentials, query values and fragments removed. Paths, hostnames, header names and MIME labels remain; review before sharing. SSL overlaps connect time and must not be added twice. Unknown values remain unknown.",
+    entries
+  };
+}
+var HAR_MAX_BYTES, HAR_MAX_ENTRIES, text15, known;
+var init_engine = __esm({
+  "lib/tools/har/engine.ts"() {
+    "use strict";
+    HAR_MAX_BYTES = 10 * 1024 * 1024;
+    HAR_MAX_ENTRIES = 1e4;
+    text15 = (value, limit = 4096) => typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, limit) : "";
+    known = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
   }
 });
 
@@ -4190,9 +4286,9 @@ function boundedInput(values) {
   if (/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(source3)) fail("Request input contains an invalid Unicode surrogate.");
   return source3;
 }
-function ensureOutput(text15) {
-  if (text15.length > MAX_OUTPUT) fail("Generated output exceeds the 1,000,000-character limit. Use a smaller request.");
-  return text15;
+function ensureOutput(text16) {
+  if (text16.length > MAX_OUTPUT) fail("Generated output exceeds the 1,000,000-character limit. Use a smaller request.");
+  return text16;
 }
 function jsonString(value) {
   return JSON.stringify(value).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
@@ -4226,16 +4322,16 @@ function checkUrl(url4, globDisabled = false) {
   if (!globDisabled && /[{}]/.test(url4)) fail("cURL URL glob patterns are unsupported; use --globoff or percent-encode literal braces.");
   if (!globDisabled && /[\[\]]/.test(parsed.pathname + parsed.search + parsed.hash)) fail("cURL URL range patterns are unsupported; use --globoff or percent-encode literal brackets.");
 }
-function validateHeaders(headers2) {
+function validateHeaders(headers3) {
   const seen = /* @__PURE__ */ new Set();
-  for (const [name3, value] of headers2) {
+  for (const [name3, value] of headers3) {
     if (!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name3)) fail("Invalid header name.");
     if (name3 === "__proto__") fail("The __proto__ header name is unsupported in generated object literals.");
     if (/[\r\n\0]/.test(value)) fail("Header values cannot contain carriage returns, newlines, or NUL.");
     if (seen.has(name3.toLowerCase())) fail("Duplicate header names are unsupported; combine their values explicitly.");
     seen.add(name3.toLowerCase());
   }
-  if (headers2.length > MAX_HEADERS) fail("Too many headers (limit 200).");
+  if (headers3.length > MAX_HEADERS) fail("Too many headers (limit 200).");
 }
 function checkStaticData(value, depth = 0, budget2 = { nodes: 0 }) {
   if (depth > 32 || ++budget2.nodes > MAX_TOKENS) fail("Static data exceeds the 32-level or 10,000-value limit.");
@@ -4329,25 +4425,25 @@ function tokenizeShell(source3) {
   if (out.length > MAX_TOKENS) fail("cURL request has too many tokens (limit 10,000).");
   return out;
 }
-function addHeader(headers2, value) {
+function addHeader(headers3, value) {
   const colon = value.indexOf(":");
   if (colon < 0 && value.endsWith(";")) {
-    headers2.push([value.slice(0, -1), ""]);
-    validateHeaders(headers2);
+    headers3.push([value.slice(0, -1), ""]);
+    validateHeaders(headers3);
     return;
   }
   if (colon <= 0) fail("Invalid header: expected `Name: value`.");
   const name3 = value.slice(0, colon).trim();
   if (!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name3)) fail("Invalid header name.");
   if (!value.slice(colon + 1).trim()) fail("cURL header suppression or empty headers are unsupported.");
-  headers2.push([name3, value.slice(colon + 1).trim()]);
-  if (headers2.length > MAX_HEADERS) fail("Too many headers (limit 200).");
+  headers3.push([name3, value.slice(colon + 1).trim()]);
+  if (headers3.length > MAX_HEADERS) fail("Too many headers (limit 200).");
 }
 function parseCurl(source3) {
   const tokens2 = tokenizeShell(source3.trim());
   if (!tokens2.length) fail("Enter a cURL command.");
   if (tokens2[0].toLowerCase() !== "curl") fail("cURL input must start with `curl`.");
-  const headers2 = [];
+  const headers3 = [];
   const bodyParts = [];
   let method3;
   let url4;
@@ -4398,15 +4494,15 @@ function parseCurl(source3) {
       continue;
     }
     if (option === "--header") {
-      addHeader(headers2, take(option));
+      addHeader(headers3, take(option));
       continue;
     }
     if (option === "-H") {
-      addHeader(headers2, take(option));
+      addHeader(headers3, take(option));
       continue;
     }
     if (option.startsWith("-H") && option.length > 2) {
-      addHeader(headers2, option.slice(2));
+      addHeader(headers3, option.slice(2));
       continue;
     }
     if (option === "--data" || option === "--data-raw" || option === "--data-binary" || option === "-d") {
@@ -4426,7 +4522,7 @@ function parseCurl(source3) {
       const at = value.indexOf("@");
       if (at >= 0 && (at === 0 || value.slice(0, at).indexOf("=") < 0)) fail("--data-urlencode file references are unsupported; provide literal data.");
       const eq = value.indexOf("=");
-      const encode = (text15) => encodeURIComponent(text15).replace(/[!'()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`);
+      const encode = (text16) => encodeURIComponent(text16).replace(/[!'()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`);
       try {
         bodyParts.push(eq < 0 ? encode(value) : `${eq > 0 ? `${value.slice(0, eq)}=` : ""}${encode(value.slice(eq + 1))}`);
       } catch {
@@ -4463,14 +4559,14 @@ function parseCurl(source3) {
   const body = bodyParts.length ? bodyParts.join("&") : void 0;
   if (method3 === void 0) method3 = body === void 0 ? "GET" : "POST";
   if (!/^[A-Za-z][A-Za-z0-9!#$%&'*+.^_`|~-]{0,31}$/.test(method3)) fail("HTTP method is invalid.");
-  if (body !== void 0 && !headers2.some(([name3]) => name3.toLowerCase() === "content-type")) headers2.push(["Content-Type", "application/x-www-form-urlencoded"]);
+  if (body !== void 0 && !headers3.some(([name3]) => name3.toLowerCase() === "content-type")) headers3.push(["Content-Type", "application/x-www-form-urlencoded"]);
   if (basicAuth) {
-    if (headers2.some(([name3]) => name3.toLowerCase() === "authorization")) warnings.push("The explicit Authorization header takes precedence over --user.");
-    else headers2.push(["Authorization", `Basic ${base64Utf8(`${basicAuth[0]}:${basicAuth[1]}`)}`]);
+    if (headers3.some(([name3]) => name3.toLowerCase() === "authorization")) warnings.push("The explicit Authorization header takes precedence over --user.");
+    else headers3.push(["Authorization", `Basic ${base64Utf8(`${basicAuth[0]}:${basicAuth[1]}`)}`]);
   }
   checkUrl(url4, globDisabled);
-  validateHeaders(headers2);
-  const request = { method: method3, url: url4, headers: headers2, body, warnings };
+  validateHeaders(headers3);
+  const request = { method: method3, url: url4, headers: headers3, body, warnings };
   inspectJson(request);
   return request;
 }
@@ -4662,7 +4758,7 @@ function parseFetch(source3) {
   if (urlToken.kind !== "string") fail("Fetch URL must be a static string literal.");
   const url4 = urlToken.value;
   let method3 = "GET";
-  let headers2 = [];
+  let headers3 = [];
   let body;
   let jsonBody2;
   if (reader.peek().value === ",") {
@@ -4676,11 +4772,11 @@ function parseFetch(source3) {
           method3 = /^(?:delete|get|head|options|post|put)$/i.test(value) ? value.toUpperCase() : value;
         } else if (key2 === "headers") {
           if (!value || typeof value !== "object" || Array.isArray(value) || value instanceof StaticJson) fail("Fetch headers must be a static object literal.");
-          headers2 = Object.entries(value).map(([name3, headerValue]) => {
+          headers3 = Object.entries(value).map(([name3, headerValue]) => {
             if (typeof headerValue !== "string") fail("Fetch header values must be static strings.");
             return [name3, headerValue];
           });
-          if (headers2.length > MAX_HEADERS) fail("Too many headers (limit 200).");
+          if (headers3.length > MAX_HEADERS) fail("Too many headers (limit 200).");
         } else if (key2 === "body") {
           if (typeof value === "string") body = value;
           else if (value instanceof StaticJson) {
@@ -4701,12 +4797,12 @@ function parseFetch(source3) {
   checkUrl(url4, true);
   if (body !== void 0 && /\0/.test(body)) fail("A NUL-containing Fetch body cannot be represented as a cURL argument.");
   if (body !== void 0 && /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(body)) fail("Fetch body contains an invalid Unicode surrogate.");
-  if (body !== void 0 && !headers2.some(([name3]) => name3.toLowerCase() === "content-type")) headers2.push(["Content-Type", "text/plain;charset=UTF-8"]);
-  validateHeaders(headers2);
-  return { method: method3, url: url4, headers: headers2, body, jsonBody: jsonBody2, warnings: [] };
+  if (body !== void 0 && !headers3.some(([name3]) => name3.toLowerCase() === "content-type")) headers3.push(["Content-Type", "text/plain;charset=UTF-8"]);
+  validateHeaders(headers3);
+  return { method: method3, url: url4, headers: headers3, body, jsonBody: jsonBody2, warnings: [] };
 }
-function renderHeaders(headers2, indent) {
-  return headers2.map(([name3, value]) => `${indent}${jsonString(name3)}: ${jsonString(value)}`).join(",\n");
+function renderHeaders(headers3, indent) {
+  return headers3.map(([name3, value]) => `${indent}${jsonString(name3)}: ${jsonString(value)}`).join(",\n");
 }
 function jsData(value, indent) {
   return JSON.stringify(value, null, 2).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029").split("\n").map((line, index) => index ? " ".repeat(indent) + line : line).join("\n");
@@ -5489,11 +5585,11 @@ function parseSqlDdl(ddl) {
   return { name: tableName, columns: columns4 };
 }
 function parseCsvHeaders(headerLine) {
-  const headers2 = headerLine.split(",").map((h) => h.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
-  if (headers2.length === 0) {
+  const headers3 = headerLine.split(",").map((h) => h.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+  if (headers3.length === 0) {
     throw new Error("Invalid CSV header input: At least one column header is required.");
   }
-  const columns4 = headers2.map((h) => ({
+  const columns4 = headers3.map((h) => ({
     name: h,
     type: inferTypeFromName(h),
     unique: h.toLowerCase() === "id",
@@ -5921,8 +6017,8 @@ function yamlToJson(value) {
   return JSON.stringify(parseYaml(value), null, 2);
 }
 function csvEscape(value) {
-  const text15 = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
-  return /[",\n\r]/.test(text15) ? `"${text15.replace(/"/g, '""')}"` : text15;
+  const text16 = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
+  return /[",\n\r]/.test(text16) ? `"${text16.replace(/"/g, '""')}"` : text16;
 }
 function jsonToCsv(value) {
   const rows3 = JSON.parse(value);
@@ -5933,8 +6029,8 @@ function jsonToCsv(value) {
 function csvToJson(value) {
   const rows3 = parseCsv(value);
   if (rows3.length < 1 || rows3[0].length === 0) throw new Error("Add a CSV header row before converting.");
-  const headers2 = rows3[0];
-  return JSON.stringify(rows3.slice(1).filter((row2) => row2.some(Boolean)).map((row2) => Object.fromEntries(headers2.map((header, index) => [header, row2[index] ?? ""]))), null, 2);
+  const headers3 = rows3[0];
+  return JSON.stringify(rows3.slice(1).filter((row2) => row2.some(Boolean)).map((row2) => Object.fromEntries(headers3.map((header, index) => [header, row2[index] ?? ""]))), null, 2);
 }
 function parseCsv(value) {
   const rows3 = [];
@@ -6035,7 +6131,7 @@ function decodeHtml(value) {
   const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
   return value.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (_, entity) => entity.startsWith("#x") ? String.fromCodePoint(parseInt(entity.slice(2), 16)) : entity.startsWith("#") ? String.fromCodePoint(parseInt(entity.slice(1), 10)) : named[entity.toLowerCase()] ?? `&${entity};`);
 }
-function testRegex(pattern2, flags2, text15) {
+function testRegex(pattern2, flags2, text16) {
   let regex;
   try {
     regex = new RegExp(pattern2, flags2);
@@ -6044,11 +6140,11 @@ function testRegex(pattern2, flags2, text15) {
   }
   const matches = [];
   if (!regex.global) {
-    const match = regex.exec(text15);
+    const match = regex.exec(text16);
     if (match) matches.push({ match: match[0], index: match.index, groups: match.groups ?? {}, captures: match.slice(1) });
   } else {
     let match;
-    while ((match = regex.exec(text15)) !== null) {
+    while ((match = regex.exec(text16)) !== null) {
       matches.push({ match: match[0], index: match.index, groups: match.groups ?? {}, captures: match.slice(1) });
       if (match[0] === "") regex.lastIndex += 1;
     }
@@ -6393,8 +6489,8 @@ function buildUnified(operations) {
     added += 1;
     return { type: "addition", text: operation.text, oldLine: null, newLine: newLine++ };
   });
-  const text15 = ["--- left", "+++ right", ...lines3.map((line) => `${line.type === "context" ? " " : line.type === "deletion" ? "-" : "+"}${line.text}`)].join("\n");
-  return { lines: lines3, text: text15, added, removed };
+  const text16 = ["--- left", "+++ right", ...lines3.map((line) => `${line.type === "context" ? " " : line.type === "deletion" ? "-" : "+"}${line.text}`)].join("\n");
+  return { lines: lines3, text: text16, added, removed };
 }
 function buildSideBySide(operations) {
   const rows3 = [];
@@ -6685,10 +6781,10 @@ function integer(value, name3, min, max) {
 }
 function inputText(value, name3 = "Date", max = 256) {
   if (typeof value !== "string") throw new TypeError(`${name3} must be text.`);
-  const text15 = value.trim();
-  if (!text15) throw new Error(`${name3} cannot be empty.`);
-  if (text15.length > max) throw new RangeError(`${name3} must be at most ${max} characters.`);
-  return text15;
+  const text16 = value.trim();
+  if (!text16) throw new Error(`${name3} cannot be empty.`);
+  if (text16.length > max) throw new RangeError(`${name3} must be at most ${max} characters.`);
+  return text16;
 }
 function isGregorianLeapYear(year) {
   return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
@@ -6727,9 +6823,9 @@ function timestampToDate(value, unit3 = "seconds") {
   timestampUnit(unit3);
   let number5;
   if (typeof value === "string") {
-    const text15 = inputText(value, "Timestamp");
-    if (!/^[+-]?\d+(?:\.\d+)?$/.test(text15)) throw new Error("Timestamp must be a decimal number, without exponent notation.");
-    number5 = Number(text15);
+    const text16 = inputText(value, "Timestamp");
+    if (!/^[+-]?\d+(?:\.\d+)?$/.test(text16)) throw new Error("Timestamp must be a decimal number, without exponent notation.");
+    number5 = Number(text16);
   } else if (typeof value === "number") number5 = value;
   else throw new TypeError("Timestamp must be a number or numeric text.");
   if (!Number.isFinite(number5)) throw new RangeError("Timestamp must be finite.");
@@ -6813,9 +6909,9 @@ function parseDateTime(value, options = {}) {
   if (options.timeZone !== void 0) validateTimeZone(options.timeZone);
   if (value instanceof Date) return checkedDate(value.getTime());
   if (typeof value === "number") return timestampToDate(value, options.timestampUnit ?? "milliseconds");
-  const text15 = inputText(value);
-  if (/^[+-]?\d+(?:\.\d+)?$/.test(text15)) return timestampToDate(text15, options.timestampUnit ?? "milliseconds");
-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?([Zz]|[+-]\d{2}:?\d{2})?)?$/.exec(text15);
+  const text16 = inputText(value);
+  if (/^[+-]?\d+(?:\.\d+)?$/.test(text16)) return timestampToDate(text16, options.timestampUnit ?? "milliseconds");
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?([Zz]|[+-]\d{2}:?\d{2})?)?$/.exec(text16);
   if (!match) throw new Error("Use YYYY-MM-DD, an ISO date/time with up to 3 fractional digits, or an explicit numeric timestamp.");
   return partsToDate({
     year: Number(match[1]),
@@ -6992,11 +7088,11 @@ function parseField(expression2, spec) {
   };
   if (expression2.length > 128) fail7("field exceeds the 128-character limit.");
   if (!expression2) fail7("field cannot be empty.");
-  const endpoint = (text15) => {
+  const endpoint = (text16) => {
     let value;
-    if (/^\d+$/.test(text15)) value = Number(text15);
-    else if (spec.name === "month" && MONTH_NAMES.includes(text15.toUpperCase())) value = MONTH_NAMES.indexOf(text15.toUpperCase()) + 1;
-    else if (spec.name === "dayOfWeek" && WEEKDAY_NAMES.includes(text15.toUpperCase())) value = WEEKDAY_NAMES.indexOf(text15.toUpperCase());
+    if (/^\d+$/.test(text16)) value = Number(text16);
+    else if (spec.name === "month" && MONTH_NAMES.includes(text16.toUpperCase())) value = MONTH_NAMES.indexOf(text16.toUpperCase()) + 1;
+    else if (spec.name === "dayOfWeek" && WEEKDAY_NAMES.includes(text16.toUpperCase())) value = WEEKDAY_NAMES.indexOf(text16.toUpperCase());
     else return fail7("use integer values, permitted month/weekday names, *, ranges, lists or steps.");
     if (!Number.isSafeInteger(value) || value < spec.min || value > spec.max) fail7(`value must be between ${spec.min} and ${spec.max}.`);
     return value;
@@ -7090,16 +7186,16 @@ function fieldBreakdownText(cron) {
 // lib/tools/cron/human.ts
 function humanToCron(description2) {
   if (description2.length > 500) throw new Error("Description exceeds the 500-character limit.");
-  const text15 = description2.trim();
+  const text16 = description2.trim();
   let expression2;
-  const minutes = /^every(?: (\d+))? minutes?$/i.exec(text15);
+  const minutes = /^every(?: (\d+))? minutes?$/i.exec(text16);
   if (minutes) {
     const step = minutes[1] === void 0 ? 1 : Number(minutes[1]);
     if (!Number.isSafeInteger(step) || step < 1 || step > 59) throw new Error("Minute interval must be an integer between 1 and 59.");
     expression2 = `${step === 1 ? "*" : `*/${step}`} * * * *`;
-  } else if (/^every hour$/i.test(text15)) expression2 = "0 * * * *";
+  } else if (/^every hour$/i.test(text16)) expression2 = "0 * * * *";
   else {
-    const timed = /^(every day|every (?:Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)|weekdays) at (\d{1,2}):(\d{2})$/i.exec(text15);
+    const timed = /^(every day|every (?:Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)|weekdays) at (\d{1,2}):(\d{2})$/i.exec(text16);
     if (timed) {
       const hour = Number(timed[2]);
       const minute = Number(timed[3]);
@@ -7309,6 +7405,29 @@ ${fieldBreakdownText(parsed)}` }], fields };
   }
   throw new Error("Unknown Cron tool.");
 }
+
+// config/local-contract.ts
+function localDefinition(id, name3, category, fields, outputs, defaults2 = {}, notices = [], action = "Process", pairedTool) {
+  const description2 = `${name3}: ${fields.map((field) => field.label.toLowerCase()).join(", ")} \u2192 ${outputs.join(", ").toLowerCase()}. Process locally in your browser.`;
+  return { id, slug: id, name: name3, category, description: description2, keywords: [category.toLowerCase(), ...name3.toLowerCase().split(/\s+/)], inputType: fields.map((field) => field.label).join(", "), outputType: outputs.join(", "), pairedTool, relatedTools: pairedTool ? [pairedTool] : [], seo: { title: `${name3} \u2014 Code Station`, description: description2 }, localContract: { fields, outputs, defaults: defaults2, action, notices, purpose: description2, usage: `Provide the listed input and choose ${action}. Review the result, then copy or download where available. Clear removes inputs and results.` } };
+}
+
+// config/har-tools.ts
+var harTools = [localDefinition(
+  "har-analyzer",
+  "HAR Network Analyzer",
+  "API",
+  [{ name: "input", label: "HAR 1.2 JSON", control: "textarea" }],
+  ["Request waterfall", "HTTP error summary", "Known response body sizes", "Sanitized JSON summary"],
+  {},
+  ["Processes local HAR 1.2 logs up to 10 MiB / 10,000 requests. No requests are replayed and no URLs are fetched.", "Bodies and cookies are omitted; header values, URL credentials, query values, and fragments are removed. Paths, names, and MIME metadata remain; review before sharing.", "Recorded request timings are not a website performance score. Missing sizes and timings remain unknown; SSL is part of connect time."],
+  "Analyze HAR"
+)];
+harTools[0].keywords = [...harTools[0].keywords, "har", "network", "waterfall", "http archive", "devtools", "request timings", "network log", "headers", "browser capture"];
+harTools[0].description = "Inspect a browser network capture locally: compare request timings, find HTTP errors, and export a sanitized summary. No requests are replayed or uploaded.";
+harTools[0].seo.description = harTools[0].description;
+harTools[0].localContract.purpose = harTools[0].description;
+harTools[0].relatedTools = ["http-header-parser", "api-response-formatter", "json-formatter"];
 
 // config/date-time-tools.ts
 var dateTimeWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -8143,12 +8262,6 @@ var apiTools = [
   define10("bearer-token-header-generator", "Bearer Token Header Generator", "Generate a Bearer Authorization header locally without storing or remotely validating the token.", [{ name: "token", label: "Bearer token", control: "password" }], "Generate", ["Authorization header"], { token: "public-example-token" }, ["Edge whitespace is trimmed; internal whitespace/control characters are rejected. The output intentionally contains the supplied token; do not share secrets."], { copyField: "header", related: ["basic-auth-header-generator", "http-header-builder"] }),
   define10("api-request-tester", "API Request Tester", "Send one explicit HTTP request directly from your browser and inspect exposed status, headers, body and elapsed time.", requestFields, "Send Request", ["Status code", "Status text", "Response headers", "Response body", "Response time"], { method: "GET", url: "https://api.example.com/users", bodyType: "None" }, ["Only Send Request contacts the supplied endpoint. No backend proxy, CORS/TLS bypass, automatic retry or ambient cookies. Loading an example never sends it.", "The request may have been blocked by the target server's CORS policy. Code Station sends API test requests directly from your browser and does not bypass CORS through a proxy.", "Response time is client-side elapsed time including transfer/read, not pure server execution. Browser CORS/header/redirect restrictions apply; responses remain inert text."], { copyField: "responseBody", related: ["rest-api-request-builder", "api-response-formatter"] })
 ];
-
-// config/local-contract.ts
-function localDefinition(id, name3, category, fields, outputs, defaults2 = {}, notices = [], action = "Process", pairedTool) {
-  const description2 = `${name3}: ${fields.map((field) => field.label.toLowerCase()).join(", ")} \u2192 ${outputs.join(", ").toLowerCase()}. Process locally in your browser.`;
-  return { id, slug: id, name: name3, category, description: description2, keywords: [category.toLowerCase(), ...name3.toLowerCase().split(/\s+/)], inputType: fields.map((field) => field.label).join(", "), outputType: outputs.join(", "), pairedTool, relatedTools: pairedTool ? [pairedTool] : [], seo: { title: `${name3} \u2014 Code Station`, description: description2 }, localContract: { fields, outputs, defaults: defaults2, action, notices, purpose: description2, usage: `Provide the listed input and choose ${action}. Review the result, then copy or download where available. Clear removes inputs and results.` } };
-}
 
 // config/image-tools.ts
 var file = (label = "Image file", accept = "image/png,image/jpeg,image/webp,image/avif") => ({ name: "file", label, control: "file", accept });
@@ -9795,6 +9908,7 @@ var aiPromptsTools = [
         control: "select",
         options: [
           "GPT-4o (o200k)",
+          "GPT-4 (cl100k)",
           "Claude 3.5 Sonnet / 4",
           "Gemini 1.5 / 2.0",
           "Llama 3 / 3.3",
@@ -9818,7 +9932,7 @@ var aiPromptsTools = [
     ],
     [
       "Total token count",
-      "Visual token boundaries",
+      "Decoded text segments",
       "Estimated API cost",
       "Character & word statistics"
     ],
@@ -9828,7 +9942,7 @@ var aiPromptsTools = [
       outputPrice: 10
     },
     [
-      "Inspect multi-model token counts across GPT-4o, Claude 3.5, Gemini 1.5, Llama 3, and generic BPE with visual token boundaries and cost estimation per 1M tokens."
+      "Exact text-token counts for o200k_base and cl100k_base. Claude, Gemini, Llama and Generic are explicitly labeled estimates. Counts exclude chat wrappers, tools and multimodal input. Cost uses editable example rates."
     ],
     "system-prompt-builder"
   ),
@@ -10713,6 +10827,7 @@ var tools = [
   ...sqlTools,
   ...webTools,
   ...apiTools,
+  ...harTools,
   ...imageTools.filter((tool) => tool.id !== "favicon-generator"),
   ...videoTools,
   ...spreadsheetTools,
@@ -11890,7 +12005,7 @@ var stations = implementedStationNames.map((name3) => {
     toolCount: toolList.length,
     toolList,
     route: canonicalRoutes[name3],
-    description: name3 === "API" ? "Build, convert, format, inspect, and test common HTTP, REST, and GraphQL requests without unnecessary server-side processing." : name3 === "Web" ? "Inspect, generate, and transform common web URLs, metadata, headers, manifests, and browser-facing configuration locally." : name3 === "SQL & Database" ? "Format, validate, generate, inspect, and convert SQL and database structures locally without connecting to your database." : name3 === "Cron" ? "Generate, explain and validate cron schedules, convert supported human descriptions, and calculate the next occurrence locally." : local?.description ?? `Tools for focused ${name3.toLowerCase()} work.`,
+    description: name3 === "API" ? "Build and inspect HTTP, REST and GraphQL requests, analyze local HAR captures, and test APIs with an explicit browser request." : name3 === "Web" ? "Inspect, generate, and transform common web URLs, metadata, headers, manifests, and browser-facing configuration locally." : name3 === "SQL & Database" ? "Format, validate, generate, inspect, and convert SQL and database structures locally without connecting to your database." : name3 === "Cron" ? "Generate, explain and validate cron schedules, convert supported human descriptions, and calculate the next occurrence locally." : local?.description ?? `Tools for focused ${name3.toLowerCase()} work.`,
     relatedStations: local?.related ?? (name3 === "API" ? ["web", "json-data", "encoding"] : name3 === "Web" ? ["encoding", "json-data", "text"] : name3 === "SQL & Database" ? ["json-data", "text", "cron"] : name3 === "Cron" ? ["date-time", "text", "regex"] : [])
   };
 });
@@ -12112,21 +12227,21 @@ function compile(pattern2, flags2) {
     throw new Error("Invalid JavaScript regular expression. Check escapes, brackets, group syntax, quantifiers, and the selected flags.");
   }
 }
-function advanceStringIndex(text15, index, unicode) {
-  if (!unicode || index + 1 >= text15.length) return index + 1;
-  const first = text15.charCodeAt(index);
-  const second = text15.charCodeAt(index + 1);
+function advanceStringIndex(text16, index, unicode) {
+  if (!unicode || index + 1 >= text16.length) return index + 1;
+  const first = text16.charCodeAt(index);
+  const second = text16.charCodeAt(index + 1);
   return index + (first >= 55296 && first <= 56319 && second >= 56320 && second <= 57343 ? 2 : 1);
 }
-function visitMatches(regex, text15, visit) {
+function visitMatches(regex, text16, visit) {
   regex.lastIndex = 0;
   let count = 0;
   let match;
-  while ((match = regex.exec(text15)) !== null) {
+  while ((match = regex.exec(text16)) !== null) {
     if (++count > ITEM_LIMIT) throw new Error("Result exceeds the 2,000-match limit. Reduce the text or use a more selective pattern.");
     visit(match, count);
     if (!regex.global) break;
-    if (match[0].length === 0) regex.lastIndex = advanceStringIndex(text15, regex.lastIndex, regex.unicode);
+    if (match[0].length === 0) regex.lastIndex = advanceStringIndex(text16, regex.lastIndex, regex.unicode);
   }
   return count;
 }
@@ -12161,7 +12276,7 @@ function build(values) {
   }
   return { kind: "builder", text: source3 + quantifiers[quantifier] };
 }
-function flagMatrix(pattern2, text15) {
+function flagMatrix(pattern2, text16) {
   const rows3 = [];
   const budget2 = new OutputBudget();
   for (const flags2 of FLAG_OPTIONS) {
@@ -12173,7 +12288,7 @@ function flagMatrix(pattern2, text15) {
       continue;
     }
     let first = null;
-    const count = visitMatches(regex, text15, (match, number5) => {
+    const count = visitMatches(regex, text16, (match, number5) => {
       if (number5 === 1) {
         budget2.add(match[0].length + 128);
         first = match[0];
@@ -12198,26 +12313,26 @@ function runRegex(slug2, values) {
   if (!Object.hasOwn(kinds, slug2)) throw new Error("Unknown regex tool.");
   const kind = kinds[slug2];
   const pattern2 = input3(values, "pattern", PATTERN_LIMIT);
-  const text15 = input3(values, "text");
-  if (kind === "flags") return flagMatrix(pattern2, text15);
+  const text16 = input3(values, "text");
+  if (kind === "flags") return flagMatrix(pattern2, text16);
   const regex = compile(pattern2, values.flags ?? "");
   const budget2 = new OutputBudget();
   if (kind === "split") {
-    const parts = text15.split(regex, ITEM_LIMIT + 1).map((part) => part === void 0 ? null : part);
+    const parts = text16.split(regex, ITEM_LIMIT + 1).map((part) => part === void 0 ? null : part);
     if (parts.length > ITEM_LIMIT) throw new Error("Result exceeds the 2,000-part limit. Reduce the text or use a more selective separator.");
     for (const part of parts) budget2.add(part === null ? 4 : part.length + 4);
     return { kind, parts, count: parts.length };
   }
   if (kind === "replace") {
     const replacement = input3(values, "replacement");
-    let predictedLength = text15.length;
-    const count2 = visitMatches(regex, text15, (match) => {
-      predictedLength += replacementLength(replacement, match, text15.length) - match[0].length;
+    let predictedLength = text16.length;
+    const count2 = visitMatches(regex, text16, (match) => {
+      predictedLength += replacementLength(replacement, match, text16.length) - match[0].length;
       if (predictedLength > OUTPUT_LIMIT2) throw new Error("Replacement exceeds the 4,000,000-character output limit. Reduce the replacement, input, or number of matches.");
     });
     budget2.add(predictedLength);
     regex.lastIndex = 0;
-    return { kind, text: text15.replace(regex, replacement), count: count2, matched: count2 > 0 };
+    return { kind, text: text16.replace(regex, replacement), count: count2, matched: count2 > 0 };
   }
   const structure2 = scanGroups(pattern2);
   const names = new Map(structure2.filter((group) => group.number !== void 0 && group.name !== void 0).map((group) => [group.number, group.name]));
@@ -12226,7 +12341,7 @@ function runRegex(slug2, values) {
     return { ...group, source: pattern2.slice(group.start, group.end) };
   }) : void 0;
   const matches = [];
-  const count = visitMatches(regex, text15, (match, number5) => {
+  const count = visitMatches(regex, text16, (match, number5) => {
     budget2.add(match[0].length + 96);
     const groups2 = [];
     for (let groupNumber = 1; groupNumber < match.length; groupNumber++) {
@@ -12581,52 +12696,52 @@ init_shared();
 
 // lib/tools/text/unicode.ts
 var segmentationAvailable = typeof Intl.Segmenter === "function";
-function graphemes2(text15) {
-  if (!segmentationAvailable) return Array.from(text15);
-  const segments = new Intl.Segmenter(void 0, { granularity: "grapheme" }).segment(text15);
+function graphemes2(text16) {
+  if (!segmentationAvailable) return Array.from(text16);
+  const segments = new Intl.Segmenter(void 0, { granularity: "grapheme" }).segment(text16);
   return (function* () {
     for (const segment of segments) yield segment.segment;
   })();
 }
-function characterCount(text15) {
+function characterCount(text16) {
   let count = 0;
-  for (const _ of graphemes2(text15)) count++;
+  for (const _ of graphemes2(text16)) count++;
   return count;
 }
-function wordCount(text15) {
-  if (!segmentationAvailable) return (text15.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu) ?? []).length;
+function wordCount(text16) {
+  if (!segmentationAvailable) return (text16.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu) ?? []).length;
   let count = 0;
-  for (const word of new Intl.Segmenter(void 0, { granularity: "word" }).segment(text15)) {
+  for (const word of new Intl.Segmenter(void 0, { granularity: "word" }).segment(text16)) {
     if (word.isWordLike) count++;
   }
   return count;
 }
-function sentenceCount(text15) {
+function sentenceCount(text16) {
   const hasContent = (value) => /[\p{L}\p{N}]/u.test(value);
-  if (!segmentationAvailable) return text15.split(/[.!?。！？]+(?:\s+|$)/u).filter(hasContent).length;
+  if (!segmentationAvailable) return text16.split(/[.!?。！？]+(?:\s+|$)/u).filter(hasContent).length;
   let count = 0;
-  for (const sentence of new Intl.Segmenter(void 0, { granularity: "sentence" }).segment(text15)) {
+  for (const sentence of new Intl.Segmenter(void 0, { granularity: "sentence" }).segment(text16)) {
     if (hasContent(sentence.segment)) count++;
   }
   return count;
 }
-function paragraphCount(text15) {
-  return text15.replace(/\r\n|\r/g, "\n").split(/\n[^\S\n]*\n(?:[^\S\n]*\n)*/u).filter((paragraph) => /\S/u.test(paragraph)).length;
+function paragraphCount(text16) {
+  return text16.replace(/\r\n|\r/g, "\n").split(/\n[^\S\n]*\n(?:[^\S\n]*\n)*/u).filter((paragraph) => /\S/u.test(paragraph)).length;
 }
-function initialUpper(text15) {
-  return text15.replace(/[\p{L}\p{N}]/u, (character) => character.toUpperCase());
+function initialUpper(text16) {
+  return text16.replace(/[\p{L}\p{N}]/u, (character) => character.toUpperCase());
 }
-function convertCase2(text15, style) {
+function convertCase2(text16, style) {
   switch (style) {
     case "UPPERCASE":
-      return text15.toUpperCase();
+      return text16.toUpperCase();
     case "lowercase":
-      return text15.toLowerCase();
+      return text16.toLowerCase();
     case "Title Case":
-      return text15.toLowerCase().replace(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu, initialUpper);
+      return text16.toLowerCase().replace(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu, initialUpper);
     case "Sentence case": {
       let atStart = true;
-      return Array.from(text15.toLowerCase(), (character) => {
+      return Array.from(text16.toLowerCase(), (character) => {
         if (/[.!?。！？]/u.test(character)) atStart = true;
         if (atStart && /[\p{L}\p{N}]/u.test(character)) {
           atStart = false;
@@ -12639,7 +12754,7 @@ function convertCase2(text15, style) {
   if (!["camelCase", "PascalCase", "snake_case", "kebab-case", "CONSTANT_CASE"].includes(style)) {
     throw new Error("Choose a supported case style.");
   }
-  const words2 = text15.replace(new RegExp("(\\p{Lu}\\p{M}*)(\\p{Lu}\\p{M}*\\p{Ll})", "gu"), "$1 $2").replace(new RegExp("([\\p{Ll}\\p{N}]\\p{M}*)(\\p{Lu})", "gu"), "$1 $2").split(/[\s_-]+/u).filter(Boolean).map((word) => word.toLowerCase());
+  const words2 = text16.replace(new RegExp("(\\p{Lu}\\p{M}*)(\\p{Lu}\\p{M}*\\p{Ll})", "gu"), "$1 $2").replace(new RegExp("([\\p{Ll}\\p{N}]\\p{M}*)(\\p{Lu})", "gu"), "$1 $2").split(/[\s_-]+/u).filter(Boolean).map((word) => word.toLowerCase());
   switch (style) {
     case "camelCase":
       return words2.map((word, index) => index ? initialUpper(word) : word).join("");
@@ -12653,8 +12768,8 @@ function convertCase2(text15, style) {
       return words2.join("_").toUpperCase();
   }
 }
-function slugify2(text15) {
-  return text15.normalize("NFKD").replace(new RegExp("(\\p{Script=Latin})\\p{M}+", "gu"), "$1").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, "-").replace(/^-+|-+$/g, "");
+function slugify2(text16) {
+  return text16.normalize("NFKD").replace(new RegExp("(\\p{Script=Latin})\\p{M}+", "gu"), "$1").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, "-").replace(/^-+|-+$/g, "");
 }
 
 // lib/tools/text/engine.ts
@@ -12684,7 +12799,7 @@ function finish(result3) {
   assertOutputSize(result3.rows.reduce((sum, item) => sum + item.label.length + item.value.length, 0) + (result3.diff?.reduce((sum, item) => sum + item.kind.length + item.text.length, 0) ?? 0));
   return result3;
 }
-function replaceLiteral(text15, values) {
+function replaceLiteral(text16, values) {
   const find = stringValue(values, "find");
   if (!find) throw new Error("Enter non-empty text to find.");
   const replacement = stringValue(values, "replacement");
@@ -12698,9 +12813,9 @@ function replaceLiteral(text15, values) {
     throw new Error("The literal search could not be prepared. Use a shorter search value.");
   }
   let count = 0;
-  let size = text15.length;
+  let size = text16.length;
   let match;
-  while (match = pattern2.exec(text15)) {
+  while (match = pattern2.exec(text16)) {
     count++;
     size += replacement.length - match[0].length;
     assertOutputSize(size);
@@ -12708,7 +12823,7 @@ function replaceLiteral(text15, values) {
   }
   assertOutputSize(size + String(count).length + "Updated textReplacement count".length);
   pattern2.lastIndex = 0;
-  return { rows: [row("Updated text", text15.replace(pattern2, () => replacement)), row("Replacement count", count)] };
+  return { rows: [row("Updated text", text16.replace(pattern2, () => replacement)), row("Replacement count", count)] };
 }
 var LOREM_WORDS2 = "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit voluptate velit esse cillum fugiat nulla pariatur".split(" ");
 var PLACEHOLDER_WORDS = "amber birch cedar delta ember fern garden harbor island juniper kite lantern meadow north ocean pebble quartz river stone timber valley willow xenon yellow zephyr".split(" ");
@@ -12724,15 +12839,15 @@ function generate(values, random) {
   let cursor = 0;
   const word = () => random ? vocabulary[randomIndex(vocabulary.length)] : vocabulary[cursor++ % vocabulary.length];
   const sentence = () => {
-    const text16 = Array.from({ length: 12 }, word).join(" ");
-    return text16[0].toUpperCase() + text16.slice(1) + ".";
+    const text17 = Array.from({ length: 12 }, word).join(" ");
+    return text17[0].toUpperCase() + text17.slice(1) + ".";
   };
-  let text15;
-  if (unit3 === "Characters") text15 = Array.from({ length: amount }, () => ALPHABET[randomIndex(ALPHABET.length)]).join("");
-  else if (unit3 === "Words") text15 = Array.from({ length: amount }, word).join(" ");
-  else if (unit3 === "Sentences") text15 = Array.from({ length: amount }, sentence).join(" ");
-  else text15 = Array.from({ length: amount }, () => Array.from({ length: 3 }, sentence).join(" ")).join("\n\n");
-  return { rows: [row(random ? "Generated random text" : "Generated Lorem Ipsum", text15), row("Generated count", amount)] };
+  let text16;
+  if (unit3 === "Characters") text16 = Array.from({ length: amount }, () => ALPHABET[randomIndex(ALPHABET.length)]).join("");
+  else if (unit3 === "Words") text16 = Array.from({ length: amount }, word).join(" ");
+  else if (unit3 === "Sentences") text16 = Array.from({ length: amount }, sentence).join(" ");
+  else text16 = Array.from({ length: amount }, () => Array.from({ length: 3 }, sentence).join(" ")).join("\n\n");
+  return { rows: [row(random ? "Generated random text" : "Generated Lorem Ipsum", text16), row("Generated count", amount)] };
 }
 function trimUrl(candidate) {
   const balances = { ")": 0, "]": 0, "}": 0 };
@@ -12752,13 +12867,13 @@ function trimUrl(candidate) {
   }
   return candidate.slice(0, end);
 }
-function extract(text15, kind) {
-  if (kind === "email") return extractEmails(text15);
+function extract(text16, kind) {
+  if (kind === "email") return extractEmails(text16);
   const pattern2 = kind === "url" ? /https?:\/\/[^\s<>"'`]+/giu : /[+-]?(?:\d+(?:\.\d+)?|\.\d+)/g;
   const hits = [];
   let size = 0;
   let match;
-  while (match = pattern2.exec(text15)) {
+  while (match = pattern2.exec(text16)) {
     let value = match[0];
     if (kind === "url") {
       value = trimUrl(value);
@@ -12777,26 +12892,26 @@ function extract(text15, kind) {
   const labels = kind === "url" ? ["Extracted URLs", "URL count"] : ["Extracted numbers", "Number count"];
   return { rows: [row(labels[0], hits.join("\n")), row(labels[1], hits.length)] };
 }
-function extractEmails(text15) {
+function extractEmails(text16) {
   const hits = [];
   const localCharacter = /[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]/;
   const domainCharacter = /[A-Za-z0-9.-]/;
   const localPattern = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/;
   const domainPattern = /^(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
-  for (let at = text15.indexOf("@"); at !== -1; at = text15.indexOf("@", at + 1)) {
+  for (let at = text16.indexOf("@"); at !== -1; at = text16.indexOf("@", at + 1)) {
     let start = at;
     let end = at + 1;
-    while (start > 0 && localCharacter.test(text15[start - 1])) start--;
-    while (end < text15.length && domainCharacter.test(text15[end])) end++;
-    while (start < at && text15[start] === ".") start++;
-    while (end > at + 1 && text15[end - 1] === ".") end--;
-    if (!localPattern.test(text15.slice(start, at)) || !domainPattern.test(text15.slice(at + 1, end))) continue;
+    while (start > 0 && localCharacter.test(text16[start - 1])) start--;
+    while (end < text16.length && domainCharacter.test(text16[end])) end++;
+    while (start < at && text16[start] === ".") start++;
+    while (end > at + 1 && text16[end - 1] === ".") end--;
+    if (!localPattern.test(text16.slice(start, at)) || !domainPattern.test(text16.slice(at + 1, end))) continue;
     if (hits.length === HIT_LIMIT) throw new Error("Extraction exceeds the 10,000-match limit. Use a smaller input.");
-    hits.push(text15.slice(start, end));
+    hits.push(text16.slice(start, end));
   }
   return { rows: [row("Extracted email addresses", hits.join("\n")), row("Email count", hits.length)] };
 }
-function regexLines(text15, values) {
+function regexLines(text16, values) {
   const source3 = stringValue(values, "pattern");
   const flags2 = stringValue(values, "flags");
   if (source3.length > 16384) throw new Error("The pattern exceeds the 16,384-character limit.");
@@ -12807,7 +12922,7 @@ function regexLines(text15, values) {
   } catch {
     throw new Error("The regular expression is invalid or uses flags unsupported by this browser.");
   }
-  const lines3 = readLines(text15);
+  const lines3 = readLines(text16);
   const matches = [];
   for (const line of lines3.records) {
     pattern2.lastIndex = 0;
@@ -12819,30 +12934,30 @@ function regexLines(text15, values) {
   return { rows: [row("Matching lines", writeLines(lines3, matches)), row("Match count", matches.length)] };
 }
 async function execute(slug2, values) {
-  const text15 = stringValue(values, "text");
+  const text16 = stringValue(values, "text");
   switch (slug2) {
     case "text-counter":
       return { rows: [
-        row("Character count", characterCount(text15)),
-        row("Character count without spaces", characterCount(text15.replace(/\s/gu, ""))),
-        row("Word count", wordCount(text15)),
-        row("Line count", readLines(text15).records.length),
-        row("Sentence count", sentenceCount(text15)),
-        row("Paragraph count", paragraphCount(text15))
+        row("Character count", characterCount(text16)),
+        row("Character count without spaces", characterCount(text16.replace(/\s/gu, ""))),
+        row("Word count", wordCount(text16)),
+        row("Line count", readLines(text16).records.length),
+        row("Sentence count", sentenceCount(text16)),
+        row("Paragraph count", paragraphCount(text16))
       ] };
     case "sentence-counter":
-      return one("Sentence count", sentenceCount(text15));
+      return one("Sentence count", sentenceCount(text16));
     case "paragraph-counter":
-      return one("Paragraph count", paragraphCount(text15));
+      return one("Paragraph count", paragraphCount(text16));
     case "character-counter-without-spaces":
-      return one("Character count excluding spaces and whitespace", characterCount(text15.replace(/\s/gu, "")));
+      return one("Character count excluding spaces and whitespace", characterCount(text16.replace(/\s/gu, "")));
     case "reverse-text":
-      return one("Reversed text", Array.from(graphemes2(text15)).reverse().join(""));
+      return one("Reversed text", Array.from(graphemes2(text16)).reverse().join(""));
     case "case-converter":
-      return one("Transformed text", convertCase2(text15, stringValue(values, "caseType", "UPPERCASE")));
+      return one("Transformed text", convertCase2(text16, stringValue(values, "caseType", "UPPERCASE")));
     case "duplicate-line-remover":
     case "line-deduplicator": {
-      const lines3 = readLines(text15);
+      const lines3 = readLines(text16);
       const sensitive = caseSensitive(values);
       const seen = /* @__PURE__ */ new Set();
       const unique2 = lines3.records.filter((line) => {
@@ -12855,26 +12970,26 @@ async function execute(slug2, values) {
       return slug2 === "duplicate-line-remover" ? one("Text with duplicate lines removed", value) : { rows: [row("Deduplicated text", value), row("Removed duplicate count", lines3.records.length - unique2.length)] };
     }
     case "sort-lines": {
-      const lines3 = readLines(text15);
+      const lines3 = readLines(text16);
       const sensitive = caseSensitive(values);
       const direction = choice(values, "sortOrder", ["A \u2192 Z", "Z \u2192 A"], "A \u2192 Z") === "A \u2192 Z" ? 1 : -1;
       const sorted = lines3.records.map((line, index) => ({ line, index, key: sensitive ? line : line.toLowerCase() })).sort((a, b) => a.key === b.key ? a.index - b.index : (a.key < b.key ? -1 : 1) * direction).map(({ line }) => line);
       return one("Sorted text", writeLines(lines3, sorted));
     }
     case "reverse-lines": {
-      const lines3 = readLines(text15);
+      const lines3 = readLines(text16);
       return one("Reversed line order", writeLines(lines3, lines3.records.reverse()));
     }
     case "whitespace-cleaner": {
-      const lines3 = readLines(text15);
+      const lines3 = readLines(text16);
       return one("Cleaned text", writeLines(lines3, lines3.records.map((line) => line.replace(/[\t ]+/g, " ").trim())));
     }
     case "empty-line-remover": {
-      const lines3 = readLines(text15);
+      const lines3 = readLines(text16);
       return one("Text without empty lines", writeLines(lines3, lines3.records.filter((line) => /\S/u.test(line))));
     }
     case "prefix-suffix-adder": {
-      const lines3 = readLines(text15);
+      const lines3 = readLines(text16);
       const prefix = stringValue(values, "prefix");
       const suffix = stringValue(values, "suffix");
       const size = lines3.records.reduce((sum, line) => sum + line.length + prefix.length + suffix.length, 0) + Math.max(0, lines3.records.length - 1 + Number(lines3.terminal)) * lines3.separator.length;
@@ -12882,7 +12997,7 @@ async function execute(slug2, values) {
       return one("Text with prefix and suffix applied to every line", writeLines(lines3, lines3.records.map((line) => prefix + line + suffix)));
     }
     case "line-shuffler": {
-      const lines3 = readLines(text15);
+      const lines3 = readLines(text16);
       for (let i = lines3.records.length - 1; i > 0; i--) {
         const j = randomIndex(i + 1);
         [lines3.records[i], lines3.records[j]] = [lines3.records[j], lines3.records[i]];
@@ -12890,50 +13005,50 @@ async function execute(slug2, values) {
       return one("Shuffled lines", writeLines(lines3));
     }
     case "find-replace":
-      return replaceLiteral(text15, values);
+      return replaceLiteral(text16, values);
     case "text-diff":
       return (await Promise.resolve().then(() => (init_diff(), diff_exports))).diffText(stringValue(values, "textA"), stringValue(values, "textB"));
     case "slug-generator":
-      return one("URL slug", slugify2(text15));
+      return one("URL slug", slugify2(text16));
     case "lorem-ipsum-generator":
       return generate(values, false);
     case "random-text-generator":
       return generate(values, true);
     case "url-extractor":
-      return extract(text15, "url");
+      return extract(text16, "url");
     case "email-extractor":
-      return extract(text15, "email");
+      return extract(text16, "email");
     case "number-extractor":
-      return extract(text15, "number");
+      return extract(text16, "number");
     case "regex-line-extractor":
-      return regexLines(text15, values);
+      return regexLines(text16, values);
     case "text-normalizer":
-      return one("Normalized text", text15.normalize("NFC").replace(/\r\n|\r/g, "\n"));
+      return one("Normalized text", text16.normalize("NFC").replace(/\r\n|\r/g, "\n"));
     case "tabs-to-spaces":
     case "spaces-to-tabs": {
       const width2 = positiveInteger(stringValue(values, "width", "4"), 16, "Width");
       if (slug2 === "tabs-to-spaces") {
         let tabs = 0;
-        for (let i = 0; i < text15.length; i++) if (text15[i] === "	") tabs++;
-        assertOutputSize(text15.length + tabs * (width2 - 1) + "Text with tabs replaced by spaces".length);
-        return one("Text with tabs replaced by spaces", text15.replace(/\t/g, " ".repeat(width2)));
+        for (let i = 0; i < text16.length; i++) if (text16[i] === "	") tabs++;
+        assertOutputSize(text16.length + tabs * (width2 - 1) + "Text with tabs replaced by spaces".length);
+        return one("Text with tabs replaced by spaces", text16.replace(/\t/g, " ".repeat(width2)));
       }
-      return one("Text with spaces converted to tabs", text15.replace(new RegExp(` {${width2}}`, "g"), "	"));
+      return one("Text with spaces converted to tabs", text16.replace(new RegExp(` {${width2}}`, "g"), "	"));
     }
     case "line-ending-converter":
     case "lf-to-crlf":
     case "crlf-to-lf": {
       const ending = slug2 === "lf-to-crlf" ? "CRLF" : slug2 === "crlf-to-lf" ? "LF" : choice(values, "lineEnding", ["LF", "CRLF", "CR"], "LF");
       const separator = ending === "CRLF" ? "\r\n" : ending === "CR" ? "\r" : "\n";
-      const result3 = text15.replace(/\r\n|\r|\n/g, separator);
+      const result3 = text16.replace(/\r\n|\r|\n/g, separator);
       return one(slug2 === "lf-to-crlf" ? "Text with CRLF line endings" : slug2 === "crlf-to-lf" ? "Text with LF line endings" : "Text with normalized line endings", result3);
     }
     case "bom-detector": {
-      const present = text15.startsWith("\uFEFF");
+      const present = text16.startsWith("\uFEFF");
       return { rows: [row("BOM detected status", present ? "Yes" : "No"), row("BOM type", present ? "Unicode U+FEFF; original byte encoding cannot be inferred" : "None")] };
     }
     case "bom-remover":
-      return one("Text without leading BOM", text15.startsWith("\uFEFF") ? text15.slice(1) : text15);
+      return one("Text without leading BOM", text16.startsWith("\uFEFF") ? text16.slice(1) : text16);
     default:
       throw new Error("This Text tool is not supported.");
   }
@@ -13366,23 +13481,23 @@ var INSPECT_ROW_LIMIT = 1e3;
 function inspectText(values, field, required = false) {
   const value = values[field];
   if (value !== void 0 && typeof value !== "string") throw new WebError("Enter a text value.", field);
-  const text15 = typeof value === "string" ? value : "";
-  if (text15.length > INSPECT_TEXT_LIMIT) throw new WebError("Text is limited to 200,000 characters.", field);
-  if (required && !text15.trim()) throw new WebError("Enter a value.", field);
-  return text15;
+  const text16 = typeof value === "string" ? value : "";
+  if (text16.length > INSPECT_TEXT_LIMIT) throw new WebError("Text is limited to 200,000 characters.", field);
+  if (required && !text16.trim()) throw new WebError("Enter a value.", field);
+  return text16;
 }
-function assertScalars(text15, field) {
-  for (let i = 0; i < text15.length; i++) {
-    const code = text15.charCodeAt(i);
+function assertScalars(text16, field) {
+  for (let i = 0; i < text16.length; i++) {
+    const code = text16.charCodeAt(i);
     if (code >= 55296 && code <= 56319) {
-      const next = text15.charCodeAt(++i);
+      const next = text16.charCodeAt(++i);
       if (!(next >= 56320 && next <= 57343)) throw new WebError("Text contains an unpaired Unicode surrogate.", field);
     } else if (code >= 56320 && code <= 57343) throw new WebError("Text contains an unpaired Unicode surrogate.", field);
   }
 }
-function absoluteUrl(text15, field) {
+function absoluteUrl(text16, field) {
   try {
-    return new URL(text15);
+    return new URL(text16);
   } catch {
     throw new WebError("Enter a valid absolute URL, including its scheme.", field);
   }
@@ -13394,13 +13509,13 @@ function parameterRows(values) {
   let size = 0;
   return rows3.map((row2) => {
     if (!row2 || typeof row2 !== "object" || Array.isArray(row2)) throw new WebError("Each parameter needs a text key and value.", "parameters");
-    const record2 = row2;
-    if (typeof record2.key !== "string" || typeof record2.value !== "string") throw new WebError("Each parameter needs a text key and value.", "parameters");
-    size += record2.key.length + record2.value.length;
+    const record3 = row2;
+    if (typeof record3.key !== "string" || typeof record3.value !== "string") throw new WebError("Each parameter needs a text key and value.", "parameters");
+    size += record3.key.length + record3.value.length;
     if (size > INSPECT_TEXT_LIMIT) throw new WebError("Combined parameter text is limited to 200,000 characters.", "parameters");
-    assertScalars(record2.key, "parameters");
-    assertScalars(record2.value, "parameters");
-    return { key: record2.key, value: record2.value };
+    assertScalars(record3.key, "parameters");
+    assertScalars(record3.value, "parameters");
+    return { key: record3.key, value: record3.value };
   });
 }
 function searchRows(query, field) {
@@ -13411,26 +13526,26 @@ function searchRows(query, field) {
   }
   return rows3;
 }
-function inspectPercent(text15, field = "input") {
+function inspectPercent(text16, field = "input") {
   const runs = [];
   const chunks = [];
   const warnings = [];
   let cursor = 0;
-  for (let i = 0; i < text15.length; ) {
-    if (text15[i] !== "%") {
+  for (let i = 0; i < text16.length; ) {
+    if (text16[i] !== "%") {
       i++;
       continue;
     }
     if (runs.length >= INSPECT_ROW_LIMIT) throw new WebError("Use at most 1,000 percent-encoded runs or malformed escapes.", field);
-    chunks.push(text15.slice(cursor, i));
+    chunks.push(text16.slice(cursor, i));
     const start = i;
-    if (!/^[0-9a-f]{2}$/i.test(text15.slice(i + 1, i + 3))) {
-      let end = Math.min(i + 3, text15.length);
-      for (let next = i + 1; next < end; next++) if (text15[next] === "%") {
+    if (!/^[0-9a-f]{2}$/i.test(text16.slice(i + 1, i + 3))) {
+      let end = Math.min(i + 3, text16.length);
+      for (let next = i + 1; next < end; next++) if (text16[next] === "%") {
         end = next;
         break;
       }
-      const raw2 = text15.slice(i, end);
+      const raw2 = text16.slice(i, end);
       const issue2 = "Malformed percent escape";
       runs.push({ raw: raw2, decoded: raw2, position: start, end: start + raw2.length, valid: false, issue: issue2 });
       chunks.push("%");
@@ -13439,8 +13554,8 @@ function inspectPercent(text15, field = "input") {
       if (warnings.length < 10) warnings.push(`${issue2} at position ${start}; preserved in the decoded preview.`);
       continue;
     }
-    while (text15[i] === "%" && /^[0-9a-f]{2}$/i.test(text15.slice(i + 1, i + 3))) i += 3;
-    const raw = text15.slice(start, i);
+    while (text16[i] === "%" && /^[0-9a-f]{2}$/i.test(text16.slice(i + 1, i + 3))) i += 3;
+    const raw = text16.slice(start, i);
     const decodedParts = [];
     const invalidPositions = [];
     for (let offset = 0; offset < raw.length; ) {
@@ -13470,7 +13585,7 @@ function inspectPercent(text15, field = "input") {
     cursor = i;
     if (issue && warnings.length < 10) warnings.push(`${issue} at position ${invalidPositions[0]}; invalid bytes preserved in the decoded preview.`);
   }
-  chunks.push(text15.slice(cursor));
+  chunks.push(text16.slice(cursor));
   return { runs, decoded: chunks.join(""), warnings };
 }
 
@@ -13665,8 +13780,8 @@ function parseAgent(values) {
   if (ios) os6 = `iOS ${ios[1].replaceAll("_", ".")}`;
   else if (android) os6 = `Android${android[1] ? ` ${android[1]}` : ""}`;
   else if (windows) {
-    const known = { "10.0": "Windows 10 or 11", "6.3": "Windows 8.1", "6.2": "Windows 8", "6.1": "Windows 7", "6.0": "Windows Vista", "5.1": "Windows XP" };
-    os6 = known[windows[1]] ?? `Windows NT ${windows[1]}`;
+    const known2 = { "10.0": "Windows 10 or 11", "6.3": "Windows 8.1", "6.2": "Windows 8", "6.1": "Windows 7", "6.0": "Windows Vista", "5.1": "Windows XP" };
+    os6 = known2[windows[1]] ?? `Windows NT ${windows[1]}`;
   } else if (/\bCrOS\b/.test(raw)) os6 = "Chrome OS";
   else if (mac) os6 = `macOS${mac[1] ? ` ${mac[1].replaceAll("_", ".")}` : ""}`;
   else if (/\bLinux\b/.test(raw)) os6 = "Linux";
@@ -13692,7 +13807,7 @@ async function entityReference(values) {
   const input4 = inspectText(values, "input");
   if (!input4) throw new WebError("Enter a character, named entity, numeric entity, or Unicode code point.", "input");
   const { decodeHTMLStrict, encodeHTML } = await import("entities");
-  const encodeReference = (text15) => text15 === "fj" ? "&fjlig;" : encodeHTML(text15);
+  const encodeReference = (text16) => text16 === "fj" ? "&fjlig;" : encodeHTML(text16);
   const trimmed = input4.trim();
   const numeric2 = /^&#(\d+);$/.exec(trimmed);
   const hexadecimal = /^&#x([\da-f]+);$/i.exec(trimmed);
@@ -13790,7 +13905,7 @@ function buildUrl(values) {
   const password = inspectText(values, "password");
   const pathname = inspectText(values, "pathname");
   const fragment = inspectText(values, "fragment");
-  for (const [field, text15] of Object.entries({ username, password, pathname, fragment })) assertScalars(text15, field);
+  for (const [field, text16] of Object.entries({ username, password, pathname, fragment })) assertScalars(text16, field);
   const parameters4 = parameterRows(values);
   if (hostname2.length + username.length + password.length + pathname.length + fragment.length + parameters4.reduce((sum, row2) => sum + row2.key.length + row2.value.length, 0) > INSPECT_TEXT_LIMIT) {
     throw new WebError("Combined URL fields are limited to 200,000 characters.");
@@ -13815,8 +13930,8 @@ function parseQuery(values) {
 function generateQuery(values) {
   const query = new URLSearchParams();
   for (const { key: key2, value } of parameterRows(values)) query.append(key2, value);
-  const text15 = `?${query.toString()}`;
-  return { text: text15, data: { query: text15 }, copyText: text15 };
+  const text16 = `?${query.toString()}`;
+  return { text: text16, data: { query: text16 }, copyText: text16 };
 }
 function parseFragment(values) {
   const input4 = inspectText(values, "input", true);
@@ -13876,8 +13991,8 @@ var Inputs = class {
     this.total = 0;
     this.rowTotal = 0;
   }
-  text(record2, field, path7 = field, required = false) {
-    const value = record2[field];
+  text(record3, field, path7 = field, required = false) {
+    const value = record3[field];
     if (value === void 0) {
       if (required) throw new WebError("This field is required.", path7);
       return "";
@@ -13892,8 +14007,8 @@ var Inputs = class {
     if (required && !value.trim()) throw new WebError("This field is required.", path7);
     return value;
   }
-  rows(record2, field, path7 = field) {
-    const value = record2[field];
+  rows(record3, field, path7 = field) {
+    const value = record3[field];
     if (value === void 0) return [];
     if (!Array.isArray(value)) throw new WebError("Enter a list of rows.", path7);
     if (value.length > MAX_ROWS) throw new WebError("Lists are limited to 1,000 rows.", path7);
@@ -14076,21 +14191,21 @@ function manifest(values, input4) {
 }
 async function generateWeb(id, values) {
   const input4 = new Inputs();
-  const text15 = (field) => input4.text(values, field);
+  const text16 = (field) => input4.text(values, field);
   switch (id) {
     case "meta-tag-generator": {
-      const title2 = text15("title");
-      return lines2([title2 ? `<title>${escapeMarkup(title2)}</title>` : "", meta("description", text15("description")), meta("author", text15("author")), meta("robots", choice2(text15("robots"), ["index, follow", "noindex, follow", "index, nofollow", "noindex, nofollow"], "robots")), meta("theme-color", color2(text15("themeColor"), "themeColor"))]);
+      const title2 = text16("title");
+      return lines2([title2 ? `<title>${escapeMarkup(title2)}</title>` : "", meta("description", text16("description")), meta("author", text16("author")), meta("robots", choice2(text16("robots"), ["index, follow", "noindex, follow", "index, nofollow", "noindex, nofollow"], "robots")), meta("theme-color", color2(text16("themeColor"), "themeColor"))]);
     }
     case "open-graph-generator": {
-      return lines2([meta("og:title", text15("title"), true), meta("og:description", text15("description"), true), meta("og:url", optionalHttp(text15("url"), "url"), true), meta("og:image", optionalHttp(text15("imageUrl"), "imageUrl"), true), meta("og:site_name", text15("siteName"), true), meta("og:type", choice2(text15("type"), ["website", "article", "profile"], "type"), true)]);
+      return lines2([meta("og:title", text16("title"), true), meta("og:description", text16("description"), true), meta("og:url", optionalHttp(text16("url"), "url"), true), meta("og:image", optionalHttp(text16("imageUrl"), "imageUrl"), true), meta("og:site_name", text16("siteName"), true), meta("og:type", choice2(text16("type"), ["website", "article", "profile"], "type"), true)]);
     }
     case "open-graph-preview": {
-      const preview = { title: text15("title"), description: text15("description"), url: optionalHttp(text15("url"), "url"), imageUrl: optionalHttp(text15("imageUrl"), "imageUrl"), siteName: text15("siteName") };
+      const preview = { title: text16("title"), description: text16("description"), url: optionalHttp(text16("url"), "url"), imageUrl: optionalHttp(text16("imageUrl"), "imageUrl"), siteName: text16("siteName") };
       return { preview, text: Object.entries(preview).map(([key2, value]) => `${key2}: ${value}`).join("\n"), warnings: ["This preview is illustrative, not an exact rendering by any platform. Remote images are not fetched; an image placeholder protects privacy."] };
     }
     case "twitter-card-generator": {
-      return lines2([meta("twitter:card", choice2(text15("cardType"), ["summary", "summary_large_image"], "cardType", true)), meta("twitter:title", text15("title")), meta("twitter:description", text15("description")), meta("twitter:image", optionalHttp(text15("imageUrl"), "imageUrl")), meta("twitter:site", handle(text15("siteHandle"), "siteHandle")), meta("twitter:creator", handle(text15("creatorHandle"), "creatorHandle"))]);
+      return lines2([meta("twitter:card", choice2(text16("cardType"), ["summary", "summary_large_image"], "cardType", true)), meta("twitter:title", text16("title")), meta("twitter:description", text16("description")), meta("twitter:image", optionalHttp(text16("imageUrl"), "imageUrl")), meta("twitter:site", handle(text16("siteHandle"), "siteHandle")), meta("twitter:creator", handle(text16("creatorHandle"), "creatorHandle"))]);
     }
     case "canonical-url-generator": {
       const url4 = new URL(httpUrl(input4.text(values, "url", "url", true), "url"));
@@ -14226,11 +14341,11 @@ function buildRest(values) {
   const httpMethod = method2(values.method);
   const parameters4 = parameterRows2(values.parameters);
   const target = addParameters(url2(values.url), parameters4);
-  const headers2 = headerRows(values.headers);
+  const headers3 = headerRows(values.headers);
   const bodyType = text13(values.bodyType ?? "None", "bodyType");
   const body = text13(values.body, "body");
   const prepared = jsonBody(body, bodyType);
-  const effectiveHeaders = [...headers2];
+  const effectiveHeaders = [...headers3];
   if (prepared.contentType && !effectiveHeaders.some((h) => h.name.toLowerCase() === "content-type")) effectiveHeaders.push({ name: "Content-Type", value: prepared.contentType });
   const warning = (httpMethod === "GET" || httpMethod === "HEAD") && prepared.body !== void 0 ? "GET and HEAD requests do not support a request body in fetch; the generated fetch request omits it." : void 0;
   const curl = ["curl", ...httpMethod === "HEAD" ? ["--head"] : [], "-X", httpMethod, shell(target.href), ...effectiveHeaders.flatMap((h) => ["-H", shell(`${h.name}: ${h.value}`)]), ...prepared.body !== void 0 && !warning ? ["--data-raw", shell(prepared.body)] : []].join(" ");
@@ -14245,7 +14360,7 @@ ${effectiveHeaders.map((h) => `${h.name}: ${h.value}`).join("\n")}` : ""}${prepa
 
 ${prepared.body}` : ""}`;
   const warnings = warning ? [warning] : [];
-  if (new Set(headers2.map((h) => h.name.toLowerCase())).size !== headers2.length) warnings.push("Duplicate headers retain their order in the generated header list and curl. The browser Headers implementation may combine duplicate values.");
+  if (new Set(headers3.map((h) => h.name.toLowerCase())).size !== headers3.length) warnings.push("Duplicate headers retain their order in the generated header list and curl. The browser Headers implementation may combine duplicate values.");
   return apiResult({ method: httpMethod, url: target.href, parameters: parameters4, headers: effectiveHeaders, body: prepared.body ?? "", bodyType, summary: summary2, curl, fetch: fetchCode2 }, warnings.length ? warnings : void 0);
 }
 function buildRawHttp(values) {
@@ -14261,13 +14376,13 @@ function buildRawHttp(values) {
   if (/[\s\x00-\x1F\x7F]/.test(target) || target.includes("#")) throw new ApiError("Request path cannot contain whitespace, control characters, or a fragment. URL-encode those characters.", "path");
   const version = values.httpVersion ?? "HTTP/1.1";
   if (version !== "HTTP/1.0" && version !== "HTTP/1.1") throw new ApiError("Select HTTP/1.1 or HTTP/1.0.", "httpVersion");
-  const headers2 = headerRows(values.headers);
-  if (host2 && !headers2.some((h) => h.name.toLowerCase() === "host")) headers2.unshift({ name: "Host", value: host2 });
+  const headers3 = headerRows(values.headers);
+  if (host2 && !headers3.some((h) => h.name.toLowerCase() === "host")) headers3.unshift({ name: "Host", value: host2 });
   const body = text13(values.body, "body");
   const raw = `${httpMethod} ${target} ${version}\r
-${headers2.map((h) => `${h.name}: ${h.value}`).join("\r\n")}${headers2.length ? "\r\n" : ""}\r
+${headers3.map((h) => `${h.name}: ${h.value}`).join("\r\n")}${headers3.length ? "\r\n" : ""}\r
 ${body}`;
-  return apiResult({ method: httpMethod, path: target, httpVersion: version, headers: headers2, body, raw }, void 0);
+  return apiResult({ method: httpMethod, path: target, httpVersion: version, headers: headers3, body, raw }, void 0);
 }
 function utf8Base64(value) {
   const bytes2 = new TextEncoder().encode(value);
@@ -15043,12 +15158,12 @@ function parse(source3) {
   parser.on("closetag", () => {
     stack.pop();
   });
-  const text15 = (value) => {
+  const text16 = (value) => {
     if (stack.length) stack[stack.length - 1].children.push(value);
     else if (value.trim()) fail7("Text outside the SVG root is not allowed.");
   };
-  parser.on("text", text15);
-  parser.on("cdata", text15);
+  parser.on("text", text16);
+  parser.on("cdata", text16);
   try {
     parser.write(source3).close();
   } catch (error) {
@@ -15772,9 +15887,9 @@ function convertNumberBase(request) {
   validateBase(request.fromBase);
   validateBase(request.toBase);
   const value = parseNumberBase(request.value, request.fromBase);
-  const text15 = formatNumberBase(value, request.toBase);
-  const prefixedText = prefixNumberBase(text15, request.toBase);
-  return { input: request.value.trim(), value, fromBase: request.fromBase, toBase: request.toBase, text: request.outputPrefix ? prefixedText : text15, prefixedText };
+  const text16 = formatNumberBase(value, request.toBase);
+  const prefixedText = prefixNumberBase(text16, request.toBase);
+  return { input: request.value.trim(), value, fromBase: request.fromBase, toBase: request.toBase, text: request.outputPrefix ? prefixedText : text16, prefixedText };
 }
 var runNumberBaseConverter = convertNumberBase;
 
@@ -16273,11 +16388,11 @@ function generateGitHook(input4) {
 // lib/tools/qr-barcode/engine.ts
 import QRCode from "qrcode";
 import jsQR from "jsqr";
-async function generateQrCodeSvg(text15, options = {}) {
-  if (!text15 || !text15.trim()) {
+async function generateQrCodeSvg(text16, options = {}) {
+  if (!text16 || !text16.trim()) {
     throw new Error("Text is required to generate a QR code.");
   }
-  return await QRCode.toString(text15, {
+  return await QRCode.toString(text16, {
     type: "svg",
     errorCorrectionLevel: options.errorCorrectionLevel || "M",
     margin: options.margin ?? 4,
@@ -17967,16 +18082,16 @@ async function decompressGzip(input4, options = {}) {
     }
   }
   const isText = isTextBuffer(decompressedData);
-  let text15;
+  let text16;
   if (isText) {
     try {
-      text15 = new TextDecoder("utf-8").decode(decompressedData);
+      text16 = new TextDecoder("utf-8").decode(decompressedData);
     } catch {
     }
   }
   return {
     data: decompressedData,
-    text: text15,
+    text: text16,
     isText,
     originalSize,
     decompressedSize: decompressedData.length,
@@ -18923,11 +19038,12 @@ var MODEL_PRESETS = [
   {
     id: "gpt-4o",
     name: "GPT-4o / GPT-4o-mini",
-    family: "OpenAI o200k / cl100k",
+    family: "o200k_base \xB7 exact text tokens",
     defaultInputPer1M: 2.5,
     defaultOutputPer1M: 10,
-    description: "OpenAI o200k_base byte-pair tokenizer (~3.7 chars/token)"
+    description: "Actual o200k_base BPE text tokenization; excludes message, tool, and multimodal overhead."
   },
+  { id: "gpt-4", name: "GPT-4 / GPT-3.5 text", family: "cl100k_base \xB7 exact text tokens", defaultInputPer1M: 0, defaultOutputPer1M: 0, description: "Actual cl100k_base BPE text tokenization. Enter your own prices." },
   {
     id: "claude-3-5",
     name: "Claude 3.5 Sonnet / Haiku",
@@ -19203,17 +19319,17 @@ function subdivideChunk(chunk, model) {
   }
   return subwords;
 }
-function tokenizeText(text15, model = "gpt-4o") {
-  if (!text15) return [];
+function tokenizeText(text16, model = "gpt-4o") {
+  if (!text16) return [];
   const fragments = [];
   let lastIndex = 0;
   const regex = new RegExp(SPLIT_PATTERN.source, SPLIT_PATTERN.flags);
   let match;
-  while ((match = regex.exec(text15)) !== null) {
+  while ((match = regex.exec(text16)) !== null) {
     const matchStart = match.index;
     const matchText = match[0];
     if (matchStart > lastIndex) {
-      const gap = text15.slice(lastIndex, matchStart);
+      const gap = text16.slice(lastIndex, matchStart);
       fragments.push({
         text: gap,
         charStart: lastIndex,
@@ -19235,24 +19351,24 @@ function tokenizeText(text15, model = "gpt-4o") {
     }
     lastIndex = matchStart + matchText.length;
   }
-  if (lastIndex < text15.length) {
-    const trailing = text15.slice(lastIndex);
+  if (lastIndex < text16.length) {
+    const trailing = text16.slice(lastIndex);
     fragments.push({
       text: trailing,
       charStart: lastIndex,
-      charEnd: text15.length,
+      charEnd: text16.length,
       index: fragments.length
     });
   }
   return fragments.map((f, i) => ({ ...f, index: i }));
 }
-function countTokens(text15, model = "gpt-4o", pricing) {
-  const fragments = tokenizeText(text15, model);
+function countTokens(text16, model = "gpt-4o", pricing) {
+  const fragments = tokenizeText(text16, model);
   const tokenCount = fragments.length;
-  const charCount = text15.length;
-  const trimmed = text15.trim();
+  const charCount = text16.length;
+  const trimmed = text16.trim();
   const wordCount2 = trimmed ? trimmed.split(/\s+/).length : 0;
-  const lineCount = text15 ? text15.split("\n").length : 0;
+  const lineCount = text16 ? text16.split("\n").length : 0;
   const charsPerToken = tokenCount > 0 ? parseFloat((charCount / tokenCount).toFixed(2)) : 0;
   const preset = MODEL_PRESETS.find((p) => p.id === model) || MODEL_PRESETS[0];
   const inputPrice = pricing?.inputPricePer1M ?? preset.defaultInputPer1M;
@@ -19260,6 +19376,7 @@ function countTokens(text15, model = "gpt-4o", pricing) {
   const estimatedInputCost = parseFloat((tokenCount / 1e6 * inputPrice).toFixed(6));
   const estimatedOutputCost = parseFloat((tokenCount / 1e6 * outputPrice).toFixed(6));
   return {
+    accuracy: "estimate",
     model,
     tokenCount,
     charCount,
@@ -19269,6 +19386,37 @@ function countTokens(text15, model = "gpt-4o", pricing) {
     estimatedInputCost,
     estimatedOutputCost,
     fragments
+  };
+}
+async function countTokensForModel(text16, model = "gpt-4o", pricing) {
+  const labels = { "GPT-4o (o200k)": "gpt-4o", "GPT-4 (cl100k)": "gpt-4", "Claude 3.5 Sonnet / 4": "claude-3-5", "Gemini 1.5 / 2.0": "gemini-1-5", "Llama 3 / 3.3": "llama-3", "Generic BPE": "generic-bpe" };
+  model = labels[model] ?? model;
+  if (!MODEL_PRESETS.some((value) => value.id === model)) throw new Error("Choose a supported tokenizer or an explicitly estimated model family.");
+  if (text16.length > 1e5) throw new Error("Token counting supports up to 100,000 characters. Split larger prompts into smaller parts.");
+  for (const price of [pricing?.inputPricePer1M, pricing?.outputPricePer1M]) {
+    if (price !== void 0 && (!Number.isFinite(price) || price < 0)) throw new Error("Prices must be finite nonnegative numbers.");
+  }
+  const estimated = countTokens(text16, model, pricing);
+  if (model !== "gpt-4o" && model !== "gpt-4") return { ...estimated, accuracy: "estimate", encoding: "heuristic" };
+  const codec = model === "gpt-4o" ? await import("gpt-tokenizer/encoding/o200k_base") : await import("gpt-tokenizer/encoding/cl100k_base");
+  const tokenIds = codec.encode(text16, { disallowedSpecial: /* @__PURE__ */ new Set() });
+  let offset = 0;
+  const fragments = Array.from(codec.decodeGenerator(tokenIds), (part, index) => {
+    const fragment = { text: part, charStart: offset, charEnd: offset + part.length, index };
+    offset += part.length;
+    return fragment;
+  });
+  const preset = MODEL_PRESETS.find((value) => value.id === model);
+  return {
+    ...estimated,
+    accuracy: "exact",
+    encoding: model === "gpt-4o" ? "o200k_base" : "cl100k_base",
+    tokenIds,
+    tokenCount: tokenIds.length,
+    fragments,
+    charsPerToken: tokenIds.length ? Number((text16.length / tokenIds.length).toFixed(2)) : 0,
+    estimatedInputCost: Number((tokenIds.length / 1e6 * (pricing?.inputPricePer1M ?? preset.defaultInputPer1M)).toFixed(6)),
+    estimatedOutputCost: Number((tokenIds.length / 1e6 * (pricing?.outputPricePer1M ?? preset.defaultOutputPer1M)).toFixed(6))
   };
 }
 function repairJson(malformedJson, options) {
@@ -19295,19 +19443,19 @@ function repairJson(malformedJson, options) {
     };
   } catch {
   }
-  let text15 = malformedJson.trim();
-  if (/```(?:json)?\s*[\s\S]*?```/.test(text15)) {
-    const fenceMatch = text15.match(/```(?:json)?\s*([\s\S]*?)```/);
+  let text16 = malformedJson.trim();
+  if (/```(?:json)?\s*[\s\S]*?```/.test(text16)) {
+    const fenceMatch = text16.match(/```(?:json)?\s*([\s\S]*?)```/);
     if (fenceMatch) {
-      text15 = fenceMatch[1].trim();
+      text16 = fenceMatch[1].trim();
       repairsApplied.push("Stripped markdown code fences (```json)");
     }
-  } else if (text15.startsWith("```")) {
-    text15 = text15.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
+  } else if (text16.startsWith("```")) {
+    text16 = text16.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
     repairsApplied.push("Stripped opening/closing code fences");
   }
-  const firstBrace = text15.indexOf("{");
-  const firstBracket = text15.indexOf("[");
+  const firstBrace = text16.indexOf("{");
+  const firstBracket = text16.indexOf("[");
   let startIndex = -1;
   if (firstBrace !== -1 && firstBracket !== -1) {
     startIndex = Math.min(firstBrace, firstBracket);
@@ -19317,9 +19465,9 @@ function repairJson(malformedJson, options) {
     startIndex = firstBracket;
   }
   if (startIndex > 0) {
-    const prefix = text15.slice(0, startIndex);
+    const prefix = text16.slice(0, startIndex);
     if (!prefix.includes('"') && !prefix.includes("'")) {
-      text15 = text15.slice(startIndex);
+      text16 = text16.slice(startIndex);
       repairsApplied.push("Stripped conversational preamble before JSON structure");
     }
   }
@@ -19328,9 +19476,9 @@ function repairJson(malformedJson, options) {
   let quoteChar = "";
   let isEscaped = false;
   let hasComments = false;
-  for (let i = 0; i < text15.length; i++) {
-    const ch = text15[i];
-    const next = text15[i + 1];
+  for (let i = 0; i < text16.length; i++) {
+    const ch = text16[i];
+    const next = text16[i + 1];
     if (inString) {
       cleanedComments += ch;
       if (isEscaped) {
@@ -19347,13 +19495,13 @@ function repairJson(malformedJson, options) {
         cleanedComments += ch;
       } else if (ch === "/" && next === "/") {
         hasComments = true;
-        while (i < text15.length && text15[i] !== "\n") {
+        while (i < text16.length && text16[i] !== "\n") {
           i++;
         }
       } else if (ch === "/" && next === "*") {
         hasComments = true;
         i += 2;
-        while (i < text15.length && !(text15[i] === "*" && text15[i + 1] === "/")) {
+        while (i < text16.length && !(text16[i] === "*" && text16[i + 1] === "/")) {
           i++;
         }
         i++;
@@ -19364,7 +19512,7 @@ function repairJson(malformedJson, options) {
   }
   if (hasComments) {
     repairsApplied.push("Removed comments (// and /* */)");
-    text15 = cleanedComments;
+    text16 = cleanedComments;
   }
   const pythonLiterals = [
     { pattern: /\bTrue\b/g, replacement: "true", label: "True \u2192 true" },
@@ -19375,8 +19523,8 @@ function repairJson(malformedJson, options) {
   ];
   let convertedLiterals = false;
   for (const lit of pythonLiterals) {
-    if (lit.pattern.test(text15)) {
-      text15 = text15.replace(lit.pattern, lit.replacement);
+    if (lit.pattern.test(text16)) {
+      text16 = text16.replace(lit.pattern, lit.replacement);
       convertedLiterals = true;
     }
   }
@@ -19388,8 +19536,8 @@ function repairJson(malformedJson, options) {
   quoteChar = "";
   isEscaped = false;
   let hasSingleQuotes = false;
-  for (let i = 0; i < text15.length; i++) {
-    const ch = text15[i];
+  for (let i = 0; i < text16.length; i++) {
+    const ch = text16[i];
     if (inString) {
       if (isEscaped) {
         normalizedQuotes += ch;
@@ -19422,21 +19570,21 @@ function repairJson(malformedJson, options) {
   }
   if (hasSingleQuotes) {
     repairsApplied.push("Replaced single quotes and backticks with valid double quotes");
-    text15 = normalizedQuotes;
+    text16 = normalizedQuotes;
   }
   const unquotedKeyRegex = /([{,]\s*)([a-zA-Z_$][a-zA-Z0-9_$-]*)(\s*:)/g;
-  if (unquotedKeyRegex.test(text15)) {
-    text15 = text15.replace(unquotedKeyRegex, '$1"$2"$3');
+  if (unquotedKeyRegex.test(text16)) {
+    text16 = text16.replace(unquotedKeyRegex, '$1"$2"$3');
     repairsApplied.push("Quoted unquoted object keys");
   }
   const trailingCommaRegex = /,\s*([}\]])/g;
-  if (trailingCommaRegex.test(text15)) {
-    text15 = text15.replace(trailingCommaRegex, "$1");
+  if (trailingCommaRegex.test(text16)) {
+    text16 = text16.replace(trailingCommaRegex, "$1");
     repairsApplied.push("Removed trailing commas in objects and arrays");
   }
   const missingCommaRegex = /(["'\dtruefalsenull\]}])(\s*[\r\n]+\s*)(["'{\[]|[a-zA-Z_$])/g;
   let addedCommas = false;
-  text15 = text15.replace(missingCommaRegex, (match, p1, p2, p3) => {
+  text16 = text16.replace(missingCommaRegex, (match, p1, p2, p3) => {
     if (p1.endsWith(",") || p1.endsWith(":")) return match;
     addedCommas = true;
     return `${p1},${p2}${p3}`;
@@ -19447,8 +19595,8 @@ function repairJson(malformedJson, options) {
   const bracketStack = [];
   inString = false;
   isEscaped = false;
-  for (let i = 0; i < text15.length; i++) {
-    const ch = text15[i];
+  for (let i = 0; i < text16.length; i++) {
+    const ch = text16[i];
     if (inString) {
       if (isEscaped) {
         isEscaped = false;
@@ -19474,17 +19622,17 @@ function repairJson(malformedJson, options) {
     }
   }
   if (inString) {
-    text15 += '"';
+    text16 += '"';
     repairsApplied.push("Closed unclosed string quotation");
   }
-  text15 = text15.replace(/,\s*$/, "");
+  text16 = text16.replace(/,\s*$/, "");
   if (bracketStack.length > 0) {
     const closingBrackets = bracketStack.reverse().map((b) => b === "{" ? "}" : "]").join("");
-    text15 += closingBrackets;
+    text16 += closingBrackets;
     repairsApplied.push(`Balanced truncated brackets/braces (${closingBrackets})`);
   }
   try {
-    const parsed = JSON.parse(text15);
+    const parsed = JSON.parse(text16);
     const space = options?.indent === "compact" ? void 0 : options?.indent ?? 2;
     const formatted = JSON.stringify(parsed, null, space);
     return {
@@ -19497,7 +19645,7 @@ function repairJson(malformedJson, options) {
   } catch (err) {
     return {
       success: false,
-      repaired: text15,
+      repaired: text16,
       original,
       repairsApplied,
       error: err instanceof Error ? err.message : String(err)
@@ -19513,11 +19661,11 @@ function extractTemplateVariables(template) {
   }
   return Array.from(vars);
 }
-function interpolateString(template, record2) {
+function interpolateString(template, record3) {
   const missing = [];
   const result3 = template.replace(/\{\{?\s*([a-zA-Z0-9_$-]+)\s*\}?\}/g, (match, varName) => {
-    if (Object.prototype.hasOwnProperty.call(record2, varName) && record2[varName] !== void 0) {
-      return String(record2[varName]);
+    if (Object.prototype.hasOwnProperty.call(record3, varName) && record3[varName] !== void 0) {
+      return String(record3[varName]);
     }
     if (!missing.includes(varName)) {
       missing.push(varName);
@@ -19531,25 +19679,25 @@ function interpolatePrompt(options) {
   const combinedText = `${template} ${systemTemplate || ""} ${assistantTemplate || ""}`;
   const variables = extractTemplateVariables(combinedText);
   const effectiveRecords = records.length > 0 ? records : [{}];
-  const results = effectiveRecords.map((record2, index) => {
+  const results = effectiveRecords.map((record3, index) => {
     const missingSet = /* @__PURE__ */ new Set();
-    const userInterp = interpolateString(template, record2);
+    const userInterp = interpolateString(template, record3);
     userInterp.missing.forEach((m) => missingSet.add(m));
     const messages = [];
     if (systemTemplate && systemTemplate.trim()) {
-      const sysInterp = interpolateString(systemTemplate, record2);
+      const sysInterp = interpolateString(systemTemplate, record3);
       sysInterp.missing.forEach((m) => missingSet.add(m));
       messages.push({ role: "system", content: sysInterp.result });
     }
     messages.push({ role: "user", content: userInterp.result });
     if (assistantTemplate && assistantTemplate.trim()) {
-      const asstInterp = interpolateString(assistantTemplate, record2);
+      const asstInterp = interpolateString(assistantTemplate, record3);
       asstInterp.missing.forEach((m) => missingSet.add(m));
       messages.push({ role: "assistant", content: asstInterp.result });
     }
     return {
       recordIndex: index,
-      record: record2,
+      record: record3,
       interpolatedPrompt: userInterp.result,
       messages,
       missingVariables: Array.from(missingSet)
@@ -19591,10 +19739,10 @@ ${msg.content}`);
 }
 function parseVectorInput(input4) {
   if (!input4 || !input4.trim()) return [];
-  const text15 = input4.trim();
-  if (text15.startsWith("[") && text15.endsWith("]")) {
+  const text16 = input4.trim();
+  if (text16.startsWith("[") && text16.endsWith("]")) {
     try {
-      const arr = JSON.parse(text15);
+      const arr = JSON.parse(text16);
       if (Array.isArray(arr)) {
         return arr.map((x) => {
           const num = Number(x);
@@ -19605,7 +19753,7 @@ function parseVectorInput(input4) {
     } catch {
     }
   }
-  const tokens2 = text15.split(/[\s,]+/).filter(Boolean);
+  const tokens2 = text16.split(/[\s,]+/).filter(Boolean);
   return tokens2.map((token) => {
     const clean = token.replace(/^[[(]|[\])]$/g, "");
     const num = Number(clean);
@@ -20008,11 +20156,11 @@ function formatMarkdownTable(table3) {
     lines3.push(`*Table: ${table3.caption.replace(/\r?\n/g, " ").trim()}*
 `);
   }
-  const headers2 = table3.headers.map(
+  const headers3 = table3.headers.map(
     (h) => (h || "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim()
   );
-  const headerLine = `| ${headers2.join(" | ")} |`;
-  const dividerLine = `| ${headers2.map(() => ":---").join(" | ")} |`;
+  const headerLine = `| ${headers3.join(" | ")} |`;
+  const dividerLine = `| ${headers3.map(() => ":---").join(" | ")} |`;
   lines3.push(headerLine);
   lines3.push(dividerLine);
   for (const row2 of table3.rows || []) {
@@ -22564,7 +22712,7 @@ async function applyWatermark(pdfBuffer, options = {}) {
   const position = options.position ?? "center";
   let embeddedImage = null;
   let font = null;
-  const text15 = options.text?.trim() || "CONFIDENTIAL";
+  const text16 = options.text?.trim() || "CONFIDENTIAL";
   const fontSize = options.fontSize ?? 48;
   const textColor = parseColor2(options.color ?? "#666666");
   if (isImageWatermark) {
@@ -22594,7 +22742,7 @@ async function applyWatermark(pdfBuffer, options = {}) {
       elemWidth = embeddedImage.width * scaleMultiplier;
       elemHeight = embeddedImage.height * scaleMultiplier;
     } else {
-      elemWidth = font.widthOfTextAtSize(text15, fontSize);
+      elemWidth = font.widthOfTextAtSize(text16, fontSize);
       elemHeight = font.heightAtSize(fontSize);
     }
     const drawAtCenter = (cx, cy) => {
@@ -22610,7 +22758,7 @@ async function applyWatermark(pdfBuffer, options = {}) {
           rotate: degrees(rotDeg)
         });
       } else {
-        page.drawText(text15, {
+        page.drawText(text16, {
           x,
           y,
           size: fontSize,
@@ -22674,30 +22822,30 @@ async function applyPageNumbers(pdfBuffer, options = {}) {
     const pageHeight = page.getHeight();
     const pageNum = startNumber + i;
     const totalCount = totalPages;
-    let text15 = "";
+    let text16 = "";
     switch (format3) {
       case "page-x-of-y":
-        text15 = `Page ${pageNum} of ${totalCount}`;
+        text16 = `Page ${pageNum} of ${totalCount}`;
         break;
       case "x-of-y":
-        text15 = `${pageNum} / ${totalCount}`;
+        text16 = `${pageNum} / ${totalCount}`;
         break;
       case "x":
-        text15 = `${pageNum}`;
+        text16 = `${pageNum}`;
         break;
       case "roman-lower":
-        text15 = toRoman(pageNum, false);
+        text16 = toRoman(pageNum, false);
         break;
       case "roman-upper":
-        text15 = toRoman(pageNum, true);
+        text16 = toRoman(pageNum, true);
         break;
       case "custom":
-        text15 = `${options.customPrefix ?? ""}${pageNum}${options.customSuffix ?? ""}`;
+        text16 = `${options.customPrefix ?? ""}${pageNum}${options.customSuffix ?? ""}`;
         break;
       default:
-        text15 = `Page ${pageNum} of ${totalCount}`;
+        text16 = `Page ${pageNum} of ${totalCount}`;
     }
-    const textWidth = font.widthOfTextAtSize(text15, fontSize);
+    const textWidth = font.widthOfTextAtSize(text16, fontSize);
     const textHeight = font.heightAtSize(fontSize);
     let x = margin;
     if (alignment === "center") {
@@ -22713,7 +22861,7 @@ async function applyPageNumbers(pdfBuffer, options = {}) {
     } else {
       y = margin;
     }
-    page.drawText(text15, {
+    page.drawText(text16, {
       x,
       y,
       size: fontSize,
@@ -22909,8 +23057,8 @@ function validateXlsx(bytes2, signal) {
           cellText = 0;
         }
       });
-      parser.on("text", (text15) => {
-        if (inText && (cellText += text15.length) > LIMITS.cellCharacters) fail6("Cell text is limited to 32,767 characters.");
+      parser.on("text", (text16) => {
+        if (inText && (cellText += text16.length) > LIMITS.cellCharacters) fail6("Cell text is limited to 32,767 characters.");
       });
       parser.on("closetag", (tag) => {
         depth--;
@@ -23176,12 +23324,12 @@ function cachedWarnings(sheet2) {
   return formulas(sheet2) ? ["Formula cells use their cached results only; formulas are not evaluated. Missing cached results export as empty cells/null."] : [];
 }
 function safeText(value, state) {
-  const text15 = textValue2(value), cached = resolved(value);
-  if (typeof cached !== "number" && typeof cached !== "boolean" && !(cached instanceof Date) && /^[\s\x00-\x20\x7f]*[=+\-@]/.test(text15)) {
+  const text16 = textValue2(value), cached = resolved(value);
+  if (typeof cached !== "number" && typeof cached !== "boolean" && !(cached instanceof Date) && /^[\s\x00-\x20\x7f]*[=+\-@]/.test(text16)) {
     state.changed = true;
-    return `'${text15}`;
+    return `'${text16}`;
   }
-  return text15;
+  return text16;
 }
 function column2(values, width2, field = "column") {
   const raw = string(values, field);
@@ -23233,14 +23381,14 @@ async function sourceText(values, signal) {
     const file4 = inputFile(values.textFile, "textFile");
     const bytes2 = new Uint8Array(await file4.arrayBuffer());
     cancelled(signal);
-    let text15;
+    let text16;
     try {
-      text15 = new TextDecoder("utf-8", { fatal: true }).decode(bytes2);
+      text16 = new TextDecoder("utf-8", { fatal: true }).decode(bytes2);
     } catch {
       throw new SpreadsheetError("CSV/TSV files must use valid UTF-8.", "textFile");
     }
-    if (text15.length > LIMITS.textCharacters) throw new SpreadsheetError("Delimited input is limited to 2,000,000 characters.", "textFile");
-    return text15;
+    if (text16.length > LIMITS.textCharacters) throw new SpreadsheetError("Delimited input is limited to 2,000,000 characters.", "textFile");
+    return text16;
   }
   return string(values, "source").replace(/^\uFEFF/, "");
 }
@@ -23264,15 +23412,15 @@ async function fromText(id, values, signal) {
     }
     if (!Array.isArray(data) || data.some((item) => !item || typeof item !== "object" || Array.isArray(item))) throw new SpreadsheetError("JSON must be an array of objects.", "source");
     if (data.length >= LIMITS.rows) throw new SpreadsheetError("JSON input exceeds the row limit.", "source");
-    const headers2 = [], seen = /* @__PURE__ */ new Set();
+    const headers3 = [], seen = /* @__PURE__ */ new Set();
     for (const object3 of data) for (const key2 of Object.keys(object3)) if (!seen.has(key2)) {
       seen.add(key2);
-      headers2.push(key2);
-      if (headers2.length > LIMITS.columns) throw new SpreadsheetError("JSON input exceeds 512 columns.", "source");
+      headers3.push(key2);
+      if (headers3.length > LIMITS.columns) throw new SpreadsheetError("JSON input exceeds 512 columns.", "source");
     }
-    dimensions2(data.length ? data.length + 1 : 0, headers2.length);
-    if (data.length && !headers2.length) throw new SpreadsheetError("Nonempty JSON arrays require at least one object key to create spreadsheet columns.", "source");
-    rows3 = data.length ? [headers2, ...data.map((object3) => headers2.map((key2) => {
+    dimensions2(data.length ? data.length + 1 : 0, headers3.length);
+    if (data.length && !headers3.length) throw new SpreadsheetError("Nonempty JSON arrays require at least one object key to create spreadsheet columns.", "source");
+    rows3 = data.length ? [headers3, ...data.map((object3) => headers3.map((key2) => {
       const value = object3[key2];
       if (value === null || value === void 0) return null;
       if (["string", "number", "boolean"].includes(typeof value)) return value;
@@ -23380,36 +23528,36 @@ async function runSpreadsheet(id, values, signal) {
   if (id === "spreadsheet-column-analyzer") return { data: analyze(sheet2, column2(values, width2)), warnings: [...cached, "Analysis excludes the first/header row. Unique count includes empty values; statistics are emitted only when every nonempty value is numeric."] };
   if (id === "excel-to-csv" || id === "excel-to-tsv") {
     const state = { changed: false };
-    const text15 = stringifyCsv(range2(rows3).map((r) => range2(width2).map((c) => safeText(cellValue(sheet2.getCell(r, c)), state))), id === "excel-to-tsv" ? "	" : ",");
-    if (text15.length > LIMITS.textCharacters) throw new SpreadsheetError("Text output exceeds 2,000,000 characters.");
+    const text16 = stringifyCsv(range2(rows3).map((r) => range2(width2).map((c) => safeText(cellValue(sheet2.getCell(r, c)), state))), id === "excel-to-tsv" ? "	" : ",");
+    if (text16.length > LIMITS.textCharacters) throw new SpreadsheetError("Text output exceeds 2,000,000 characters.");
     const extension = id === "excel-to-tsv" ? "tsv" : "csv";
-    return { text: text15, files: [{ name: `${outputName(sheet2.name)}.${extension}`, blob: new Blob([text15], { type: `${extension === "tsv" ? "text/tab-separated-values" : "text/csv"};charset=utf-8` }) }], data: extension === "csv" ? counts(sheet2) : {}, warnings: [...cached, injectionWarning] };
+    return { text: text16, files: [{ name: `${outputName(sheet2.name)}.${extension}`, blob: new Blob([text16], { type: `${extension === "tsv" ? "text/tab-separated-values" : "text/csv"};charset=utf-8` }) }], data: extension === "csv" ? counts(sheet2) : {}, warnings: [...cached, injectionWarning] };
   }
   if (id === "excel-to-json") {
     const state = { changed: false }, usedHeaders = /* @__PURE__ */ new Set();
-    const headers2 = uniqueHeaders(sheet2, width2).map((header) => {
+    const headers3 = uniqueHeaders(sheet2, width2).map((header) => {
       const base = safeText(header, state);
       let name3 = base, suffix = 2;
       while (usedHeaders.has(name3)) name3 = `${base}_${suffix++}`;
       usedHeaders.add(name3);
       return name3;
     });
-    const data2 = range2(Math.max(0, rows3 - 1)).map((r) => Object.fromEntries(headers2.map((header, c) => {
+    const data2 = range2(Math.max(0, rows3 - 1)).map((r) => Object.fromEntries(headers3.map((header, c) => {
       const value = cellValue(sheet2.getCell(r + 1, c + 1)), scalar2 = jsonValue(value);
       return [header, typeof scalar2 === "string" ? safeText(value, state) : scalar2];
     })));
-    const text15 = JSON.stringify(data2, null, 2);
-    if (text15.length > LIMITS.textCharacters) throw new SpreadsheetError("JSON output exceeds 2,000,000 characters.");
-    return { text: text15, data: counts(sheet2), warnings: [...cached, injectionWarning, "The first row supplies headers; empty headers become Column N, duplicate/colliding names receive _2, _3 suffixes. Dates export as ISO strings, empty cells as null, errors as text."] };
+    const text16 = JSON.stringify(data2, null, 2);
+    if (text16.length > LIMITS.textCharacters) throw new SpreadsheetError("JSON output exceeds 2,000,000 characters.");
+    return { text: text16, data: counts(sheet2), warnings: [...cached, injectionWarning, "The first row supplies headers; empty headers become Column N, duplicate/colliding names receive _2, _3 suffixes. Dates export as ISO strings, empty cells as null, errors as text."] };
   }
   if (id === "xlsx-to-html") {
     const state = { changed: false };
-    const escape = (text16) => text16.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    const text15 = `<table>
+    const escape = (text17) => text17.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const text16 = `<table>
 ${range2(rows3).map((r) => `  <tr>${range2(width2).map((c) => `<${r === 1 ? 'th scope="col"' : "td"}>${escape(safeText(cellValue(sheet2.getCell(r, c)), state))}</${r === 1 ? "th" : "td"}>`).join("")}</tr>`).join("\n")}
 </table>`;
-    if (text15.length > LIMITS.textCharacters) throw new SpreadsheetError("HTML output exceeds 2,000,000 characters.");
-    return { text: text15, data: counts(sheet2), warnings: [...cached, injectionWarning, "HTML is escaped inert table source; hyperlinks, scripts and styles are not included."] };
+    if (text16.length > LIMITS.textCharacters) throw new SpreadsheetError("HTML output exceeds 2,000,000 characters.");
+    return { text: text16, data: counts(sheet2), warnings: [...cached, injectionWarning, "HTML is escaped inert table source; hyperlinks, scripts and styles are not included."] };
   }
   const target = new Excel.Workbook(), warnings = [retention, formulaWarning, "HYPERLINK formulas are flattened to cached results."];
   const data = {};
@@ -23537,9 +23685,9 @@ function detectDelimiter2(input4) {
 function csvToJsonRows(input4, options = {}) {
   const rows3 = parseCsv3(input4, options);
   if (!rows3.length) throw new Error("CSV is empty.");
-  const headers2 = options.headers ?? rows3.shift();
-  if (headers2.some((h) => !h)) throw new Error("CSV headers cannot be empty.");
-  return rows3.map((r) => Object.fromEntries(headers2.map((h, i) => [h, r[i] ?? ""])));
+  const headers3 = options.headers ?? rows3.shift();
+  if (headers3.some((h) => !h)) throw new Error("CSV headers cannot be empty.");
+  return rows3.map((r) => Object.fromEntries(headers3.map((h, i) => [h, r[i] ?? ""])));
 }
 function csvToJson2(input4, options) {
   return JSON.stringify(csvToJsonRows(input4, options), null, 2);
@@ -23548,8 +23696,8 @@ function jsonToCsv3(value, delimiter = ",") {
   const parsed = typeof value === "string" ? parseJson2(value) : value;
   if (!Array.isArray(parsed) || parsed.some((r) => !isObject(r))) throw new Error("Expected a JSON array of objects.");
   const rows3 = parsed;
-  const headers2 = [...new Set(rows3.flatMap((r) => Object.keys(r)))];
-  return stringifyCsv2([headers2, ...rows3.map((r) => headers2.map((h) => r[h]))], delimiter);
+  const headers3 = [...new Set(rows3.flatMap((r) => Object.keys(r)))];
+  return stringifyCsv2([headers3, ...rows3.map((r) => headers3.map((h) => r[h]))], delimiter);
 }
 
 // lib/tools/image/metadata.ts
@@ -23616,9 +23764,9 @@ function tiff(bytes2) {
       bound(data, size * count2);
       let value;
       if (type === 2) {
-        const text15 = bytes2.subarray(data, data + count2);
-        if (text15[text15.length - 1] !== 0 || text15.some((b) => b > 127)) fail7();
-        value = String.fromCharCode(...text15.subarray(0, text15.length - 1));
+        const text16 = bytes2.subarray(data, data + count2);
+        if (text16[text16.length - 1] !== 0 || text16.some((b) => b > 127)) fail7();
+        value = String.fromCharCode(...text16.subarray(0, text16.length - 1));
       } else if (count2 !== 1) fail7();
       else if (type === 3) value = u16(data);
       else if (type === 4) value = u32(data);
@@ -24084,9 +24232,9 @@ function toArrayBuffer(bytes2) {
 function defaultStem(name3) {
   return path3.basename(name3, path3.extname(name3)) || "output";
 }
-function inspectSvgHeader(text15) {
-  if (!/<svg[\s>]/i.test(text15)) return null;
-  const parsed = svgRasterSource(text15);
+function inspectSvgHeader(text16) {
+  if (!/<svg[\s>]/i.test(text16)) return null;
+  const parsed = svgRasterSource(text16);
   return { width: parsed.width, height: parsed.height, mimeType: "image/svg+xml" };
 }
 async function executeNodeFileTool(slug2, rawInput = "", rawOptions = {}) {
@@ -25285,6 +25433,8 @@ function getToolSampleArgs(tool) {
     case "csp-builder":
       return { input: `{"default-src":["'self'"],"script-src":["'self'"]}` };
     // AI & Prompt Engineering
+    case "har-analyzer":
+      return { input: '{"log":{"version":"1.2","entries":[]}}' };
     case "ai-token-counter":
       return { input: "Count tokens cleanly across models.", options: { model: "gpt-4o" } };
     case "json-repair":
@@ -25792,6 +25942,10 @@ async function executeNodePureTool(slugOrId, rawInput = "", rawOptions = {}) {
       return res.text || JSON.stringify(res.data ?? res, null, 2);
     }
     case "API": {
+      if (id === "har-analyzer") {
+        const { analyzeHar: analyzeHar2 } = await Promise.resolve().then(() => (init_engine(), engine_exports));
+        return JSON.stringify(analyzeHar2(input4), null, 2);
+      }
       if (id === "curl-to-any-language") {
         const res2 = await curlToCode(input4 || String(opts.curl ?? ""), opts.target ? String(opts.target) : "fetch");
         return res2.code;
@@ -26076,7 +26230,7 @@ async function executeNodePureTool(slugOrId, rawInput = "", rawOptions = {}) {
     }
     case "AI & Prompt Engineering": {
       if (id === "ai-token-counter") {
-        return JSON.stringify(countTokens(input4, opts.model ?? "gpt-4o"), null, 2);
+        return JSON.stringify(await countTokensForModel(input4, String(opts.model ?? "gpt-4o")), null, 2);
       }
       if (id === "json-repair") {
         return JSON.stringify(repairJson(input4), null, 2);
@@ -26753,19 +26907,19 @@ async function executeMcpTool(name3, args = {}, license) {
         break;
       }
       case "codestation_base64": {
-        const text15 = String(args.text ?? "");
+        const text16 = String(args.text ?? "");
         const action = String(args.action ?? "encode");
         const urlSafe = Boolean(args.urlSafe);
         if (action !== "encode" && action !== "decode") {
           throw new Error(`Invalid Base64 action "${action}". Expected "encode" or "decode".`);
         }
         if (action === "encode") {
-          outputText = urlSafe ? encodeBase64Url(text15) : Buffer.from(text15, "utf-8").toString("base64");
+          outputText = urlSafe ? encodeBase64Url(text16) : Buffer.from(text16, "utf-8").toString("base64");
         } else {
           if (urlSafe) {
-            outputText = decodeBase64Url(text15);
+            outputText = decodeBase64Url(text16);
           } else {
-            const cleaned = text15.replace(/\s+/g, "");
+            const cleaned = text16.replace(/\s+/g, "");
             if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(cleaned)) {
               throw new Error("Invalid standard Base64 input.");
             }
@@ -26775,15 +26929,15 @@ async function executeMcpTool(name3, args = {}, license) {
         break;
       }
       case "codestation_url_codec": {
-        const text15 = String(args.text ?? "");
+        const text16 = String(args.text ?? "");
         const action = String(args.action ?? "encode");
-        outputText = action === "encode" ? encodeUrlComponent(text15) : decodeUrlComponent(text15);
+        outputText = action === "encode" ? encodeUrlComponent(text16) : decodeUrlComponent(text16);
         break;
       }
       case "codestation_hex_codec": {
-        const text15 = String(args.text ?? "");
+        const text16 = String(args.text ?? "");
         const action = String(args.action ?? "encode");
-        outputText = action === "encode" ? encodeHexadecimal(text15) : decodeHexadecimal(text15);
+        outputText = action === "encode" ? encodeHexadecimal(text16) : decodeHexadecimal(text16);
         break;
       }
       case "codestation_format_json": {
@@ -26805,9 +26959,9 @@ async function executeMcpTool(name3, args = {}, license) {
         break;
       }
       case "codestation_case_convert": {
-        const text15 = String(args.text ?? "");
+        const text16 = String(args.text ?? "");
         const targetCase = String(args.targetCase ?? "camel");
-        outputText = convertCase(text15, targetCase);
+        outputText = convertCase(text16, targetCase);
         break;
       }
       case "codestation_text_diff": {
@@ -26862,15 +27016,15 @@ async function executeMcpTool(name3, args = {}, license) {
         break;
       }
       case "codestation_html_codec": {
-        const text15 = args.text;
+        const text16 = args.text;
         const action = String(args.action ?? "");
-        if (typeof text15 !== "string") {
+        if (typeof text16 !== "string") {
           throw new Error("A text string is required.");
         }
         if (action !== "encode" && action !== "decode") {
           throw new Error(`Invalid action "${action}". Expected "encode" or "decode".`);
         }
-        outputText = action === "encode" ? encodeHtml(text15) : decodeHtml(text15);
+        outputText = action === "encode" ? encodeHtml(text16) : decodeHtml(text16);
         break;
       }
       case "codestation_csv_json": {
@@ -26906,14 +27060,14 @@ async function executeMcpTool(name3, args = {}, license) {
         break;
       }
       case "codestation_token_count": {
-        const text15 = String(args.text ?? args.input ?? "");
+        const text16 = String(args.text ?? args.input ?? "");
         const model = args.model ? String(args.model) : "gpt-4o";
-        outputText = JSON.stringify(countTokens(text15, model), null, 2);
+        outputText = JSON.stringify(countTokens(text16, model), null, 2);
         break;
       }
       // --- Pro tools ---
       case "codestation_hash": {
-        const text15 = String(args.text ?? "");
+        const text16 = String(args.text ?? "");
         const algo = String(args.algorithm ?? "SHA-256").toUpperCase();
         if (algo !== "SHA-256" && !license.isPro) {
           return {
@@ -26921,20 +27075,20 @@ async function executeMcpTool(name3, args = {}, license) {
             isError: true
           };
         }
-        if (algo === "MD5") outputText = md5(text15);
-        else if (algo === "SHA-1") outputText = sha1(text15);
-        else if (algo === "SHA-256") outputText = await sha256(text15);
-        else if (algo === "SHA-384") outputText = await sha384(text15);
-        else if (algo === "SHA-512") outputText = await sha512(text15);
-        else if (algo === "CRC32") outputText = crc32(text15);
+        if (algo === "MD5") outputText = md5(text16);
+        else if (algo === "SHA-1") outputText = sha1(text16);
+        else if (algo === "SHA-256") outputText = await sha256(text16);
+        else if (algo === "SHA-384") outputText = await sha384(text16);
+        else if (algo === "SHA-512") outputText = await sha512(text16);
+        else if (algo === "CRC32") outputText = crc32(text16);
         else throw new Error(`Unsupported hash algorithm: ${algo}`);
         break;
       }
       case "codestation_hmac": {
-        const text15 = String(args.text ?? "");
+        const text16 = String(args.text ?? "");
         const secret = String(args.secret ?? "");
         const algo = String(args.algorithm ?? "SHA-256").toUpperCase();
-        outputText = algo === "SHA-512" ? await hmacSha512(text15, secret) : await hmacSha256(text15, secret);
+        outputText = algo === "SHA-512" ? await hmacSha512(text16, secret) : await hmacSha256(text16, secret);
         break;
       }
       case "codestation_jwt_decode": {
@@ -26997,9 +27151,9 @@ async function executeMcpTool(name3, args = {}, license) {
       }
       case "codestation_regex_test": {
         const pattern2 = String(args.pattern ?? "");
-        const text15 = String(args.text ?? "");
+        const text16 = String(args.text ?? "");
         const flags2 = String(args.flags ?? "g");
-        outputText = testRegex(pattern2, flags2, text15);
+        outputText = testRegex(pattern2, flags2, text16);
         break;
       }
       case "codestation_json_schema": {
@@ -27311,8 +27465,8 @@ function parseCliFlags(args, valueFlags, multiValueFlags = /* @__PURE__ */ new S
   }
   return { positional, values, multiValues, flags: flags2 };
 }
-function stripAnsi(text15) {
-  return text15.replace(/\x1B\[[0-9;]*[a-zA-Z]/g, "");
+function stripAnsi(text16) {
+  return text16.replace(/\x1B\[[0-9;]*[a-zA-Z]/g, "");
 }
 async function readInput(arg) {
   if (arg && arg !== "-" && !arg.startsWith("-")) {
@@ -27354,17 +27508,17 @@ async function handleCliSubcommand(command, args, io) {
   const isNoColor = args.includes("--no-color") || process.env.NO_COLOR !== void 0;
   const isJson = args.includes("--json");
   const isHelp = args.includes("--help") || args.includes("-h");
-  const writeOut = io?.stdout ?? ((text15) => {
-    process.stdout.write(text15);
+  const writeOut = io?.stdout ?? ((text16) => {
+    process.stdout.write(text16);
   });
-  const writeErr = io?.stderr ?? ((text15) => {
-    process.stderr.write(text15);
+  const writeErr = io?.stderr ?? ((text16) => {
+    process.stderr.write(text16);
   });
-  const out = (text15) => {
-    writeOut(isNoColor ? stripAnsi(text15) : text15);
+  const out = (text16) => {
+    writeOut(isNoColor ? stripAnsi(text16) : text16);
   };
-  const err = (text15) => {
-    writeErr(isNoColor ? stripAnsi(text15) : text15);
+  const err = (text16) => {
+    writeErr(isNoColor ? stripAnsi(text16) : text16);
   };
   const cmd = command.toLowerCase();
   switch (cmd) {

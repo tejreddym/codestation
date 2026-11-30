@@ -12,9 +12,9 @@ import {
 import { serializeToolToWebMcp, serializeToolToLocalMcp } from "@/lib/engine/mcpBridge";
 import { describeToolContract } from "@/lib/engine/__tests__/contractHarness";
 
-describe("Registry Contract & Engine Unification (All 383 Tools)", () => {
-  it("contains the full 383-tool registry", () => {
-    expect(tools).toHaveLength(383);
+describe("Registry Contract & Engine Unification (All 384 Tools)", () => {
+  it("contains the full 384-tool registry", () => {
+    expect(tools).toHaveLength(384);
     expect(stations).toHaveLength(30);
   });
 

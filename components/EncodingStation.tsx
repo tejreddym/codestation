@@ -1,4 +1,5 @@
 "use client";
+import TextResultActions from "./TextResultActions";
 import { useToolHandoff } from "./WorkbenchProvider";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -178,9 +179,7 @@ function Station({ definition }: { definition: EncodingDefinition }) {
         title={contract.outputLabel}
         headingId={`${scope}-output-heading`}
         aria-busy={busy || undefined}
-        actions={result && !result.parts
-          ? <Button size="sm" onClick={() => copy(result.text, "Result")}>Copy</Button>
-          : undefined}
+
         padded
       >
         {result ? <div className={styles.result}>
@@ -197,6 +196,7 @@ function Station({ definition }: { definition: EncodingDefinition }) {
             : <pre className={ui.output} tabIndex={0} aria-label={contract.outputLabel}>{result.text}</pre>}
         </div> : <EmptyState>{busy ? "Processing your input locally…" : `Choose “${contract.action}” to see the result here.`}</EmptyState>}
         {copyError && <Callout kind="error" className={styles.alert}>{copyError}</Callout>}
+        {result && !result.parts && <TextResultActions sourceSlug={definition.slug} value={result.text} onCopy={() => copy(result.text, "Result")} />}
       </Panel>
     </ToolLayout>
     <StatusLine>{linkNotice || notice}</StatusLine>

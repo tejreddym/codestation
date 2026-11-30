@@ -168,8 +168,10 @@ export function detectTools(input: string): Detection[] {
   // 10. JSON
   if (text.startsWith("{") || text.startsWith("[")) {
     try {
-      JSON.parse(text);
+      const value = JSON.parse(text);
+      const har = value && typeof value === "object" && value.log?.version === "1.2" && Array.isArray(value.log.entries);
       return [
+        ...(har ? [match("har-analyzer", "Possible HAR 1.2 capture; inspect requests locally", "HAR network capture", "possible", 99)] : []),
         match("json-formatter", "Valid JSON: format it", "JSON", "high", 98),
         match("json-tree-viewer", "Valid JSON: explore its structure", "JSON", "high", 95),
         match("json-validator", "Valid JSON: validate it", "JSON", "high", 93),

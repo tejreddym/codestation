@@ -8,11 +8,11 @@
     "upgradeUrl": "https://codestation.in/pro"
   },
   "counts": {
-    "totalCatalogTools": 394,
-    "executableTotal": 332,
+    "totalCatalogTools": 395,
+    "executableTotal": 333,
     "freeExecutable": 15,
-    "proExecutable": 317,
-    "nodePure": 304,
+    "proExecutable": 318,
+    "nodePure": 305,
     "nodeFileWired": 28,
     "nodeFileTotal": 73,
     "browserOnly": 17,
@@ -210,10 +210,10 @@
     {
       "id": "api",
       "name": "API",
-      "total": 16,
+      "total": 17,
       "free": 0,
-      "pro": 16,
-      "nodePure": 16,
+      "pro": 17,
+      "nodePure": 17,
       "nodeFile": 0,
       "sampleSlugs": [
         "api-response-formatter",
@@ -614,7 +614,7 @@
       "stationId": "ai-prompts",
       "stationName": "AI & Prompt Engineering",
       "category": "AI & Prompt Engineering",
-      "description": "AI Token Counter & Visualizer: text or prompt to tokenize, target model family, input price ($/1m tokens), output price ($/1m tokens) → total token count, visual token boundaries, estimated api cost, character & word statistics. Process locally in your browser.",
+      "description": "AI Token Counter & Visualizer: text or prompt to tokenize, target model family, input price ($/1m tokens), output price ($/1m tokens) → total token count, decoded text segments, estimated api cost, character & word statistics. Process locally in your browser.",
       "options": [
         {
           "name": "model",
@@ -888,6 +888,20 @@
       "options": [],
       "cliExample": "codestation run graphql-variables-formatter --input '{\"userId\":123}'",
       "pipeExample": "printf %s '{\"userId\":123}' | codestation run graphql-variables-formatter"
+    },
+    {
+      "slug": "har-analyzer",
+      "name": "HAR Network Analyzer",
+      "mcpName": "codestation_har_analyzer",
+      "tier": "pro",
+      "runtime": "node-pure",
+      "stationId": "api",
+      "stationName": "API",
+      "category": "API",
+      "description": "Inspect a browser network capture locally: compare request timings, find HTTP errors, and export a sanitized summary. No requests are replayed or uploaded.",
+      "options": [],
+      "cliExample": "codestation run har-analyzer --input '{\"log\":{\"version\":\"1.2\",\"entries\":[]}}'",
+      "pipeExample": "printf %s '{\"log\":{\"version\":\"1.2\",\"entries\":[]}}' | codestation run har-analyzer"
     },
     {
       "slug": "http-header-builder",

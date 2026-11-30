@@ -465,116 +465,36 @@ Welcome to the documentation. See [Code Station Guide](https://example.com).
   });
 });
 
-describe("Milestone 2: ClipboardOmniTriage Component UI & Interactions", () => {
-  beforeEach(() => {
-    sessionStorage.clear();
-    localStorage.clear();
-    push.mockClear();
+describe("Workbench native discovery", () => {
+  beforeEach(() => { sessionStorage.clear(); localStorage.clear(); push.mockClear(); });
+  afterEach(cleanup);
+  it("starts with one native search field and no clipboard/history controls", () => {
+    render(React.createElement(WorkbenchProvider, null, React.createElement(ClipboardOmniTriage)));
+    expect(screen.getByRole("textbox", { name: "Search Workbench tools" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /clipboard|history/i })).toBeNull();
+    expect(screen.queryByRole("link", { name: /JSON Formatter/ })).toBeNull();
   });
-
-  afterEach(() => {
-    cleanup();
-    vi.restoreAllMocks();
+  it("searches names and offers structured content in the same results", () => {
+    render(React.createElement(WorkbenchProvider, null, React.createElement(ClipboardOmniTriage)));
+    const field = screen.getByRole("textbox", { name: "Search Workbench tools" });
+    fireEvent.change(field, { target: { value: "json formatter" } });
+    expect(screen.getByRole("link", { name: /JSON Formatter/ })).toBeTruthy();
+    fireEvent.change(field, { target: { value: '{"key":"value"}' } });
+    expect(screen.getByText(/Looks like JSON/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("link", { name: /JSON Formatter/ }));
+    expect(push).toHaveBeenCalledWith("/tools/json-formatter");
+    expect(sessionStorage.length).toBe(0);
   });
-
-  it("renders with required placeholder and shortcut hint", () => {
-    render(
-      React.createElement(WorkbenchProvider, null, React.createElement(ClipboardOmniTriage))
-    );
-
-    const input = screen.getByPlaceholderText(
-      "📋 Paste anything here to auto-detect format… (Cmd/Ctrl + V)"
-    );
-    expect(input).toBeDefined();
-    expect(screen.getByText("Smart Clipboard Omni-Triage")).toBeDefined();
-  });
-
-  it("focuses input when Cmd/Ctrl + Shift + V is pressed", () => {
-    render(
-      React.createElement(WorkbenchProvider, null, React.createElement(ClipboardOmniTriage))
-    );
-
-    const input = screen.getByPlaceholderText(
-      "📋 Paste anything here to auto-detect format… (Cmd/Ctrl + V)"
-    ) as HTMLTextAreaElement;
-
-    // Dispatch global shortcut event
-    fireEvent.keyDown(window, {
-      key: "v",
-      code: "KeyV",
-      metaKey: true,
-      shiftKey: true,
-    });
-
-    expect(document.activeElement).toBe(input);
-  });
-
-  it("displays visual format badge and confidence score upon entering text", async () => {
-    render(
-      React.createElement(WorkbenchProvider, null, React.createElement(ClipboardOmniTriage))
-    );
-
-    const input = screen.getByPlaceholderText(
-      "📋 Paste anything here to auto-detect format… (Cmd/Ctrl + V)"
-    );
-
-    fireEvent.change(input, { target: { value: '{"key": "value"}' } });
-
-    await waitFor(() => {
-      expect(screen.getByText("JSON")).toBeDefined();
-      expect(screen.getByText("High Confidence")).toBeDefined();
-      expect(screen.getByText("Confidence: 98%")).toBeDefined();
-    });
-  });
-
-  it("one-click deep links to tool route with input prefill and persists in sessionStorage", async () => {
-    render(
-      React.createElement(WorkbenchProvider, null, React.createElement(ClipboardOmniTriage))
-    );
-
-    const input = screen.getByPlaceholderText(
-      "📋 Paste anything here to auto-detect format… (Cmd/Ctrl + V)"
-    );
-
-    fireEvent.change(input, { target: { value: "192.168.1.0/24" } });
-
-    await waitFor(() => {
-      expect(screen.getByText("CIDR / IP Range")).toBeDefined();
-    });
-
-    const openBtn = screen.getByRole("button", { name: /Open in CIDR Subnet Calculator/i });
-    fireEvent.click(openBtn);
-
-    expect(push).toHaveBeenCalledWith(
-      expect.stringContaining("/tools/cidr-calculator?input=192.168.1.0%2F24")
-    );
-
-    // Verify sessionStorage persistence
-    const storedHistory = sessionStorage.getItem("codestation_triage_history");
-    expect(storedHistory).toBeTruthy();
-    expect(storedHistory).toContain("192.168.1.0/24");
-    expect(storedHistory).toContain("CIDR / IP Range");
-
-    const pendingInput = sessionStorage.getItem("codestation_pending_input");
-    expect(pendingInput).toBeTruthy();
-    expect(JSON.parse(pendingInput!).slug).toBe("cidr-calculator");
-  });
-
-  it("clears input on clear button click", async () => {
-    render(
-      React.createElement(WorkbenchProvider, null, React.createElement(ClipboardOmniTriage))
-    );
-
-    const input = screen.getByPlaceholderText(
-      "📋 Paste anything here to auto-detect format… (Cmd/Ctrl + V)"
-    ) as HTMLTextAreaElement;
-
-    fireEvent.change(input, { target: { value: "#D9F975" } });
-    expect(input.value).toBe("#D9F975");
-
-    const clearBtn = screen.getByTitle("Clear input");
-    fireEvent.click(clearBtn);
-
-    expect(input.value).toBe("");
+  it("clears suggestions and leaves native paste shortcuts intact", () => {
+    render(React.createElement(WorkbenchProvider, null, React.createElement(ClipboardOmniTriage)));
+    const field = screen.getByRole("textbox", { name: "Search Workbench tools" }) as HTMLInputElement;
+    fireEvent.change(field, { target: { value: "#D9F975" } });
+    expect(screen.getByText(/Looks like Hex Color/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(field.value).toBe("");
+    expect(screen.queryByText(/Looks like/)).toBeNull();
+    const event = new KeyboardEvent("keydown", { key: "v", ctrlKey: true, shiftKey: true, cancelable: true });
+    window.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
   });
 });

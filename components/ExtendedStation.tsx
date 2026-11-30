@@ -10,6 +10,7 @@ import styles from "./ExtendedStation.module.css";
 import ui from "./ui/ui.module.css";
 import { downloadBlob } from "./ui/useDownload";
 import { useCopy } from "./ui/useCopy";
+import { useToolHandoff } from "./WorkbenchProvider";
 
 function downloadFile(content: string, filename: string, mime = "text/plain") {
   downloadBlob(content, filename, `${mime};charset=utf-8`);
@@ -46,6 +47,14 @@ export default function ExtendedStation({ toolId }: { toolId: ExtendedToolId }) 
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const { copy } = useCopy();
+
+  useToolHandoff(definition.slug, text => {
+    if (toolId !== "conflict-parse") return;
+    setConflictInput(text);
+    setConflictResult(null);
+    setError("");
+    setNotice("");
+  });
 
   async function handleCopy(text: string, label = "Result") {
     const ok = await copy(text);

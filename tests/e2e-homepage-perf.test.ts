@@ -306,7 +306,7 @@ describe("Tier 1: Feature Coverage", () => {
       const eyebrowText = screen.getByText(/PRIVATE TOOLS · WEBMCP BROWSER AI PROTOCOL · 30 STATIONS/i);
       expect(eyebrowText).toBeDefined();
 
-      const introText = screen.getByText(/383 focused utilities across 30 stations/i);
+      const introText = screen.getByText(/384 focused utilities across 30 stations/i);
       expect(introText).toBeDefined();
     });
 
@@ -648,35 +648,23 @@ describe("Tier 2: Boundary & Corner Cases", () => {
       expect(tokensCss).toContain('[data-theme="dark"]');
     });
 
-    it("2.2.5 keyboard shortcut Cmd/Ctrl + Shift + V focuses search on both Mac and Windows modifiers", () => {
+    it("2.2.5 preserves native paste shortcuts without moving focus", () => {
       render(el(HomePage));
       const input = screen.getByRole("combobox", { name: "Search all tools" });
-
-      // 1. MetaKey (Mac)
       input.blur();
-      expect(document.activeElement).not.toBe(input);
-      fireEvent.keyDown(window, { key: "v", code: "KeyV", metaKey: true, shiftKey: true });
-      expect(document.activeElement).toBe(input);
-
-      // 2. CtrlKey (Windows/Linux)
-      input.blur();
-      expect(document.activeElement).not.toBe(input);
-      fireEvent.keyDown(window, { key: "v", code: "KeyV", ctrlKey: true, shiftKey: true });
-      expect(document.activeElement).toBe(input);
-
-      // 3. Regular 'v' without modifier does NOT focus
-      input.blur();
-      fireEvent.keyDown(window, { key: "v", code: "KeyV" });
+      const paste = new KeyboardEvent("keydown", { key: "v", ctrlKey: true, shiftKey: true, cancelable: true });
+      window.dispatchEvent(paste);
+      expect(paste.defaultPrevented).toBe(false);
       expect(document.activeElement).not.toBe(input);
     });
 
-    it("2.2.6 format triage banner renders deep link button when input is detected format", () => {
+    it("2.2.6 format suggestions appear in the existing search result list", () => {
       render(el(HomePage));
       const input = screen.getByRole("combobox", { name: "Search all tools" });
 
       fireEvent.change(input, { target: { value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.t-IDcSemACt8x4iTMCda8Yhe3iZaWbvV5XKSTbuAn0M" } });
-      expect(screen.getByText(/Detected: JWT/i)).toBeDefined();
-      expect(screen.getByRole("button", { name: /Open in JWT Decoder/i })).toBeDefined();
+      expect(screen.getByText(/Looks like JWT/i)).toBeDefined();
+      expect(screen.getByRole("option", { name: /JWT Decoder/i })).toBeDefined();
     });
   });
 
@@ -819,7 +807,7 @@ describe("Tier 3: Cross-Feature Combinations", () => {
     fireEvent.change(input, { target: { value: '{"type":"test"}' } });
 
     const listbox = screen.getByRole("listbox", { name: "Matching tools" });
-    const detected = screen.getByText(/Detected: JSON/i);
+    const detected = screen.getByText(/Looks like JSON/i);
     const detectedChip = detected.closest("[class*='searchTriage']") ?? detected;
     expect(listbox.compareDocumentPosition(detectedChip) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByRole("region", { name: "Your tools" })).toBeNull();
@@ -942,9 +930,8 @@ describe("Tier 4: Real-World Application Scenarios", () => {
 
     const input = screen.getByRole("combobox", { name: "Search all tools" });
 
-    // Step 1: Global shortcut triggers focus
-    input.blur();
-    fireEvent.keyDown(window, { key: "v", code: "KeyV", metaKey: true, shiftKey: true });
+    // The native field keeps ordinary focus and paste behavior.
+    input.focus();
     expect(document.activeElement).toBe(input);
 
     // Step 2: Developer pastes JWT string
@@ -952,17 +939,16 @@ describe("Tier 4: Real-World Application Scenarios", () => {
     fireEvent.change(input, { target: { value: sampleJwt } });
 
     // Step 3: Triage detects format
-    const triageBadge = screen.getByText(/Detected: JWT/i);
+    const triageBadge = screen.getByText(/Looks like JWT/i);
     expect(triageBadge).toBeDefined();
 
     // Step 4: Click deep link
-    const actionBtn = screen.getByRole("button", { name: /Open in JWT Decoder/i });
+    const actionBtn = screen.getByRole("option", { name: /JWT Decoder/i });
     fireEvent.click(actionBtn);
 
-    // Step 5: Input is queued in sessionStorage
-    const pending = sessionStorage.getItem("codestation_pending_input");
-    expect(pending).toBeTruthy();
-    expect(JSON.parse(pending!).slug).toBe("jwt-decoder");
+    // Source text is carried only in client memory.
+    expect(sessionStorage.getItem("codestation_pending_input")).toBeNull();
+    expect(sessionStorage.getItem("codestation_triage_history")).toBeNull();
 
     // Router navigated to tool
     expect(pushMock).toHaveBeenCalledWith(expect.stringContaining("/tools/jwt-decoder"));

@@ -200,8 +200,8 @@ describe("System Integration E2E Suite (R4)", () => {
   // Tier 2: Boundary & Corner Cases (>=5 tests)
   // =========================================================================
   describe("Tier 2: Boundary & Corner Cases", () => {
-    it("T2.1 - tool registry count reflects complete 383-tool catalog", () => {
-      expect(tools.length).toBe(383);
+    it("T2.1 - tool registry count reflects complete 384-tool catalog", () => {
+      expect(tools.length).toBe(384);
       expect(tools.some((t) => t.id === "video-trimmer")).toBe(true);
       expect(tools.some((t) => t.id === "pdf-compressor")).toBe(true);
       expect(tools.some((t) => t.id === "video-thumbnail-generator")).toBe(true);

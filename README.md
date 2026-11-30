@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![tejreddym/codestation MCP server](https://glama.ai/mcp/servers/tejreddym/codestation/badges/score.svg)](https://glama.ai/mcp/servers/tejreddym/codestation)
 
-Code Station is a browser-first developer toolbox featuring **383 utilities (380+)** across **30 specialized stations** for formatting, converting, hashing, inspecting, compressing, and generating data — **100% locally in the browser** with zero server uploads or accounts required.
+Code Station is a browser-first developer toolbox featuring **384 utilities (380+)** across **30 specialized stations** for formatting, converting, hashing, inspecting, compressing, and generating data — **100% locally in the browser** with zero server uploads or accounts required.
 
 - **Web App:** [codestation.in](https://codestation.in)
 - **WebMCP Native Integration:** Supported tools expose the browser-native `document.modelContext` protocol so AI browser agents can discover and execute utilities directly on the page.
@@ -60,7 +60,7 @@ npm run mcp
 
 ## Stations & Highlights
 
-Code Station organizes **383 tools across 30 stations**, including:
+Code Station organizes **384 tools across 30 stations**, including:
 - **JSON & Data, Encoding, Text, Regex, SQL & Database, Spreadsheet, Markdown, YAML/XML/TOML**
 - **Security, WebPKI & Advanced Cryptography, Compression & Archives (ZIP/TAR/Gzip)**
 - **PDF & Video Studios** — client-side PDF merge, split, rotate, watermark, reorder, compress (`pdf-compressor`), video thumbnail & Canva-style overlay editor (`video-thumbnail-generator`), and browser-side video trimmer (`video-trimmer`)
@@ -95,5 +95,9 @@ The production target is Cloudflare Workers through the OpenNext adapter. The re
 ### Licensing
 
 Code Station's open-source web app, browser utilities, and local MCP server/CLI are licensed under the **MIT License**:
-- **Browser Tools, Web App & MCP Server/CLI ([`LICENSE`](LICENSE) — MIT):** All **383 browser-local tools**, stations, UI components, WebMCP integration, pure client-side engines in `lib/tools/`, and the local MCP server & pipeable CLI (`mcp/`, `packages/codestation-mcp/`) are open source under the **MIT License**.
+- **Browser Tools, Web App & MCP Server/CLI ([`LICENSE`](LICENSE) — MIT):** All **384 browser-local tools**, stations, UI components, WebMCP integration, pure client-side engines in `lib/tools/`, and the local MCP server & pipeable CLI (`mcp/`, `packages/codestation-mcp/`) are open source under the **MIT License**.
 - **Billing & License Backend ([`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)):** Only the hosted Pro license issuance, verification, revocation, and Razorpay billing backend endpoints (`app/api/`) remain governed by the **Code Station Commercial License**. Managed Pro/Team license keys for hosted validation and support are available from [codestation.in/pro](https://codestation.in/pro).
+
+## Discovery and workflow improvements
+
+Search examples and intent aliases, compatible output handoffs, metadata-only project collections, content-based local file discovery, genuine local BPE token counting, workflow recovery and the HAR Network Analyzer are documented in [the November 30 feature batch](docs/FEATURE_BATCH_2026_11_30.md).

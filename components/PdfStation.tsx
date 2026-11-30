@@ -1,4 +1,5 @@
 "use client";
+import { useFileHandoff } from "./WorkbenchProvider";
 
 import { useState, useRef, useEffect } from "react";
 import { getPdfDefinition, type PdfToolId } from "@/config/pdf-tools";
@@ -56,6 +57,9 @@ function formatBytes(bytes: number) {
 
 export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
   const definition = getPdfDefinition(toolId)!;
+
+  const sourceRevision = useRef(0);
+  useEffect(() => () => { sourceRevision.current++; }, []);
 
   // Multi-file state for merge and images-to-pdf
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -118,8 +122,11 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
     };
   }, [previewUrl]);
 
+  useFileHandoff(["pdf-split", "pdf-rotate", "pdf-watermark"].includes(toolId) ? toolId : "", file => { sourceRevision.current++; setBusy(false); setSingleFile(file); setError(null); setSuccessNotice(null); setMetaInfo(null); setProcessedBytes(null); setPreviewUrl(null); });
+
   function handleFileSelect(files: FileList | null, isMultiple: boolean) {
     if (!files || files.length === 0) return;
+    sourceRevision.current++; setBusy(false);
     setError(null);
     setSuccessNotice(null);
     setMetaInfo(null);
@@ -141,6 +148,8 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
   }
 
   async function handleProcess() {
+    const current = ++sourceRevision.current;
+    const active = () => current === sourceRevision.current;
     setError(null);
     setSuccessNotice(null);
     setMetaInfo(null);
@@ -153,6 +162,7 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
         }
         const buffers = await Promise.all(selectedFiles.map((f) => f.arrayBuffer()));
         const mergedBytes = await mergePdfs(buffers);
+        if (!active()) return;
         downloadBlob(mergedBytes, "merged_document.pdf");
         setSuccessNotice(`Successfully merged ${selectedFiles.length} PDFs (${formatBytes(mergedBytes.byteLength)})!`);
       } else if (toolId === "pdf-split") {
@@ -164,6 +174,7 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
           throw new Error(`Invalid page range. File contains ${info.pageCount} page(s).`);
         }
         const splitBytes = await splitPdf(buffer, indices);
+        if (!active()) return;
         downloadBlob(splitBytes, `extracted_pages_${singleFile.name}`);
         setSuccessNotice(`Extracted ${indices.length} page(s) into a new PDF!`);
       } else if (toolId === "pdf-rotate") {
@@ -172,6 +183,7 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
         const info = await extractPdfInfo(buffer);
         const indices = rangeInput.trim() ? parsePageRange(rangeInput, info.pageCount) : undefined;
         const rotatedBytes = await rotatePdf(buffer, rotateAngle, indices);
+        if (!active()) return;
         downloadBlob(rotatedBytes, `rotated_${singleFile.name}`);
         setSuccessNotice(`Rotated PDF pages by ${rotateAngle}°!`);
       } else if (toolId === "images-to-pdf") {
@@ -183,12 +195,14 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
           }))
         );
         const pdfBytes = await imagesToPdf(imagesPayload, pageSize);
+        if (!active()) return;
         downloadBlob(pdfBytes, "converted_images.pdf");
         setSuccessNotice(`Converted ${selectedFiles.length} image(s) to PDF (${formatBytes(pdfBytes.byteLength)})!`);
       } else if (toolId === "pdf-text-extractor") {
         if (!singleFile) throw new Error("Please select a PDF file.");
         const buffer = await singleFile.arrayBuffer();
         const info = await extractPdfInfo(buffer);
+        if (!active()) return;
         setMetaInfo(info);
         setSuccessNotice(`Inspected metadata for "${singleFile.name}".`);
       } else if (toolId === "pdf-page-deleter") {
@@ -200,6 +214,7 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
           throw new Error("No valid pages specified to delete.");
         }
         const cleanedBytes = await deletePdfPages(buffer, deleteIndices);
+        if (!active()) return;
         downloadBlob(cleanedBytes, `cleaned_${singleFile.name}`);
         setSuccessNotice(`Removed ${deleteIndices.length} page(s) successfully!`);
       } else if (toolId === "pdf-watermark") {
@@ -223,6 +238,7 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
           scale: wmScale,
           pageRange: wmPageRange,
         });
+        if (!active()) return;
         setProcessedBytes(watermarkedBytes);
         if (previewUrl) URL.revokeObjectURL(previewUrl);
         const blob = new Blob([watermarkedBytes as unknown as BlobPart], { type: "application/pdf" });
@@ -246,6 +262,7 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
           customPrefix: pnPrefix,
           customSuffix: pnSuffix,
         });
+        if (!active()) return;
         setProcessedBytes(numberedBytes);
         if (previewUrl) URL.revokeObjectURL(previewUrl);
         const blob = new Blob([numberedBytes as unknown as BlobPart], { type: "application/pdf" });
@@ -254,9 +271,9 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
         setSuccessNotice(`Page numbers added successfully! (${formatBytes(numberedBytes.byteLength)})`);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An error occurred during PDF processing.");
+      if (active()) setError(err instanceof Error ? err.message : "An error occurred during PDF processing.");
     } finally {
-      setBusy(false);
+      if (active()) setBusy(false);
     }
   }
 

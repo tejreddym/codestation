@@ -34,6 +34,8 @@ import { isFinanceToolId } from "@/config/finance-tools";
 import { isProductivityToolId } from "@/config/productivity-tools";
 import type { RegisteredToolId } from "@/config/tools";
 
+const HarAnalyzerTool = dynamic(() => import("./HarAnalyzerTool"), { loading: () => <p role="status">Loading HAR controls…</p> });
+
 const FinanceStation = dynamic(() => import("./FinanceStation"), {
   loading: () => <p role="status">Loading Finance &amp; Calculators controls…</p>,
 });
@@ -147,6 +149,7 @@ import WebMcpBridge from "./WebMcpBridge";
 import ToolEngineErrorBoundary from "./ToolEngineErrorBoundary";
 
 function renderStation(toolId: RegisteredToolId) {
+  if (toolId === "har-analyzer") return <HarAnalyzerTool />;
   if (isProductivityToolId(toolId)) {
     if (toolId === "invoice-generator") return <InvoiceGeneratorTool key={toolId} />;
     return <PomodoroTimer key={toolId} />;

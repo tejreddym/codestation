@@ -79,7 +79,7 @@ export const paletteActions: readonly PaletteAction[] = [
   {
     id: "settings",
     label: "Settings",
-    description: "Adjust detection and privacy preferences.",
+    description: "Manage shortcuts, search privacy, and offline access.",
     keywords: ["settings", "preferences", "detection", "theme"],
     href: "/settings",
   },

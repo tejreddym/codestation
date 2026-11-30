@@ -1,5 +1,10 @@
 # Workbench release — 2026-10-07
 
+This is the historical release record. The lightbulb, automatic clipboard
+checks, and separate triage interface below were superseded by native search
+and memory-only suggestions on 2026-11-30. Current behavior and verification
+are documented in [SEARCH_AND_DETECTION.md](SEARCH_AND_DETECTION.md).
+
 ## Scope
 
 First implemented release of the eight prioritized improvements plus Smart Detection. Existing 295 tools and 15 stations remain authoritative. Six public pages were added: `/workbench`, `/settings`, `/workflows`, `/batch-images`, `/feedback`, `/offline`. The sitemap now lists 323 unique canonical pages on the owner-confirmed `https://codestation.in` domain. Indexing remains opt-in; no deployment or ads were added. Developer Math and the four speculative new-tool candidates are not part of this release.
@@ -74,3 +79,9 @@ Clipboard focus behavior depends on browser permissions; native app parity, Safa
 Browser installation was not accepted end-to-end; install availability depends on the browser. Offline scope is intentionally two tools and requires a production pack. The pack can consume more disk space than transferred compressed network bytes. Download completion and ZIP bytes could not be observed through the browser automation.
 
 Workflow coverage is seven operations and six steps, batch coverage is PNG→JPG/WebP, and contextual guidance covers six tools. Broader families and the speculative new tools remain future work. Existing 14 lint warnings and provisional legal/operator details remain. Ads, deployment, public indexing enablement, analytics and monetization changes were not performed.
+
+## Project collections and output handoffs (2026-11-30)
+
+Workbench can now create project collections containing names and canonical tool IDs only. Tool pages offer **Save to collection**. Inputs, outputs, options and files are excluded from collection storage. Shared text-result controls provide Copy, Download and **Send output to** with compatible destinations; transfers remain in memory and require the next tool's processing action.
+
+The workflow builder hides incompatible next steps by default, ranks compatible ones, and can retry a failed step using successful earlier results kept only in memory. Editing original input or a successful prefix invalidates that checkpoint. See [feature contracts, limits and verification](FEATURE_BATCH_2026_11_30.md).

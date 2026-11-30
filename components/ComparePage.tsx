@@ -140,7 +140,7 @@ export function CompareVersusPage({
           </div>
 
           <div className={styles.ctaRow}>
-            <Link href="/tools" className={styles.ctaPrimary}>Browse all 383 tools →</Link>
+            <Link href="/tools" className={styles.ctaPrimary}>Browse all 384 tools →</Link>
             <Link href="/pro" className={styles.ctaSecondary}>Explore Code Station Pro (MCP)</Link>
             <Link href="/compare" className={styles.ctaSecondary}>All comparisons</Link>
           </div>

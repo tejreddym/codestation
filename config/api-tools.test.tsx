@@ -27,7 +27,7 @@ describe("API exact contracts and discovery", () => {
     expect(apiToolIds).toEqual(Object.keys(fields)); expect(apiTools).toHaveLength(16);
     const extendedApi = extendedTools.filter(tool => tool.category === "API");
     expect(extendedApi.map(tool => tool.id)).toEqual(["curl-to-any-language"]);
-    expect(tools.filter(tool => tool.category === "API").map(tool => tool.id)).toEqual([...apiTools.map(tool => tool.id), "curl-to-any-language"]);
+    expect(tools.filter(tool => tool.category === "API").map(tool => tool.id)).toEqual([...apiTools.map(tool => tool.id), "har-analyzer", "curl-to-any-language"]);
     expect(new Set(tools.map(tool => tool.id)).size).toBe(tools.length);
     expect(apiTools.filter(tool => tool.apiContract.sendsRequest).map(tool => tool.id)).toEqual(["api-request-tester"]);
   });
@@ -45,12 +45,12 @@ describe("API exact contracts and discovery", () => {
   });
   it("uses existing landing cards with keyboard local search", async () => {
     const user = userEvent.setup(); render(<ApiPage />);
-    expect(getStation("api")).toMatchObject({ name: "API", route: "/stations/api", toolCount: 17 });
-    expect(screen.getByRole("status").textContent).toBe("17 of 17 tools");
+    expect(getStation("api")).toMatchObject({ name: "API", route: "/stations/api", toolCount: 18 });
+    expect(screen.getByRole("status").textContent).toBe("18 of 18 tools");
     for (const tool of apiTools) expect(screen.getByRole("link", { name: new RegExp(tool.name) }).getAttribute("href")).toBe(tool.route);
     expect(screen.getByRole("link", { name: /cURL to Any Language Generator/ }).getAttribute("href")).toBe("/tools/curl-to-any-language");
     const input = screen.getByRole("textbox", { name: "Search API tools" }); input.focus(); await user.keyboard("GraphQL");
-    expect(screen.getByRole("status").textContent).toBe("3 of 17 tools");
+    expect(screen.getByRole("status").textContent).toBe("3 of 18 tools");
     await user.clear(input); await user.type(input, "unmatched"); expect(screen.getByText("No API tools match that search.")).toBeTruthy();
   });
   it("keeps layout-only station CSS, shared theme/focus/mobile styles and no new sink in local code", () => {

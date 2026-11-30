@@ -1,9 +1,24 @@
 # TODO
 
+## Authorized discovery/workflow batch — 2026-11-30
+
+- [x] Search examples and curated aliases across native discovery surfaces.
+- [x] Shared text-result Copy / Download / compatible Send output controls.
+- [x] Metadata-only project collections in Workbench and tool pages.
+- [x] Genuine local o200k_base/cl100k_base tokenizers; explicit estimates for remaining families.
+- [x] Workflow compatibility filtering and memory-only checkpoint recovery.
+- [x] Content-based local file recognition and specialized input handoffs.
+- [x] HAR 1.2 analyzer, browser WebMCP / Node MCP, and catalog/navigation/docs updates.
+- [x] Finish full regression, production build and phone/tablet/desktop browser checks (43 Chromium tests; 12 final accessibility scans).
+
+
 Active, uncompleted items only. Shipped milestones are tracked in [`CHANGELOG.md`](CHANGELOG.md) and historical audits in [`docs/archive/HISTORICAL_LOGS.md`](docs/archive/HISTORICAL_LOGS.md).
 
 ## Real-Browser & Cross-Browser Verification
 
+- [x] **Unified search and pasted-content suggestions:** Consolidated header controls and native tool-search fields, added missing text handoffs, removed source persistence/URL parameters, and added privacy/interaction regression checks. See [`docs/SEARCH_AND_DETECTION.md`](docs/SEARCH_AND_DETECTION.md).
+- [x] **Shared responsive layout and logo:** Added registry-driven Chromium layout checks across all tools/stations/general pages at 310/768/1440px and header checks at 12 widths in both themes. Phone/tablet navigation, optional install controls, fixed logo proportions, and remaining narrow-screen overflow fixes are documented in [`docs/RESPONSIVE_LAYOUT.md`](docs/RESPONSIVE_LAYOUT.md).
+- [ ] **Physical-device responsive acceptance:** Check iOS Safari/Android browsers, software-keyboard resizing, and device zoom with real tool inputs; automated viewport checks do not establish every tool workflow on every device.
 - [ ] **Real WebMCP host execution:** Verify live in-page execution against an active browser supporting `document.modelContext`.
 - [x] **Cross-browser codecs & WebCodecs:** Automated `video-trimmer`, `video-thumbnail-generator`, `audio-converter`, and `audio-trimmer` capability detection, WAV transcode, invalid-media fallback, and runtime error checks across Chromium, Firefox, and WebKit via `tests/e2e/video-codecs.spec.ts` and CI `cross-browser-media`.
 - [x] **OpenNext Worker build verification:** Automated post-upload Cloudflare preview verification (`npm run cf:verify`) inside `.github/workflows/preview-deploy.yml`.
@@ -15,7 +30,7 @@ Active, uncompleted items only. Shipped milestones are tracked in [`CHANGELOG.md
   - [`docs/SMART_CONVERTER_STANDARD.md`](docs/SMART_CONVERTER_STANDARD.md) & [`docs/SMART_CONVERTER_AUDIT.md`](docs/SMART_CONVERTER_AUDIT.md) (Image/Spreadsheet/JSON/Markdown session transfer, Back/Forward)
   - [`docs/IMAGE_STATION.md`](docs/IMAGE_STATION.md), [`docs/SPREADSHEET_STATION.md`](docs/SPREADSHEET_STATION.md), [`docs/MARKDOWN_STATION.md`](docs/MARKDOWN_STATION.md)
   - [`docs/API_STATION.md`](docs/API_STATION.md) (explicit safe tester CORS/cancel/no-retry flows)
-  - [`docs/WEB_STATION.md`](docs/WEB_STATION.md), [`docs/SQL_DATABASE_STATION.md`](docs/SQL_DATABASE_STATION.md), [`docs/CRON_STATION.md`](docs/CRON_STATION.md) (also address shared 310 px header overflow)
+  - [`docs/WEB_STATION.md`](docs/WEB_STATION.md), [`docs/SQL_DATABASE_STATION.md`](docs/SQL_DATABASE_STATION.md), [`docs/CRON_STATION.md`](docs/CRON_STATION.md) (shared 310px header layout addressed by the responsive work above)
   - [`docs/TEXT_STATION.md`](docs/TEXT_STATION.md), [`docs/DATE_TIME_STATION.md`](docs/DATE_TIME_STATION.md), [`docs/REGEX_STATION.md`](docs/REGEX_STATION.md), [`docs/SECURITY_STATION.md`](docs/SECURITY_STATION.md), [`docs/ENCODING_STATION.md`](docs/ENCODING_STATION.md), [`docs/JSON_DATA_STATION.md`](docs/JSON_DATA_STATION.md)
 
 ## Legal, Compliance & Owner Decisions

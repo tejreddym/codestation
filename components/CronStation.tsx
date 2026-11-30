@@ -7,6 +7,7 @@ import DateTimePicker from "./DateTimePicker";
 import styles from "./CronStation.module.css";
 import ui from "./ui/ui.module.css";
 import { useCopy } from "./ui/useCopy";
+import { useToolHandoff } from "./WorkbenchProvider";
 
 const COMMON_ZONES = ["UTC", "America/New_York", "America/Chicago", "America/Los_Angeles", "Europe/London", "Europe/Berlin", "Asia/Kolkata", "Asia/Tokyo", "Australia/Sydney", "Pacific/Auckland"];
 
@@ -62,6 +63,10 @@ function Station({ definition }: { definition: CronToolDefinition }) {
     invalidate();
     setValues(current => ({ ...current, [name]: value }));
   }
+
+  useToolHandoff(definition.slug, text => {
+    if (contract.fields.some(field => field.name === "expression")) change("expression", text);
+  });
 
   function load(next: Readonly<CronValues>) {
     invalidate();

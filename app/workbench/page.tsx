@@ -1,6 +1,7 @@
 import Link from "next/link";
 import FeaturePage from "@/components/FeaturePage";
 import PersonalTools from "@/components/PersonalTools";
+import ProjectCollections from "@/components/ProjectCollections";
 import ClipboardOmniTriage from "@/components/ClipboardOmniTriage";
 import BannerAd from "@/components/BannerAd";
 import { metadataForPage } from "@/config/site";
@@ -19,6 +20,7 @@ export default function Page() {
     >
       <ClipboardOmniTriage />
       <PersonalTools always />
+      <ProjectCollections />
       <div style={{ display: "flex", justifyContent: "center", margin: "32px 0" }}>
         <BannerAd size="leaderboard" />
       </div>
@@ -35,7 +37,7 @@ export default function Page() {
         </Link>
         <Link href="/settings">
           <strong>Make it yours</strong>
-          <span>Detection, recent tools and offline access.</span>
+          <span>Search privacy, recent tools and offline access.</span>
           <b aria-hidden="true">↗</b>
         </Link>
         <Link href="/feedback">

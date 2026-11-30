@@ -1,6 +1,7 @@
 "use client";
+import { useFileHandoff } from "./WorkbenchProvider";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   getCompressionDefinition,
   type CompressionToolId,
@@ -65,7 +66,10 @@ function StatsGrid({ items }: { items: Array<{ label: string; value: string | nu
 
 export default function CompressionStation({ toolId }: { toolId: CompressionToolId }) {
   const definition = getCompressionDefinition(toolId)!;
+  useFileHandoff(toolId === "zip-extractor" ? toolId : "", file => { void handleZipFileUpload(file); });
 
+  const zipRevision = useRef(0);
+  useEffect(() => () => { zipRevision.current++; }, []);
   // Shared state
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -78,6 +82,7 @@ export default function CompressionStation({ toolId }: { toolId: CompressionTool
   const [zipFilter, setZipFilter] = useState("");
   const [zipPreviewText, setZipPreviewText] = useState<string | null>(null);
   const [zipPreviewImageUrl, setZipPreviewImageUrl] = useState<string | null>(null);
+  useEffect(() => () => { if (zipPreviewImageUrl) URL.revokeObjectURL(zipPreviewImageUrl); }, [zipPreviewImageUrl]);
 
   // 2. ZIP Creator State
   const [queuedFiles, setQueuedFiles] = useState<Array<{ path: string; file: File }>>([]);
@@ -123,6 +128,8 @@ export default function CompressionStation({ toolId }: { toolId: CompressionTool
 
   // --- Handlers for ZIP Extractor ---
   async function handleZipFileUpload(file: File) {
+    const current = ++zipRevision.current;
+    const active = () => current === zipRevision.current;
     setError(null);
     setSelectedZipEntry(null);
     setZipPreviewText(null);
@@ -130,17 +137,23 @@ export default function CompressionStation({ toolId }: { toolId: CompressionTool
     setBusy(true);
 
     try {
+      if (!file.size || file.size > 16 * 1024 * 1024) throw new Error("Choose a nonempty ZIP up to 16 MiB.");
       const buffer = await file.arrayBuffer();
+      if (!active()) return;
+      const { inspectZipBounds } = await import("@/lib/workbench/file-discovery");
+      if (!active()) return;
+      inspectZipBounds(new Uint8Array(buffer));
       const inspection = inspectZip(buffer);
       setZipInspection(inspection);
       if (inspection.entries.length > 0) {
         handleSelectZipEntry(inspection.entries[0]);
       }
     } catch (err) {
+      if (!active()) return;
       setError(err instanceof Error ? err.message : "Failed to open ZIP archive.");
       setZipInspection(null);
     } finally {
-      setBusy(false);
+      if (active()) setBusy(false);
     }
   }
 

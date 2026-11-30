@@ -428,17 +428,16 @@ describe('WorkflowBuilder Component UI', () => {
     const remainingRemoveButtons = screen.getAllByTitle('Remove step');
     expect(remainingRemoveButtons.length).toBe(initialCount - 1);
 
-    // Add a step using the select dropdown
+    // Removing the CSV parser leaves an incompatible JSON step. Adding is blocked.
     const select = screen.getByLabelText('Select tool to add');
-    act(() => {
-      fireEvent.change(select, { target: { value: 'json-minifier' } });
-    });
-
-    const addButton = screen.getByRole('button', { name: /\+ Add Step/i });
-    act(() => {
-      fireEvent.click(addButton);
-    });
-
+    expect(select.querySelector('option[value="json-minifier"]')).toBeNull();
+    expect((screen.getByRole('button', { name: /\+ Add Step/i }) as HTMLButtonElement).disabled).toBe(true);
+    // Restore a valid empty CSV pipeline, then choose a compatible parser.
+    fireEvent.click(screen.getAllByTitle('Remove step')[0]);
+    fireEvent.change(select, { target: { value: 'csv-to-json' } });
+    fireEvent.click(screen.getByRole('button', { name: /\+ Add Step/i }));
+    fireEvent.change(select, { target: { value: 'json-minifier' } });
+    fireEvent.click(screen.getByRole('button', { name: /\+ Add Step/i }));
     expect(screen.getAllByText(/JSON Minifier/i).length).toBeGreaterThanOrEqual(2);
   });
 

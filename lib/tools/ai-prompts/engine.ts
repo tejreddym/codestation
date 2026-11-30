@@ -14,7 +14,7 @@
 // 1. AI TOKEN ESTIMATOR & BOUNDARY SPLITTER
 // ==========================================
 
-export type AiModelId = "gpt-4o" | "claude-3-5" | "gemini-1-5" | "llama-3" | "generic-bpe";
+export type AiModelId = "gpt-4o" | "gpt-4" | "claude-3-5" | "gemini-1-5" | "llama-3" | "generic-bpe";
 
 export interface TokenFragment {
   text: string;
@@ -36,11 +36,12 @@ export const MODEL_PRESETS: readonly ModelPresetPricing[] = [
   {
     id: "gpt-4o",
     name: "GPT-4o / GPT-4o-mini",
-    family: "OpenAI o200k / cl100k",
+    family: "o200k_base · exact text tokens",
     defaultInputPer1M: 2.5,
     defaultOutputPer1M: 10.0,
-    description: "OpenAI o200k_base byte-pair tokenizer (~3.7 chars/token)",
+    description: "Actual o200k_base BPE text tokenization; excludes message, tool, and multimodal overhead.",
   },
+  { id: "gpt-4", name: "GPT-4 / GPT-3.5 text", family: "cl100k_base · exact text tokens", defaultInputPer1M: 0, defaultOutputPer1M: 0, description: "Actual cl100k_base BPE text tokenization. Enter your own prices." },
   {
     id: "claude-3-5",
     name: "Claude 3.5 Sonnet / Haiku",
@@ -76,6 +77,9 @@ export const MODEL_PRESETS: readonly ModelPresetPricing[] = [
 ] as const;
 
 export interface TokenCountResult {
+  accuracy?: "exact" | "estimate";
+  encoding?: string;
+  tokenIds?: number[];
   model: AiModelId;
   tokenCount: number;
   charCount: number;
@@ -308,6 +312,7 @@ export function countTokens(
   const estimatedOutputCost = parseFloat(((tokenCount / 1_000_000) * outputPrice).toFixed(6));
 
   return {
+    accuracy: "estimate",
     model,
     tokenCount,
     charCount,
@@ -317,6 +322,33 @@ export function countTokens(
     estimatedInputCost,
     estimatedOutputCost,
     fragments,
+  };
+}
+
+/** Real encodings are lazy local modules. No tokenizer or pricing service is contacted. */
+export async function countTokensForModel(text: string, model: string = "gpt-4o", pricing?: { inputPricePer1M?: number; outputPricePer1M?: number }): Promise<TokenCountResult> {
+  const labels: Record<string, AiModelId> = { "GPT-4o (o200k)": "gpt-4o", "GPT-4 (cl100k)": "gpt-4", "Claude 3.5 Sonnet / 4": "claude-3-5", "Gemini 1.5 / 2.0": "gemini-1-5", "Llama 3 / 3.3": "llama-3", "Generic BPE": "generic-bpe" };
+  model = labels[model] ?? model;
+  if (!MODEL_PRESETS.some(value => value.id === model)) throw new Error("Choose a supported tokenizer or an explicitly estimated model family.");
+  if (text.length > 100_000) throw new Error("Token counting supports up to 100,000 characters. Split larger prompts into smaller parts.");
+  for (const price of [pricing?.inputPricePer1M, pricing?.outputPricePer1M]) {
+    if (price !== undefined && (!Number.isFinite(price) || price < 0)) throw new Error("Prices must be finite nonnegative numbers.");
+  }
+  const estimated = countTokens(text, model as AiModelId, pricing);
+  if (model !== "gpt-4o" && model !== "gpt-4") return { ...estimated, accuracy: "estimate", encoding: "heuristic" };
+  const codec = model === "gpt-4o" ? await import("gpt-tokenizer/encoding/o200k_base") : await import("gpt-tokenizer/encoding/cl100k_base");
+  const tokenIds = codec.encode(text, { disallowedSpecial: new Set() });
+  let offset = 0;
+  const fragments = Array.from(codec.decodeGenerator(tokenIds), (part, index) => {
+    const fragment = { text: part, charStart: offset, charEnd: offset + part.length, index };
+    offset += part.length;
+    return fragment;
+  });
+  const preset = MODEL_PRESETS.find(value => value.id === model)!;
+  return { ...estimated, accuracy: "exact", encoding: model === "gpt-4o" ? "o200k_base" : "cl100k_base", tokenIds,
+    tokenCount: tokenIds.length, fragments, charsPerToken: tokenIds.length ? Number((text.length / tokenIds.length).toFixed(2)) : 0,
+    estimatedInputCost: Number((tokenIds.length / 1_000_000 * (pricing?.inputPricePer1M ?? preset.defaultInputPer1M)).toFixed(6)),
+    estimatedOutputCost: Number((tokenIds.length / 1_000_000 * (pricing?.outputPricePer1M ?? preset.defaultOutputPer1M)).toFixed(6)),
   };
 }
 

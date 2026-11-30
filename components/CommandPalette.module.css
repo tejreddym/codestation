@@ -12,6 +12,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .trigger:hover {
@@ -198,13 +199,15 @@
 }
 
 .resultMeta {
+  max-width: 14ch;
   grid-column: 2;
   color: var(--muted);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .resultDescription {
@@ -226,6 +229,8 @@
   line-height: 1.55;
   text-align: center;
 }
+
+.discoveryHint { margin: 0; padding: 10px 16px; color: var(--secondary); font-size: 12px; line-height: 1.5; border-bottom: 1px solid var(--line); }
 
 .footer {
   display: flex;
@@ -328,6 +333,10 @@
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+@media (max-width: 1200px) {
+  .kbd { display: none; }
 }
 
 @media (max-width: 720px) {

@@ -116,7 +116,7 @@ import {
   base64ToUint8Array,
 } from "../tools/compression/engine";
 import {
-  countTokens,
+  countTokensForModel,
   repairJson,
   interpolatePrompt,
   parseVectorInput,
@@ -228,6 +228,7 @@ export async function dispatchToolExecution(
   const normId = toolId.toLowerCase().trim().replace(/^codestation[-_]/, "").replace(/_/g, "-");
 
   switch (normId) {
+    case "har-analyzer": { const { analyzeHar } = await import("../tools/har/engine"); return JSON.stringify(analyzeHar(input), null, 2); }
     // ----------------- JSON & Data -----------------
     case "json-formatter":
       return formatJson(input, Number(options.indent ?? 2));
@@ -598,7 +599,7 @@ export async function dispatchToolExecution(
             outputPricePer1M: options.outputPrice !== undefined ? Number(options.outputPrice) : undefined,
           }
         : undefined;
-      const result = countTokens(input, model, pricing);
+      const result = await countTokensForModel(input, model, pricing);
       return JSON.stringify(result, null, 2);
     }
     case "json-repair": {

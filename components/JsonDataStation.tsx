@@ -1,4 +1,5 @@
 "use client";
+import TextResultActions from "./TextResultActions";
 import { useToolHandoff } from "./WorkbenchProvider";
 
 import { useSafePathname, useSafeRouter } from "./useSafeNavigation";
@@ -269,16 +270,14 @@ function Station({ definition }: { definition: JsonDataDefinition }) {
         headingId={`${scope}-output-heading`}
         aria-busy={busy || undefined}
         padded
-        actions={result ? <>
-          <Button size="sm" onClick={copy}>Copy</Button>
-          {contract.output.kind === "data" && contract.output.extension && !result.invalid && <Button size="sm" onClick={download}>Download .{contract.output.extension}</Button>}
-        </> : undefined}
+        actions={result?.invalid ? <Button size="sm" onClick={copy}>Copy</Button> : undefined}
       >
         {result ? <div id={`${scope}-result`} className={cx(styles.result, result.invalid && styles.invalidResult)}>
           {definition.slug.endsWith("validator") && <p className={styles.verdict}><strong>{result.invalid ? "Invalid" : "Valid"}</strong></p>}
           {contract.output.kind === "tree" && "tree" in result ? <div className={styles.tree}><TreeNode key={revision.current} label="$" value={result.tree} root /></div>
             : <pre className={ui.output} tabIndex={0} aria-label={contract.output.label}>{result.text}</pre>}
         </div> : <EmptyState>{busy ? "Processing your input locally…" : `Enter ${definition.inputFormat}, then choose “${contract.action}”. Your result will appear here.`}</EmptyState>}
+        {result && !result.invalid && <TextResultActions sourceSlug={definition.slug} value={result.text} onCopy={copy} onDownload={contract.output.kind === "data" && contract.output.extension ? download : undefined} hideDownload={contract.output.kind !== "data" || !contract.output.extension} downloadLabel={`Download .${contract.output.extension}`} />}
         {actionError && <Callout kind="error" className={styles.alert}>{actionError}</Callout>}
       </Panel>
     </ToolLayout>

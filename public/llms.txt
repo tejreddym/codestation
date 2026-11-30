@@ -1,6 +1,6 @@
 # Code Station
 
-> Code Station is a free, browser-first developer toolbox: 383 focused utilities across 30 stations for formatting, converting, generating, hashing, and inspecting data. Tools run locally in the browser with zero server uploads and no account required. Supported tools expose the browser-native WebMCP API (document.modelContext) so AI agents can discover and run them in the page.
+> Code Station is a free, browser-first developer toolbox: 384 focused utilities across 30 stations for formatting, converting, generating, hashing, and inspecting data. Tools run locally in the browser with zero server uploads and no account required. Supported tools expose the browser-native WebMCP API (document.modelContext) so AI agents can discover and run them in the page.
 
 Canonical site: https://codestation.in
 Tool directory: https://codestation.in/tools
@@ -62,3 +62,5 @@ https://codestation.in/stations/productivity
 ## Privacy stance
 
 Inputs and outputs stay in the browser. Code Station does not upload files or text, does not proxy tool inputs through a server, and does not require an account. The explicit API Request Tester is a documented opt-in network exception; Markdown previews may load remote images. Code Station Pro is an optional local MCP server for AI agent clients, not a cloud processing service.
+
+- [HAR Network Analyzer](https://codestation.in/tools/har-analyzer): Local HAR 1.2 waterfall, timings, HTTP errors and sanitized summaries; no replay or uploads.

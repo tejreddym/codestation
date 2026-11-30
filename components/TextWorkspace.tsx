@@ -1,4 +1,5 @@
 "use client";
+import TextResultActions from "./TextResultActions";
 import { useToolHandoff } from "./WorkbenchProvider";
 
 import Link from "next/link";

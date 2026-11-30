@@ -4,10 +4,10 @@ import { tools } from "@/config/tools";
 import { defaultPreferences, parsePreferences, preferenceKey, type Preferences } from "@/lib/workbench/preferences";
 import { useSafePathname } from "./useSafeNavigation";
 
-type Handoff = { slug: string; text: string; token: number; from: string };
-type ContextValue = { preferences: Preferences; ready: boolean; storageError: boolean; update: (patch: Partial<Preferences>) => void; toggleFavorite: (slug: string) => void; pending: Handoff | null; queueInput: (slug: string, text: string) => void; clearInput: () => void };
+type Handoff = { slug: string; text: string; file?: File; token: number; from: string };
+type ContextValue = { preferences: Preferences; ready: boolean; storageError: boolean; update: (patch: Partial<Preferences>) => void; toggleFavorite: (slug: string) => void; pending: Handoff | null; queueInput: (slug: string, text: string) => void; queueFile: (slug: string, file: File) => void; clearInput: () => void };
 const valid = new Set(tools.map(tool => tool.slug));
-const Context = createContext<ContextValue>({ preferences: defaultPreferences, ready: false, storageError: false, update: () => {}, toggleFavorite: () => {}, pending: null, queueInput: () => {}, clearInput: () => {} });
+const Context = createContext<ContextValue>({ preferences: defaultPreferences, ready: false, storageError: false, update: () => {}, toggleFavorite: () => {}, pending: null, queueInput: () => {}, queueFile: () => {}, clearInput: () => {} });
 export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState<Preferences>(defaultPreferences);
   const [ready, setReady] = useState(false);
@@ -16,6 +16,11 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const sequence = useRef(0);
   const pathname = useSafePathname();
   useEffect(() => {
+    // Retire the previous triage UI's content-bearing session records.
+    try {
+      sessionStorage.removeItem("codestation_pending_input");
+      sessionStorage.removeItem("codestation_triage_history");
+    } catch { /* Search handoff only needs client memory. */ }
     try { setPreferences(parsePreferences(localStorage.getItem(preferenceKey), valid)); } catch { setStorageError(true); }
     setReady(true);
     const sync = (event: StorageEvent) => { if (event.key === preferenceKey) setPreferences(parsePreferences(event.newValue, valid)); };
@@ -36,7 +41,8 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const toggleFavorite = useCallback((slug: string) => { if (valid.has(slug)) setPreferences(current => ({ ...current, favorites: current.favorites.includes(slug) ? current.favorites.filter(id => id !== slug) : [...current.favorites, slug].slice(-100) })); }, []);
   const queueInput = useCallback((slug: string, text: string) => { if (valid.has(slug) && text.length <= 1_000_000) setPending({ slug, text, token: ++sequence.current, from: pathname }); }, [pathname]);
   const clearInput = useCallback(() => setPending(null), []);
-  return <Context.Provider value={{ preferences, ready, storageError, update, toggleFavorite, pending, queueInput, clearInput }}>{children}</Context.Provider>;
+  const queueFile = useCallback((slug: string, file: File) => { if (valid.has(slug) && file.size > 0 && file.size <= 32 * 1024 * 1024) setPending({ slug, text: "", file, token: ++sequence.current, from: pathname }); }, [pathname]);
+  return <Context.Provider value={{ preferences, ready, storageError, update, toggleFavorite, pending, queueInput, queueFile, clearInput }}>{children}</Context.Provider>;
 }
 export function useWorkbench() { return useContext(Context); }
 /** Tool adapters use their own edit/invalidation path, never DOM mutation. */
@@ -45,8 +51,20 @@ export function useToolHandoff(slug: string, apply: (text: string) => void) {
   const handler = useRef(apply); handler.current = apply;
   const applied = useRef<number | null>(null);
   useEffect(() => {
-    if (pending?.slug === slug && applied.current !== pending.token) {
+    if (pending?.slug === slug && !pending.file && applied.current !== pending.token) {
       applied.current = pending.token; handler.current(pending.text); clearInput();
+    }
+  }, [slug, pending, clearInput]);
+}
+
+/** Local files are transferred as File objects, never encoded into URLs or storage. */
+export function useFileHandoff(slug: string, apply: (file: File) => void) {
+  const { pending, clearInput } = useWorkbench();
+  const handler = useRef(apply); handler.current = apply;
+  const applied = useRef<number | null>(null);
+  useEffect(() => {
+    if (pending?.slug === slug && pending.file && applied.current !== pending.token) {
+      applied.current = pending.token; handler.current(pending.file); clearInput();
     }
   }, [slug, pending, clearInput]);
 }

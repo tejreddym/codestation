@@ -152,10 +152,10 @@ Add to `.vscode/mcp.json`:
 <!-- BEGIN_MCP_CATALOG -->
 <!-- Auto-generated from mcp/registry-bridge.ts via `npm run generate:mcp-docs`. Do not edit manually. -->
 
-## Registered MCP & CLI Tool Surface (332 Local Tools)
+## Registered MCP & CLI Tool Surface (333 Local Tools)
 
-- **Executable Local Tools:** **332** (304 `node-pure` in-memory + 28 local `node-file` handlers across 28 stations)
-- **Full Registry Coverage:** 394 catalog entries (17 browser-only UI/Canvas/WebAudio + 45 browser-only file tools fall back cleanly with direct links)
+- **Executable Local Tools:** **333** (305 `node-pure` in-memory + 28 local `node-file` handlers across 28 stations)
+- **Full Registry Coverage:** 395 catalog entries (17 browser-only UI/Canvas/WebAudio + 45 browser-only file tools fall back cleanly with direct links)
 - **Default Context-Safe MCP Surface:** **3** Universal Meta-Tools + **25** Top Developer Tools = **28** compact schemas (plus optional `--stations=` expansion for Pro/Team)
 
 ### Universal Discovery & Direct Tools (28)
@@ -216,7 +216,7 @@ Add to `.vscode/mcp.json`:
 | Station | Tools | Free | Pro | Pure Node | Local File | Example Slugs |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | AI & Prompt Engineering | 5 | 0 | 5 | 5 | 0 | `ai-token-counter`, `json-repair`, `prompt-interpolator`, `system-prompt-builder` |
-| API | 16 | 0 | 16 | 16 | 0 | `api-response-formatter`, `basic-auth-header-generator`, `bearer-token-header-generator`, `curl-to-any-language` |
+| API | 17 | 0 | 17 | 17 | 0 | `api-response-formatter`, `basic-auth-header-generator`, `bearer-token-header-generator`, `curl-to-any-language` |
 | Code Generation | 8 | 0 | 8 | 8 | 0 | `html-to-jsx`, `json-to-go`, `json-to-pydantic`, `json-to-rust` |
 | Color & CSS | 6 | 0 | 6 | 6 | 0 | `border-radius-generator`, `box-shadow-generator`, `color-converter`, `contrast-checker` |
 | Compression | 9 | 0 | 9 | 2 | 7 | `gzip-compress`, `gzip-compressor`, `gzip-decompress`, `gzip-decompressor` |
@@ -245,11 +245,11 @@ Add to `.vscode/mcp.json`:
 | WebPKI & Advanced Cryptography | 5 | 0 | 5 | 5 | 0 | `aes-crypto`, `csp-builder`, `csr-inspector`, `jwt-signer-verifier` |
 
 <details>
-<summary>Complete Auto-Generated Catalog (332 MCP &amp; CLI Tools)</summary>
+<summary>Complete Auto-Generated Catalog (333 MCP &amp; CLI Tools)</summary>
 
 | Slug | MCP Name | Station | Tier | Runtime | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ai-token-counter` | `codestation_ai_token_counter` | AI & Prompt Engineering | Pro | `node-pure` | AI Token Counter & Visualizer: text or prompt to tokenize, target model family, input price ($/1m tokens), output price ($/1m tokens) → total token count, visual token boundaries, estimated api cost, character & word statistics. Process locally in your browser. |
+| `ai-token-counter` | `codestation_ai_token_counter` | AI & Prompt Engineering | Pro | `node-pure` | AI Token Counter & Visualizer: text or prompt to tokenize, target model family, input price ($/1m tokens), output price ($/1m tokens) → total token count, decoded text segments, estimated api cost, character & word statistics. Process locally in your browser. |
 | `json-repair` | `codestation_json_repair` | AI & Prompt Engineering | Pro | `node-pure` | LLM JSON Repair & Validator: malformed llm json text, output indentation → repaired valid json, side-by-side diff view, applied syntax repairs summary, rfc-8259 validation status. Process locally in your browser. |
 | `prompt-interpolator` | `codestation_prompt_interpolator` | AI & Prompt Engineering | Pro | `node-pure` | Prompt Template Interpolator: prompt template with {{variable}} or {variable}, test records dataset (json array), export format → interpolated prompt, role-formatted messages (system, user, assistant), batch dataset preview, openai & anthropic json export. Process locally in your browser. |
 | `system-prompt-builder` | `codestation_system_prompt_builder` | AI & Prompt Engineering | Pro | `node-pure` | System Prompt Pattern Builder: agent role & persona, core task & instructions, tone & style, xml tag wrapping → assembled system prompt, live token & character counters, role guardrails & constraints, copy & download export. Process locally in your browser. |
@@ -265,6 +265,7 @@ Add to `.vscode/mcp.json`:
 | `graphql-formatter` | `codestation_graphql_formatter` | API | Pro | `node-pure` | Parse and format a supported executable GraphQL document locally without sending any operation. |
 | `graphql-query-builder` | `codestation_graphql_query_builder` | API | Pro | `node-pure` | Build a local GraphQL query or mutation from its operation, typed arguments and selected fields without execution. |
 | `graphql-variables-formatter` | `codestation_graphql_variables_formatter` | API | Pro | `node-pure` | Validate a GraphQL variables JSON object and pretty-print it locally without transmitting its values. |
+| `har-analyzer` | `codestation_har_analyzer` | API | Pro | `node-pure` | Inspect a browser network capture locally: compare request timings, find HTTP errors, and export a sanitized summary. No requests are replayed or uploaded. |
 | `http-header-builder` | `codestation_http_header_builder` | API | Pro | `node-pure` | Generate a raw HTTP header block and JavaScript headers object from ordered entries without transmitting them. |
 | `http-header-parser` | `codestation_http_header_parser` | API | Pro | `node-pure` | Parse raw headers into ordered entries and a count, preserving duplicate headers and their original casing locally. |
 | `http-request-builder` | `codestation_http_request_builder` | API | Pro | `node-pure` | Generate raw HTTP/1.0 or HTTP/1.1 request text with explicit headers and body without sending it. |
@@ -602,6 +603,6 @@ Ways to activate:
 
 ## Licensing
 
-`codestation-mcp` (`mcp/` and `packages/codestation-mcp/`) and Code Station's **383 client-side browser utilities** are open source under the **[MIT License](LICENSE)** (see the root [`LICENSE`](https://github.com/tejreddym/codestation/blob/main/LICENSE)).
+`codestation-mcp` (`mcp/` and `packages/codestation-mcp/`) and Code Station's **384 client-side browser utilities** are open source under the **[MIT License](LICENSE)** (see the root [`LICENSE`](https://github.com/tejreddym/codestation/blob/main/LICENSE)).
 
 - Official managed Pro/Team license keys for hosted verification and support are available at [codestation.in/pro](https://codestation.in/pro); the hosted billing and license-issuance backend endpoints (`app/api/`) are governed separately by [`COMMERCIAL_LICENSE.md`](https://github.com/tejreddym/codestation/blob/main/COMMERCIAL_LICENSE.md).

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
-export const homeTitle = "Free Browser Developer Tools — 383 Utilities in 30 Stations";
+export const homeTitle = "Free Browser Developer Tools — 384 Utilities in 30 Stations";
 export const homeBrandedTitle = `${homeTitle} | ${siteConfig.name}`;
-export const homeDescription = "Explore 383 free, browser-based developer tools across 30 stations. Format, convert, hash, inspect and generate data locally with no uploads or accounts.";
+export const homeDescription = "Explore 384 free, browser-based developer tools across 30 stations. Format, convert, hash, inspect and generate data locally with no uploads or accounts.";
 
 export function buildHomeMetadata(origin?: string, indexing?: boolean): Metadata {
   const resolvedOrigin = arguments.length >= 1 ? origin : siteConfig.origin;
@@ -36,7 +36,7 @@ export function buildHomeMetadata(origin?: string, indexing?: boolean): Metadata
 export const homeFaqs = [
   {
     question: "Is Code Station free?",
-    answer: "Yes. All 383 browser tools are free and unlimited, and no account is required. Pro is only for the local MCP server used by AI agent clients.",
+    answer: "Yes. All 384 browser tools are free and unlimited, and no account is required. Pro is only for the local MCP server used by AI agent clients.",
   },
   {
     question: "Are my files uploaded?",

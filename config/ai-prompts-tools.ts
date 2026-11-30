@@ -50,6 +50,7 @@ export const aiPromptsTools: readonly LocalDefinition<AiPromptsToolId>[] = [
         control: "select",
         options: [
           "GPT-4o (o200k)",
+          "GPT-4 (cl100k)",
           "Claude 3.5 Sonnet / 4",
           "Gemini 1.5 / 2.0",
           "Llama 3 / 3.3",
@@ -73,7 +74,7 @@ export const aiPromptsTools: readonly LocalDefinition<AiPromptsToolId>[] = [
     ],
     [
       "Total token count",
-      "Visual token boundaries",
+      "Decoded text segments",
       "Estimated API cost",
       "Character & word statistics",
     ],
@@ -83,7 +84,7 @@ export const aiPromptsTools: readonly LocalDefinition<AiPromptsToolId>[] = [
       outputPrice: 10.0,
     },
     [
-      "Inspect multi-model token counts across GPT-4o, Claude 3.5, Gemini 1.5, Llama 3, and generic BPE with visual token boundaries and cost estimation per 1M tokens.",
+      "Exact text-token counts for o200k_base and cl100k_base. Claude, Gemini, Llama and Generic are explicitly labeled estimates. Counts exclude chat wrappers, tools and multimodal input. Cost uses editable example rates.",
     ],
     "system-prompt-builder"
   ),

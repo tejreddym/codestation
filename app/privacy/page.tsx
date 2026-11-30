@@ -71,12 +71,13 @@ export default function PrivacyPage() {
       </p>
       <h2>Workbench and clipboard</h2>
       <p>
-        Favorites, recent tool IDs and detection preferences are stored in
-        browser localStorage under <code>code-station-workbench-v1</code>. Smart
-        Detection inspects clipboard text in browser memory, after browser
-        permission or a manual paste. Automatic focus checks are optional. Tool
-        input and results are not included in saved preferences or shared recipe
-        links.
+        Favorites, recent tool IDs and preferences are stored in browser
+        localStorage under <code>code-station-workbench-v1</code>. Search fields
+        can suggest tools for text you paste. Pasted content and the selected
+        tool’s input handoff stay in browser memory; they are not added to URLs
+        or browser storage. Search does not read your clipboard automatically.
+        Tool input and results are not included in saved preferences or shared
+        recipe links.
       </p>
       <h2>Offline files</h2>
       <p>

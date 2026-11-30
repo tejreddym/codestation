@@ -252,7 +252,8 @@
 }
 
 .docSection {
-  scroll-margin-top: 90px;
+  overflow-wrap: anywhere;
+  scroll-margin-top: var(--anchor-offset, 90px);
   min-width: 0;
   max-width: 100%;
 }
@@ -263,6 +264,7 @@
 
 .sectionHeader {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -334,6 +336,8 @@
 
 .commandHeader {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 14px;

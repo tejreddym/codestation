@@ -30,6 +30,7 @@ import { downloadBlob } from "./ui/useDownload";
 import { useCopy } from "./ui/useCopy";
 import ui from "./ui/ui.module.css";
 import styles from "./NetworkStation.module.css";
+import { useToolHandoff } from "./WorkbenchProvider";
 
 interface NetworkStationProps {
   toolId: NetworkToolId;
@@ -136,6 +137,16 @@ export default function NetworkStation({ toolId }: NetworkStationProps) {
   function downloadText(content: string, filename: string) {
     downloadBlob(content, filename);
   }
+
+  useToolHandoff(definition.slug, text => {
+    if (!["cidr-calculator", "ipv4-to-ipv6", "cert-inspector"].includes(toolId)) return;
+    setInput(text);
+    setCidrResult(null);
+    setIpResult(null);
+    setCertResult(null);
+    setError(null);
+    setCopied(null);
+  });
 
   // Handle CIDR updates
   function handleCidrChange(val: string) {

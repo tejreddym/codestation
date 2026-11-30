@@ -17,7 +17,7 @@ const defaultNotices: Record<string, string> = {
   cron: "Schedules are parsed and calculated locally. No jobs, commands, timers, or schedules are executed.",
   "sql-database": "SQL is parsed and generated locally. No database connections, query execution, or credential testing is performed.",
   web: "URLs and metadata are treated as local data. No entered URL is fetched or crawled.",
-  api: "Builders and converters run locally. Only the explicit request tester sends a browser request, with no backend proxy.",
+  api: "Builders, converters and HAR analysis run locally. HAR requests are never replayed. Only the explicit request tester sends a browser request, with no backend proxy.",
   image: "Files stay in this browser. Outputs are bounded and validated locally; unsupported codecs are not exposed.",
   spreadsheet: "Workbook processing stays local. Macros never execute and formulas are not recalculated.",
   markdown: "Markdown is processed locally. Generated HTML is sanitized inert text; remote image URLs in previews may be requested by the browser.",

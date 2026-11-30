@@ -23,7 +23,7 @@ export default function NotFound() {
         </h1>
         <p className={styles.description}>
           The page you requested may have moved or its slug may be misspelled.
-          Browse all 383 browser-local tools, press <kbd>Cmd/Ctrl + K</kbd> to
+          Browse all 384 browser-local tools, press <kbd>Cmd/Ctrl + K</kbd> to
           search immediately, or jump straight into a station below.
         </p>
 

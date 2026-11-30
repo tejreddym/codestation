@@ -1,4 +1,5 @@
 "use client";
+import { useFileHandoff } from "./WorkbenchProvider";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSafePathname, useSafeRouter } from "./useSafeNavigation";
@@ -36,6 +37,7 @@ function ResultValue({ value, label }: { value: unknown; label: string }) {
 
 function Station({ definition }: { definition: Definition }) {
   const contract = definition.localContract;
+  useFileHandoff(definition.slug, file => { void chooseFile(file); });
   const id = `image-${definition.id}`;
   const [values, setValues] = useState<ImageValues>(() => ({ ...contract.defaults }));
   const [result, setResult] = useState<ImageResult | null>(null);

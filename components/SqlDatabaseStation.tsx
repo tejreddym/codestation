@@ -1,5 +1,6 @@
 "use client";
 
+import TextResultActions from "./TextResultActions";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { getSqlDefinition, type SqlToolDefinition, type SqlToolId } from "@/config/sql-tools";
 import type { SqlResult, SqlValues } from "@/lib/tools/sql/types";
@@ -19,6 +20,7 @@ import { downloadBlob } from "./ui/useDownload";
 import { useCopy } from "./ui/useCopy";
 import ui from "./ui/ui.module.css";
 import styles from "./SqlDatabaseStation.module.css";
+import { useToolHandoff } from "./WorkbenchProvider";
 
 function clone(values: Readonly<SqlValues>): SqlValues {
   return JSON.parse(JSON.stringify(values)) as SqlValues;
@@ -83,6 +85,10 @@ function Station({ definition }: { definition: SqlToolDefinition }) {
     invalidate();
     setValues(clone({ ...contract.defaults, ...next }));
   }
+
+  useToolHandoff(definition.slug, text => {
+    if (contract.fields.some(field => field.name === "sql")) change("sql", text);
+  });
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -199,6 +205,7 @@ function Station({ definition }: { definition: SqlToolDefinition }) {
             </div>;
           })}</dl>
         </div> : <EmptyState>Your result will appear here after you {contract.action.toLowerCase()}. Editing an input clears the previous result.</EmptyState>}
+        {result?.rows.length === 1 && !validatorInvalid && <TextResultActions sourceSlug={definition.slug} value={result.rows[0].value} hideCopy hideDownload={contract.downloadExtension === "csv"} />}
       </Panel>
     </ToolLayout>
     {error && <Callout kind="error" ref={errorRef} id={`${id}-error`} className={styles.alert} tabIndex={-1}>{error}</Callout>}

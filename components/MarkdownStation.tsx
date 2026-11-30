@@ -1,5 +1,6 @@
 "use client";
 
+import TextResultActions from "./TextResultActions";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, createElement } from "react";
 import { useSafePathname, useSafeRouter } from "./useSafeNavigation";
 import { getMarkdownDefinition, type MarkdownToolId } from "@/config/markdown-tools";
@@ -18,6 +19,7 @@ import { ToolLayout } from "./ui/ToolLayout";
 import { useCopy } from "./ui/useCopy";
 import ui from "./ui/ui.module.css";
 import styles from "./MarkdownStation.module.css";
+import { useToolHandoff } from "./WorkbenchProvider";
 
 type Def = NonNullable<ReturnType<typeof getMarkdownDefinition>>;
 
@@ -85,6 +87,13 @@ function Station({ definition }: { definition: Def }) {
     setValues(v => ({ ...v, [name]: value }));
     if (name === sourceField && converterSource && typeof value === "string") session.set({ family: "markdown", format: converterSource, value });
   };
+
+  useToolHandoff(definition.slug, text => {
+    if (sourceField) {
+      change(sourceField, text);
+      setBusy(false);
+    }
+  });
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -186,7 +195,6 @@ function Station({ definition }: { definition: Def }) {
         headingId={`${id}-output`}
         padded
         aria-busy={busy || undefined}
-        actions={result ? <Button size="sm" onClick={() => void copy()}>Copy</Button> : undefined}
       >
         {result ? <div className={styles.result}>
           {result.warnings?.map(warning => <Hint key={warning}>{warning}</Hint>)}
@@ -198,6 +206,7 @@ function Station({ definition }: { definition: Def }) {
             </details>
           </> : <pre className={ui.output} tabIndex={0} aria-label="Markdown result">{output}</pre>}
         </div> : <EmptyState>Your result will appear after you {c.action.toLowerCase()}. Editing an input clears the previous result.</EmptyState>}
+        {result && <TextResultActions sourceSlug={definition.slug} value={result.text} onCopy={() => void copy()} filename={`${definition.slug}-output.${isHtml ? "html" : "txt"}`} mime={isHtml ? "text/html;charset=utf-8" : undefined} />}
       </Panel>
     </ToolLayout>
     <StatusLine id={`${id}-status`}>{notice}</StatusLine>

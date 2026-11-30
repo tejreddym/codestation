@@ -277,7 +277,7 @@
   overflow: hidden;
   contain: layout paint;
 }
-.directory { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; padding: 56px 0 64px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.directory { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; padding: 56px 0 64px; border-top: 1px solid var(--line); scroll-margin-top: var(--anchor-offset, 90px); }
 .directoryIntro p { color: var(--muted); margin: 19px 0 30px; font-size: 15px; }
 .indexCount { display: inline-flex; gap: 28px; align-items: center; color: #151713; background: var(--action-bg); padding: 10px 12px; font-size: 11px; border-radius: 3px; }
 .stationList { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 30px; }
@@ -414,7 +414,7 @@
 
 .proSection {
   margin: 40px 0;
-  padding: 36px 32px;
+  padding: clamp(18px, 4vw, 36px) clamp(18px, 3vw, 32px);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -427,6 +427,7 @@
 }
 
 .proCopy {
+  min-width: 0;
   max-width: 620px;
 }
 
@@ -445,6 +446,7 @@
 }
 
 .proActions {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

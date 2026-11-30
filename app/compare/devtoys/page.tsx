@@ -4,7 +4,7 @@ import { CompareVersusPage } from "@/components/ComparePage";
 export const metadata = metadataForRoute(
   "/compare/devtoys",
   "Code Station vs DevToys — Honest Comparison",
-  "Compare Code Station vs DevToys objectively: native Windows/macOS/Linux desktop integration vs zero-install 383-tool browser toolbox, offline PWA, URL permalinks, embeds, and MCP."
+  "Compare Code Station vs DevToys objectively: native Windows/macOS/Linux desktop integration vs zero-install 384-tool browser toolbox, offline PWA, URL permalinks, embeds, and MCP."
 );
 
 export default function CompareDevToysPage() {
@@ -13,7 +13,7 @@ export default function CompareDevToysPage() {
       competitorName="DevToys"
       title="Code Station vs DevToys"
       intro="DevToys is an acclaimed native desktop Swiss-Army knife for developers. Here is when a native desktop app wins—and where browser-first Code Station fits better."
-      summary="DevToys delivers crisp native desktop performance and OS-level clipboard detection out of the box on Windows, macOS, and Linux. Code Station brings 383 utilities straight into any browser with zero installer, works on locked-down work laptops, tablets, and Chromebooks, supports offline PWA mode, and adds shareable #state= permalinks, embeddable widgets, and AI MCP support."
+      summary="DevToys delivers crisp native desktop performance and OS-level clipboard detection out of the box on Windows, macOS, and Linux. Code Station brings 384 utilities straight into any browser with zero installer, works on locked-down work laptops, tablets, and Chromebooks, supports offline PWA mode, and adds shareable #state= permalinks, embeddable widgets, and AI MCP support."
       rows={[
         {
           criterion: "Installation & portability",
@@ -22,7 +22,7 @@ export default function CompareDevToysPage() {
         },
         {
           criterion: "Tool count & breadth",
-          codeStation: "383 tools across 30 stations (including PDF, Audio, Video, Finance, WebPKI, Policy & Cron)",
+          codeStation: "384 tools across 30 stations (including PDF, Audio, Video, Finance, WebPKI, Policy & Cron)",
           competitor: "~35–45 core developer utilities plus community C#/NuGet extensions",
         },
         {
@@ -48,7 +48,7 @@ export default function CompareDevToysPage() {
       ]}
       whereCodeStationStandsOut={[
         "Works instantly on locked-down machines, Chromebooks, iPads, or fresh environments where you cannot install desktop binaries.",
-        "10x larger out-of-the-box library (383 tools) including PDF, video/audio, TypeScript/Zod codegen, Git conflict resolver, and SQL formatters.",
+        "10x larger out-of-the-box library (384 tools) including PDF, video/audio, TypeScript/Zod codegen, Git conflict resolver, and SQL formatters.",
         "Shareable #state= permalinks, embeddable tool iframes for documentation, and native MCP server integration for AI coding agents.",
       ]}
       relatedLinks={[

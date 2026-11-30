@@ -46,7 +46,8 @@ describe.each(["dark", "light"])("Encoding under %s DOM theme (not visual layout
       copy.focus(); await user.keyboard("{Enter}"); expect(clipboard).toHaveBeenCalledWith(expected.text);
     }
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.queryByRole("button", { name: /Download/ })).toBeNull();
+    if (expected.parts) expect(screen.queryByRole("button", { name: /Download/ })).toBeNull();
+    else expect(screen.getByRole("button", { name: /Download/ })).toBeTruthy();
     screen.getByRole("button", { name: "Clear" }).focus(); await user.keyboard("{Enter}");
     for (const field of fields) expect(field.value).toBe("");
     expect(screen.queryByRole("button", { name: /^Copy/ })).toBeNull();

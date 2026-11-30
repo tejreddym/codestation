@@ -9,6 +9,8 @@
  * Future palette changes happen here only.
  */
 :root {
+  /* Clearance for links below the responsive sticky header. */
+  --anchor-offset: 90px;
   /* Color — surfaces */
   --canvas: #f6f5f1;
   --surface: #ffffff;

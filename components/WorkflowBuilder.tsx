@@ -58,6 +58,9 @@ export default function WorkflowBuilder() {
   const [message, setMessage] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedNextTool, setSelectedNextTool] = useState<string>('');
+  const [showIncompatible, setShowIncompatible] = useState(false);
+  const [failedStep, setFailedStep] = useState<number | null>(null);
+  const checkpoint = useRef<{ index: number; data: string; input: string; source: string; prefix: string[]; results: StepExecutionState[] } | null>(null);
   const [importText, setImportText] = useState<string>('');
   const [savedRecipes, setSavedRecipes] = useState<SavedRecipe[]>([]);
   const [stepResults, setStepResults] = useState<StepExecutionState[]>([]);
@@ -83,13 +86,7 @@ export default function WorkflowBuilder() {
         setRecipe(parsed);
         if (parsed.name) setRecipeName(parsed.name);
       }
-      if (typeof window !== 'undefined') {
-        const piped = sessionStorage.getItem('codestation_workflow_input');
-        if (piped) {
-          setInput(piped);
-          sessionStorage.removeItem('codestation_workflow_input');
-        }
-      }
+
     } catch {
       setMessage('This recipe link is invalid. No input was loaded.');
     }
@@ -104,10 +101,19 @@ export default function WorkflowBuilder() {
     setStepResults([]);
     setFinalOutput('');
     setTotalDuration(null);
+    checkpoint.current = null;
+    setFailedStep(null);
   }
 
   function changeRecipe(next: Recipe) {
-    invalidateExecution();
+    const saved = checkpoint.current;
+    const canResume = saved && saved.source === next.source && saved.input === input && next.steps.length > saved.index
+      && JSON.stringify(next.steps.slice(0, saved.index)) === JSON.stringify(saved.prefix);
+    if (canResume) {
+      runController.current?.abort(); runController.current = null; setBusy(false); setFinalOutput(''); setTotalDuration(null);
+      setStepResults(next.steps.map((_, index) => index < saved.index ? saved.results[index] : { output: '', durationMs: 0, status: 'idle' }));
+      setMessage(`Changes retained ${saved.index} successful steps. Resume from step ${saved.index + 1} or run all again.`);
+    } else invalidateExecution();
     setRecipe(next);
     if (next.name) setRecipeName(next.name);
   }
@@ -146,8 +152,8 @@ export default function WorkflowBuilder() {
     if (selectedCategory !== 'All' && step.category !== selectedCategory) {
       return false;
     }
-    return true;
-  });
+    return showIncompatible || (stepFormats.every(item => item.compatible) && checkStepCompatibility(currentOutputFormat, step.source).compatible);
+  }).sort((a, b) => (checkStepCompatibility(currentOutputFormat, b.source).score ?? 0) - (checkStepCompatibility(currentOutputFormat, a.source).score ?? 0));
 
   // Reordering helpers
   function moveStep(index: number, direction: 'up' | 'down') {
@@ -200,29 +206,30 @@ export default function WorkflowBuilder() {
   }
 
   // Pipeline Execution ("Run all")
-  async function runPipeline() {
+  async function runPipeline(resume = false) {
     if (!input.trim() || !recipe.steps.length) return;
-    invalidateExecution();
+    const saved = resume ? checkpoint.current : null;
+    if (resume && (!saved || saved.input !== input || saved.source !== recipe.source || JSON.stringify(recipe.steps.slice(0, saved.index)) !== JSON.stringify(saved.prefix))) {
+      setMessage('The checkpoint no longer matches this pipeline. Run all steps again.'); return;
+    }
+    if (!saved) invalidateExecution();
+    else { setFinalOutput(''); setTotalDuration(null); }
 
     const controller = new AbortController();
     runController.current = controller;
     setBusy(true);
 
-    const initialResults: StepExecutionState[] = recipe.steps.map(() => ({
-      output: '',
-      durationMs: 0,
-      status: 'idle',
-    }));
+    const initialResults: StepExecutionState[] = recipe.steps.map((_, index) => saved && index < saved.index ? saved.results[index] : ({ output: '', durationMs: 0, status: 'idle' }));
     setStepResults(initialResults);
 
     const pipelineStart = Date.now();
-    let currentData = input;
+    let currentData = saved?.data ?? input;
 
     try {
       // Validate recipe schema before execution
       parseRecipe(JSON.stringify(recipe));
 
-      for (let i = 0; i < recipe.steps.length; i++) {
+      for (let i = saved?.index ?? 0; i < recipe.steps.length; i++) {
         if (controller.signal.aborted) return;
         const slug = recipe.steps[i];
         const tool = getTool(slug);
@@ -238,7 +245,16 @@ export default function WorkflowBuilder() {
         });
 
         const stepStart = Date.now();
-        const output = await executeWorkflowStep(slug, currentData, {}, controller.signal);
+        let output: string;
+        try { output = await executeWorkflowStep(slug, currentData, {}, controller.signal); }
+        catch (cause) {
+          if (controller.signal.aborted) return;
+          const error = cause instanceof Error ? cause.message : 'Processing failed.';
+          checkpoint.current = { index: i, data: currentData, input, source: recipe.source, prefix: recipe.steps.slice(0, i), results: [...initialResults] };
+          setFailedStep(i);
+          setStepResults(previous => previous.map((step, index) => index === i ? { ...step, status: 'error', error } : step));
+          throw new Error(`Step ${i + 1} (${toolName}): ${error}`);
+        }
         const stepDuration = Date.now() - stepStart;
 
         if (controller.signal.aborted) return;
@@ -254,9 +270,11 @@ export default function WorkflowBuilder() {
           return next;
         });
 
+        initialResults[i] = { output, durationMs: stepDuration, status: 'success' };
         currentData = output;
       }
 
+      checkpoint.current = null; setFailedStep(null);
       const totalMs = Date.now() - pipelineStart;
       setFinalOutput(currentData);
       setTotalDuration(totalMs);
@@ -385,6 +403,7 @@ export default function WorkflowBuilder() {
               type="button"
               className={styles.presetChip}
               onClick={() => {
+                invalidateExecution();
                 changeRecipe(preset.recipe);
                 setInput(preset.sample);
                 setMessage(`Loaded preset "${preset.name}".`);
@@ -601,6 +620,8 @@ export default function WorkflowBuilder() {
                 <label className="sr-only" htmlFor="add-step-tool-select">
                   Select tool to add
                 </label>
+                <label className={ui.checkboxRow}><input type="checkbox" checked={showIncompatible} onChange={event => setShowIncompatible(event.target.checked)} />Show incompatible tools with explanations</label>
+                <p className={ui.hint}>{availableTools.filter(tool => checkStepCompatibility(currentOutputFormat, tool.source).compatible).length} compatible next tools for {currentOutputFormat}. Fix incompatible existing steps before adding another.</p>
                 <select
                   id="add-step-tool-select"
                   className={ui.control}
@@ -612,7 +633,7 @@ export default function WorkflowBuilder() {
                   {availableTools.map(toolDef => {
                     const compat = checkStepCompatibility(currentOutputFormat, toolDef.source);
                     return (
-                      <option key={toolDef.slug} value={toolDef.slug}>
+                      <option key={toolDef.slug} value={toolDef.slug} disabled={!compat.compatible}>
                         {compat.compatible ? '● ' : '○ '}
                         {toolDef.name} ({toolDef.source} → {toolDef.target}) [{toolDef.category}]
                       </option>
@@ -623,9 +644,9 @@ export default function WorkflowBuilder() {
                 <button
                   type="button"
                   className={`${ui.button} ${ui.primary}`}
-                  disabled={!selectedNextTool}
+                  disabled={!stepFormats.every(item => item.compatible) || !selectedNextTool || !availableTools.some(tool => tool.slug === selectedNextTool && checkStepCompatibility(currentOutputFormat, tool.source).compatible)}
                   onClick={() => {
-                    if (selectedNextTool) {
+                    if (stepFormats.every(item => item.compatible) && selectedNextTool && availableTools.some(tool => tool.slug === selectedNextTool && checkStepCompatibility(currentOutputFormat, tool.source).compatible)) {
                       changeRecipe({
                         ...recipe,
                         version: 2,
@@ -720,6 +741,7 @@ export default function WorkflowBuilder() {
           </button>
         </div>
 
+        {failedStep !== null && <div className="actions"><button type="button" className={ui.button} disabled={busy} onClick={() => void runPipeline(true)}>Retry / resume from step {failedStep + 1}</button><span className={ui.hint}>Successful earlier outputs stay in memory. Editing the original input or earlier steps clears the checkpoint.</span></div>}
         {message && (
           <p className={styles.statusMessage} role="status">
             {message}

@@ -1,6 +1,29 @@
 # Handoff
 
-**Updated:** 2026-11-27 · **Branch:** `main` · **Baseline:** **383 tools / 30 stations**
+## Discovery and Tool Workflow Batch — 2026-11-30
+
+- Added search examples/intent aliases, shared text-result actions with compatible output handoffs, and project collections containing names/tool IDs only.
+- AI Token Counter now loads genuine local o200k_base/cl100k_base BPE tokenizers; other model families remain labeled estimates. Workflow Builder offers compatible next steps and memory-only retry checkpoints.
+- Local file recognition checks file contents and routes supported images, PDFs, XLSX, ZIP, HAR, JSON and text into specialized inputs. Added the local HAR Network Analyzer to the API station and WebMCP/Node MCP registries.
+- Current catalog: **384 tools / 30 stations**, API: **18 tools**. Added pinned MIT dependency `gpt-tokenizer@4.1.2`. No input persistence, upload endpoint or deployment added.
+- See [feature contracts and limits](docs/FEATURE_BATCH_2026_11_30.md).
+- Verification: `npm ci`, production build (832 generated pages), MCP bundle build, TypeScript and strict lint passed. Full regression run: **7,026 passed / 20 skipped**; later file adapters and final HAR/registry changes passed focused checks (209 adapter/discovery, 7 registry/contract, and 5 final HAR checks; these sets overlap).
+- Browser validation: **43 Chromium tests passed** (19 feature flows plus 24 responsive/search regressions). All **436 routes** fit at 310/768/1440px; header interactions covered 12 widths in light/dark themes. Final new-panel axe scans: **12 checks, zero WCAG A/AA violations**. UI audit: 0 errors / 29 advisories. Production retains existing CSS/autoprefixer warnings.
+- Preview: `http://localhost:3101/` serves the final production build. Validation was completed before source delivery; the user subsequently authorized a Git push. No package publication or deployment command was performed. Firefox/WebKit and physical devices were not tested; only Chromium is installed locally.
+
+
+**Updated:** 2026-11-30 · **Branch:** `main` · **Baseline:** **384 tools / 30 stations**
+
+## Responsive Layout Follow-up
+
+Native search and format-suggestion consolidation is documented in
+[`docs/SEARCH_AND_DETECTION.md`](docs/SEARCH_AND_DETECTION.md). Header search is
+now a single trigger; phone appearance/install controls live inside Menu.
+
+Shared header/site responsive changes and the registry-driven browser regression
+suite are documented in [`docs/RESPONSIVE_LAYOUT.md`](docs/RESPONSIVE_LAYOUT.md).
+The local production preview uses port 3101; stop it before building into `.next`.
+The responsive layout and feature batch are included in this source delivery. No deployment command was performed.
 
 ## Environment & Tooling Guardrails
 

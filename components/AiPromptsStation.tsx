@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import { useToolHandoff } from "./WorkbenchProvider";
+import TextResultActions from "./TextResultActions";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   aiPromptsToolIds,
   type AiPromptsToolId,
@@ -8,6 +10,8 @@ import {
 } from "@/config/ai-prompts-tools";
 import {
   countTokens,
+  countTokensForModel,
+  type TokenCountResult,
   repairJson,
   interpolatePrompt,
   computeVectorSimilarity,
@@ -53,18 +57,48 @@ Ensure it supports 100% in-browser WebMCP execution with zero telemetry.
 What are the performance implications? Don't forget edge cases! 🚀`;
 
   const [tokenInput, setTokenInput] = useState(sampleTokenText);
+  useToolHandoff(activeTool === "ai-token-counter" ? "ai-token-counter" : "", setTokenInput);
   const [selectedModel, setSelectedModel] = useState<AiModelId>("gpt-4o");
   const activeModelPreset = MODEL_PRESETS.find((p) => p.id === selectedModel) || MODEL_PRESETS[0];
   const [inputPrice, setInputPrice] = useState<number>(activeModelPreset.defaultInputPer1M);
   const [outputPrice, setOutputPrice] = useState<number>(activeModelPreset.defaultOutputPer1M);
   const [tokenViewMode, setTokenViewMode] = useState<"visual" | "table">("visual");
 
-  const tokenResults = useMemo(() => {
-    return countTokens(tokenInput, selectedModel, {
-      inputPricePer1M: inputPrice,
-      outputPricePer1M: outputPrice,
-    });
-  }, [tokenInput, selectedModel, inputPrice, outputPrice]);
+  const tokenWorker = useRef<Worker | null>(null);
+  const tokenRequest = useRef(0);
+  const [tokenAttempt, setTokenAttempt] = useState(0);
+  const [tokenState, setTokenState] = useState<{ result: TokenCountResult; key: string }>({ result: countTokens(""), key: "" });
+  const [tokenFailure, setTokenFailure] = useState<{ key: string; message: string } | null>(null);
+  const tokenKey = JSON.stringify([tokenInput, selectedModel, inputPrice, outputPrice]);
+  const tokenResults = tokenState.result;
+  const tokenError = tokenFailure?.key === tokenKey ? tokenFailure.message : "";
+  const tokenPending = tokenState.key !== tokenKey && !tokenError;
+  useEffect(() => () => { tokenWorker.current?.terminate(); }, []);
+  useEffect(() => {
+    if (activeTool !== "ai-token-counter") return;
+    const id = ++tokenRequest.current;
+    let active = true;
+    setTokenFailure(null);
+    const resolve = (result: TokenCountResult) => { if (active && id === tokenRequest.current) setTokenState({ result, key: tokenKey }); };
+    const reject = (message: string) => { if (active && id === tokenRequest.current) setTokenFailure({ key: tokenKey, message }); };
+    let deadline: ReturnType<typeof setTimeout> | undefined;
+    const timer = setTimeout(() => {
+      if (tokenInput.length > 100000) { reject("Token counting supports up to 100,000 characters. Split larger prompts into smaller parts."); return; }
+      if (typeof Worker === "undefined") {
+        void countTokensForModel(tokenInput, selectedModel, { inputPricePer1M: inputPrice, outputPricePer1M: outputPrice }).then(resolve, cause => reject(cause instanceof Error ? cause.message : "Tokenization failed."));
+        return;
+      }
+      try {
+      const worker = tokenWorker.current ?? new Worker(new URL("../workers/tokenizer.worker.ts", import.meta.url));
+      tokenWorker.current = worker;
+      deadline = setTimeout(() => { worker.terminate(); tokenWorker.current = null; reject("Local tokenization timed out. Retry with a smaller prompt."); }, 30000);
+      worker.onmessage = event => { if (event.data.id !== id) return; clearTimeout(deadline); if (event.data.error) reject(event.data.error); else resolve(event.data.result); };
+      worker.onerror = () => { clearTimeout(deadline); worker.terminate(); tokenWorker.current = null; reject("Could not load the local tokenizer. Retry or choose an estimated model."); };
+      worker.postMessage({ id, text: tokenInput, model: selectedModel, inputPrice, outputPrice });
+      } catch { clearTimeout(deadline); tokenWorker.current?.terminate(); tokenWorker.current = null; reject("Could not start the local tokenizer. Retry in a browser that permits workers."); }
+    }, 150);
+    return () => { clearTimeout(timer); clearTimeout(deadline); active = false; };
+  }, [tokenKey, tokenInput, selectedModel, inputPrice, outputPrice, tokenAttempt, activeTool]);
 
   // ==========================================
   // STATE: Tool 2 - LLM JSON Repair
@@ -212,7 +246,7 @@ What are the performance implications? Don't forget edge cases! 🚀`;
             <div>
               <h2 className={ui.panelTitle}>AI Token Counter &amp; Visual Boundaries</h2>
               <span className={cx(ui.hint, styles.subtitle)}>
-                Model-specific BPE estimation, alternating visual token boundaries, and API cost estimation.
+                Exact local BPE text tokens for o200k_base and cl100k_base. Other model families remain estimates. Costs use the prices you enter; message/tool/multimodal overhead is excluded.
               </span>
             </div>
             <div className={styles.controlsBar}>
@@ -255,7 +289,7 @@ What are the performance implications? Don't forget edge cases! 🚀`;
               >
                 {MODEL_PRESETS.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.name} ({p.family})
+                    {p.name} ({p.family}){p.id !== "gpt-4o" && p.id !== "gpt-4" ? " — estimate" : ""}
                   </option>
                 ))}
               </select>
@@ -307,6 +341,11 @@ What are the performance implications? Don't forget edge cases! 🚀`;
             />
           </div>
 
+          {tokenPending && <p role="status" className={ui.hint}>Loading local tokenizer / counting text…</p>}
+          {tokenError && <div role="alert"><p>{tokenError}</p><button type="button" className={ui.button} onClick={() => { setTokenFailure(null); setTokenAttempt(value => value + 1); }}>Retry tokenization</button></div>}
+          <div hidden={tokenPending || Boolean(tokenError)}>
+          <p className={ui.hint}>{tokenResults.accuracy === "exact" ? `Exact text-token count · ${tokenResults.encoding}. UTF-8 pieces may be grouped into decoded segments.` : "Estimated tokens and approximate segment boundaries; not the model’s actual vocabulary."} Pricing presets are examples, not current provider quotes.</p>
+          <TextResultActions sourceSlug="ai-token-counter" value={JSON.stringify(tokenResults, null, 2)} filename="token-report.json" mime="application/json" />
           {/* Metric Stats Cards */}
           <div className={styles.metricsGrid}>
             <div className={styles.metricCard}>
@@ -340,7 +379,7 @@ What are the performance implications? Don't forget edge cases! 🚀`;
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
               <span style={{ fontSize: "0.85rem", fontWeight: 700 }}>
-                Token Boundaries Breakdown ({tokenResults.fragments.length} fragments)
+                Decoded Segments ({tokenResults.fragments.length} total; visual view shows up to 1,000)
               </span>
               <div className={styles.controlsBar}>
                 <button
@@ -355,7 +394,7 @@ What are the performance implications? Don't forget edge cases! 🚀`;
                   className={`${ui.button} ${ui.small} ${tokenViewMode === "table" ? ui.primary : ""}`}
                   onClick={() => setTokenViewMode("table")}
                 >
-                  Token Table
+                  Segment Table
                 </button>
                 <button
                   type="button"
@@ -370,15 +409,15 @@ What are the performance implications? Don't forget edge cases! 🚀`;
             {tokenViewMode === "visual" ? (
               <div className={styles.tokenViewerContainer} aria-label="Visual token fragments">
                 {tokenResults.fragments.length === 0 ? (
-                  <span style={{ color: "var(--muted)" }}>Enter text above to see visual token boundaries...</span>
+                  <span style={{ color: "var(--muted)" }}>Enter text above to see decoded segments...</span>
                 ) : (
-                  tokenResults.fragments.map((fragment) => {
+                  tokenResults.fragments.slice(0, 1000).map((fragment) => {
                     const tintClass = styles[`tokenTint${fragment.index % 5}` as keyof typeof styles];
                     return (
                       <span
                         key={fragment.index}
                         className={`${styles.tokenFragment} ${tintClass}`}
-                        title={`Token #${fragment.index + 1}: "${fragment.text}" (Chars ${fragment.charStart}..${fragment.charEnd})`}
+                        title={`Decoded segment #${fragment.index + 1}: "${fragment.text}" (Chars ${fragment.charStart}..${fragment.charEnd})`}
                       >
                         {fragment.text}
                       </span>
@@ -392,7 +431,7 @@ What are the performance implications? Don't forget edge cases! 🚀`;
                   <thead>
                     <tr>
                       <th style={{ width: 60 }}>#</th>
-                      <th>Token Text</th>
+                      <th>Segment Text</th>
                       <th style={{ width: 80 }}>Length</th>
                       <th style={{ width: 100 }}>Offset</th>
                     </tr>
@@ -409,7 +448,7 @@ What are the performance implications? Don't forget edge cases! 🚀`;
                     {tokenResults.fragments.length > 200 && (
                       <tr>
                         <td colSpan={4} style={{ textAlign: "center", color: "var(--muted)" }}>
-                          Showing first 200 of {tokenResults.fragments.length} tokens.
+                          Showing first 200 of {tokenResults.fragments.length} decoded segments.
                         </td>
                       </tr>
                     )}
@@ -417,6 +456,7 @@ What are the performance implications? Don't forget edge cases! 🚀`;
                 </table>
               </div>
             )}
+          </div>
           </div>
         </section>
       )}

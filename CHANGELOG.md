@@ -1,5 +1,32 @@
 # Changelog
 
+## Discovery and Tool Workflow Batch — 2026-11-30
+
+- Added search examples/intent aliases, shared text-result actions with compatible output handoffs, and project collections containing names/tool IDs only.
+- AI Token Counter now loads genuine local o200k_base/cl100k_base BPE tokenizers; other model families remain labeled estimates. Workflow Builder offers compatible next steps and memory-only retry checkpoints.
+- Local file recognition checks file contents and routes supported images, PDFs, XLSX, ZIP, HAR, JSON and text into specialized inputs. Added the local HAR Network Analyzer to the API station and WebMCP/Node MCP registries.
+- Current catalog: **384 tools / 30 stations**, API: **18 tools**. Added pinned MIT dependency `gpt-tokenizer@4.1.2`. No input persistence, upload endpoint or deployment added.
+- See [feature contracts and limits](docs/FEATURE_BATCH_2026_11_30.md).
+- Verification: `npm ci`, production build (832 generated pages), MCP bundle build, TypeScript and strict lint passed. Full regression run: **7,026 passed / 20 skipped**; later file adapters and final HAR/registry changes passed focused checks (209 adapter/discovery, 7 registry/contract, and 5 final HAR checks; these sets overlap).
+- Browser validation: **43 Chromium tests passed** (19 feature flows plus 24 responsive/search regressions). All **436 routes** fit at 310/768/1440px; header interactions covered 12 widths in light/dark themes. Final new-panel axe scans: **12 checks, zero WCAG A/AA violations**. UI audit: 0 errors / 29 advisories. Production retains existing CSS/autoprefixer warnings.
+- Preview: `http://localhost:3101/` serves the final production build. Validation was completed before source delivery; the user subsequently authorized a Git push. No package publication or deployment command was performed. Firefox/WebKit and physical devices were not tested; only Chromium is installed locally.
+
+
+## Unified Native Search & Format Suggestions — 2026-11-30
+
+- Removed duplicate header Search/lightbulb controls; one search trigger and a compact single-row phone header remain. Appearance/install controls are available in Menu on phones.
+- Unified name search and local pasted-content suggestions across Home, tools, stations, Converters, Workbench, and the header palette. Suggestions stay within the catalog and only offer compatible text destinations.
+- Fixed full-input handoff, multiline paste, oversized-input handling, and missing destination adapters. Removed input-bearing URLs, session history, automatic clipboard checks, and obsolete detection settings from the active UI.
+- Added unit and browser regression coverage; decision, behavior, and verification are documented in [`docs/SEARCH_AND_DETECTION.md`](docs/SEARCH_AND_DETECTION.md). No dependencies, tool/station membership, engine contracts, or deployment changes.
+- Validation: 7,007 unit/component tests passed (20 skipped), final focused checks 32/32, all 20 responsive and four search browser tests passed, and build/typecheck/strict lint passed. UI audit 0 errors / 29 advisories; header/menu axe checks found no WCAG A/AA violations.
+
+## Responsive Header, Logo & Site Layout — 2026-11-30
+
+- Consolidated conflicting header breakpoints; preserved the 28px logo mark and brace lettering across devices, with stable theme-switch proportions, touch-sized controls, tablet navigation, and separate phone shortcut/install rows.
+- Fixed narrow-screen overflow in documentation, informational pages, Pro cards, tool-page ad slots, and IEEE-754 bit groups. Invoice previews scroll within their panel while print layout stays separate; homepage Pro spacing adapts to the viewport.
+- Added registry-driven browser coverage for all tool/station routes and general pages, plus light/dark header interactions across 12 widths. No dependencies, tool contracts, station membership, converter-session behavior, or deployment changes.
+- Validation: 435-route Chromium sweep plus passing final rechecks of the two affected batches and both-theme headers; build/typecheck/strict lint passed; UI audit 0 errors / 29 advisories; six focused header axe checks reported no WCAG A/AA violations. One unit-suite throughput timing assertion failed under build load and passed in its isolated 29-test rerun; see [`docs/RESPONSIVE_LAYOUT.md`](docs/RESPONSIVE_LAYOUT.md).
+
 ## Code Station Speed Discovery — 2026-11-29
 
 - Added the companion internet speed test to the About page, footer, and site directory.

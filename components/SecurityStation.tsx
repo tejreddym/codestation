@@ -1,4 +1,5 @@
 "use client";
+import TextResultActions from "./TextResultActions";
 import { useToolHandoff } from "./WorkbenchProvider";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";

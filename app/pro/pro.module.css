@@ -237,6 +237,7 @@
 }
 
 .toolItem {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -253,12 +254,15 @@
 
 .toolNameRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
 .toolCodeName {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 13px;
   font-weight: 700;

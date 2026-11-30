@@ -1,5 +1,6 @@
 "use client";
 
+import TextResultActions from "./TextResultActions";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { getApiDefinition, type ApiToolId } from "@/config/api-tools";
 import { ApiError, type ApiResult, type ApiValues } from "@/lib/tools/api/types";
@@ -211,6 +212,7 @@ function Station({ definition }: { definition: Definition }) {
             {!tester && copyField && contract.outputs.length > 1 && <pre className={ui.output} tabIndex={0} aria-label={`${outputLabel} details`}>{result.text}</pre>}
           </>}
         </div> : <EmptyState>Your result will appear here after you {contract.action.toLowerCase()}. Editing an input clears the previous result.</EmptyState>}
+        {canCopy && !rest && <TextResultActions sourceSlug={definition.slug} value={copyField ? copyValue : result!.text} hideCopy hideDownload />}
       </Panel>
     </ToolLayout>
     {error && <Callout kind="error" ref={errorRef} id={`${id}-error`} className={styles.alert} tabIndex={-1}>{error.text}</Callout>}

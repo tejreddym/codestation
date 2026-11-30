@@ -7,6 +7,7 @@ import type { DateTimeResult, DateTimeValues } from "@/lib/tools/date-time/types
 import styles from "./DateTimeStation.module.css";
 import ui from "./ui/ui.module.css";
 import { useCopy } from "./ui/useCopy";
+import { useToolHandoff } from "./WorkbenchProvider";
 
 const COMMON_ZONES = ["UTC", "America/New_York", "America/Chicago", "America/Los_Angeles", "Europe/London", "Europe/Berlin", "Asia/Kolkata", "Asia/Tokyo", "Australia/Sydney", "Pacific/Auckland"];
 
@@ -47,6 +48,13 @@ function Station({ definition }: { definition: DateTimeToolDefinition }) {
     invalidate();
     setValues(current => ({ ...current, [name]: value }));
   }
+
+  useToolHandoff(definition.slug, text => {
+    const field = contract.fields.find(field => field.name === "timestamp" || field.name === "epoch");
+    if (!field) return;
+    invalidate();
+    setValues(current => ({ ...current, [field.name]: text, ...(contract.fields.some(field => field.name === "unit") ? { unit: "Seconds" } : {}) }));
+  });
 
   function load(next: Readonly<DateTimeValues>) {
     invalidate();

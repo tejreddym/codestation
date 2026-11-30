@@ -1,5 +1,7 @@
 "use client";
 
+import SearchExamples from "./SearchExamples";
+import LocalFileDiscovery from "./LocalFileDiscovery";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CornerDownLeft, Search, X } from "lucide-react";
 import {
@@ -11,7 +13,8 @@ import {
   type PaletteStation,
   type PaletteTool,
 } from "@/lib/command-palette/catalog";
-import { searchTools } from "@/lib/tool-search";
+import { detectionLimit } from "@/lib/workbench/detection";
+import { useToolDiscovery } from "./useToolDiscovery";
 import { buildActiveToolShareUrl, getActiveToolOutputText } from "@/lib/engine/tool-actions-bridge";
 import { toggleDocumentTheme } from "./ThemeToggle";
 import { OPEN_SHORTCUTS_EVENT } from "./KeyboardShortcutsModal";
@@ -35,6 +38,7 @@ interface ResultItem {
   description: string;
   href?: string;
   commandId?: "copy-output" | "copy-share-link" | "toggle-theme" | "keyboard-shortcuts";
+  fillInput?: boolean;
 }
 
 interface QuickCommandDef {
@@ -179,6 +183,7 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const router = useSafeRouter();
+  const discovery = useToolDiscovery(paletteTools, query, setQuery);
 
   useEffect(() => {
     if (open) {
@@ -198,6 +203,7 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
   }, [recentSlugs]);
 
   const groups = useMemo<ResultGroup[]>(() => {
+    if (query.length > detectionLimit) return [];
     const value = query.trim();
     if (!value) {
       const baseGroups: ResultGroup[] = [];
@@ -217,7 +223,7 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
     }
 
     const normalized = value.toLowerCase();
-    const matchedTools = searchTools(paletteTools, value).slice(0, GROUP_LIMIT).map(toolResult);
+    const matchedTools = discovery.tools.slice(0, GROUP_LIMIT).map(toolResult);
     const matchedStations = paletteStations
       .filter(
         (station) =>
@@ -243,13 +249,19 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
       .slice(0, GROUP_LIMIT)
       .map(actionResult);
 
+    const suggestedSlugs = new Set(discovery.detections.map(match => match.slug));
+    const suggestions = discovery.detections.flatMap(match => {
+      const tool = paletteTools.find(tool => tool.slug === match.slug);
+      return tool ? [{ ...toolResult(tool), fillInput: true, meta: match.format, description: `${match.reason}. Open and fill input; nothing runs automatically.` }] : [];
+    });
     return [
-      { id: "tools", label: "Tools", results: matchedTools },
+      { id: "suggested", label: "Suggested tools for pasted content", results: suggestions },
+      { id: "tools", label: "Tools", results: matchedTools.filter(tool => !suggestedSlugs.has(tool.id)) },
       { id: "stations", label: "Stations", results: matchedStations },
       { id: "quick-actions", label: "Quick actions", results: matchedCommands },
       { id: "actions", label: "Actions", results: matchedActions },
     ].filter((group) => group.results.length > 0);
-  }, [query, recentTools]);
+  }, [query, recentTools, discovery.detections, discovery.tools]);
 
   const indexedGroups = useMemo(() => {
     let offset = 0;
@@ -349,6 +361,10 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
       recordRecentToolSlug(item.id);
     }
     onClose();
+    if (item.fillInput) {
+      discovery.openTool(item.id);
+      return;
+    }
     if (item.href) {
       router.push(item.href);
     }
@@ -427,6 +443,7 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
         <div className={styles.searchRow}>
           <Search size={19} aria-hidden="true" />
           <input
+            id="command-palette-search"
             ref={inputRef}
             className={styles.searchInput}
             type="text"
@@ -438,7 +455,8 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
             aria-activedescendant={total ? `cp-option-${activeIndex}` : undefined}
             autoComplete="off"
             spellCheck={false}
-            placeholder="Search tools, stations, and actions…"
+            placeholder="Search tools, stations, or paste content…"
+            onPaste={discovery.onPaste}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -446,6 +464,10 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
             esc
           </kbd>
         </div>
+
+        <SearchExamples onSelect={setQuery} inputId="command-palette-search" />
+    <LocalFileDiscovery onOpen={onClose} />
+        {discovery.message && <p className={styles.discoveryHint}>{discovery.message}</p>}
 
         <p className={styles.srOnly} role="status" aria-live="polite">
           {total} {total === 1 ? "result" : "results"}
@@ -488,7 +510,7 @@ export default function CommandPaletteDialog({ open, onClose, onNotify }: Comman
               </div>
             ))
           ) : (
-            <p className={styles.empty}>No tools, stations, or actions match “{query.trim()}”.</p>
+            <p className={styles.empty}>No tools, stations, or actions match this search.</p>
           )}
         </div>
 
