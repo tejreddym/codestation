@@ -1,3 +1,4 @@
+import { checkNames, checkSource, parseWorkflowCheck, WorkflowCheckError, type WorkflowCheck, type CheckFailure } from './workflow-checks';
 import { conversionCapabilities } from '@/config/conversion-capabilities';
 import { getTool } from '@/config/tools';
 
@@ -32,10 +33,12 @@ export type RecipeSource =
   | 'html'
   | 'text';
 
+export type WorkflowStep = string | WorkflowCheck;
+
 export type Recipe = {
-  version: 1 | 2;
+  version: 1 | 2 | 3;
   source: RecipeSource;
-  steps: string[];
+  steps: WorkflowStep[];
   name?: string;
   id?: string;
   description?: string;
@@ -54,7 +57,7 @@ export type WorkflowStepDefinition = {
   name: string;
   source: DataType | string;
   target: DataType | string;
-  category: 'JSON & Data' | 'Text' | 'Encoding' | 'Markdown' | 'Code';
+  category: 'JSON & Data' | 'Text' | 'Encoding' | 'Markdown' | 'Code' | 'Checks';
   description?: string;
 };
 
@@ -135,6 +138,22 @@ export const workflowSteps: WorkflowStepDefinition[] = [
   { slug: 'markdown-escape', name: 'Markdown Escaper', source: 'text', target: 'markdown', category: 'Markdown' },
 ];
 
+/** Checks are recipe instructions, not new public tool identities. */
+export function workflowStepId(step: WorkflowStep): string { return typeof step === 'string' ? step : `check:${step.check}`; }
+export function workflowStepDefinition(step: WorkflowStep): WorkflowStepDefinition | undefined {
+  if (typeof step === 'string') return getTool(step) ? workflowSteps.find(item => item.slug === step) : undefined;
+  if (!step || !Object.prototype.hasOwnProperty.call(checkNames, step.check)) return undefined;
+  return { slug: workflowStepId(step), name: checkNames[step.check], source: checkSource(step), target: 'same', category: 'Checks' };
+}
+export function workflowStepCompatibility(format: string, instruction: WorkflowStep): CompatibilityResult {
+  const step = workflowStepDefinition(instruction);
+  if (!step) return { compatible: false, reason: 'Unknown workflow step.' };
+  if (typeof instruction === 'string') return checkStepCompatibility(format, step.source);
+  const compatible = step.source === 'any' || format === step.source || (format === 'json-array' && step.source === 'json');
+  return { compatible, reason: compatible ? undefined : `This check requires ${step.source}; the previous output is ${format}.` };
+}
+export function workflowStepName(step: WorkflowStep): string { return workflowStepDefinition(step)?.name ?? workflowStepId(step); }
+
 /**
  * Checks compatibility between the output type of a previous step and the expected input type of the next step.
  */
@@ -186,12 +205,12 @@ export const validateStepCompatibility = checkStepCompatibility;
  */
 export function outputFormat(recipe: Recipe): string {
   let format: string = recipe.source;
-  for (const slug of recipe.steps) {
-    const step = workflowSteps.find(s => s.slug === slug);
-    if (!step || !getTool(slug)) {
+  for (const instruction of recipe.steps) {
+    const step = workflowStepDefinition(instruction);
+    if (!step) {
       throw new Error('These steps do not form a supported conversion. Choose a compatible next step.');
     }
-    const compat = checkStepCompatibility(format, step.source);
+    const compat = workflowStepCompatibility(format, instruction);
     if (!compat.compatible) {
       throw new Error('These steps do not form a supported conversion. Choose a compatible next step.');
     }
@@ -214,12 +233,13 @@ export function validatePipeline(recipe: Recipe): {
   let format: string = recipe.source;
 
   for (let i = 0; i < recipe.steps.length; i++) {
-    const slug = recipe.steps[i];
-    const step = workflowSteps.find(s => s.slug === slug);
-    if (!step || !getTool(slug)) {
+    const instruction = recipe.steps[i];
+    const slug = workflowStepId(instruction);
+    const step = workflowStepDefinition(instruction);
+    if (!step) {
       errors.push({
         stepIndex: i,
-        fromSlug: i > 0 ? recipe.steps[i - 1] : 'source',
+        fromSlug: i > 0 ? workflowStepId(recipe.steps[i - 1]) : 'source',
         toSlug: slug,
         prevOutput: format,
         nextInput: 'unknown',
@@ -228,11 +248,11 @@ export function validatePipeline(recipe: Recipe): {
       continue;
     }
 
-    const compat = checkStepCompatibility(format, step.source);
+    const compat = workflowStepCompatibility(format, instruction);
     if (!compat.compatible) {
       errors.push({
         stepIndex: i,
-        fromSlug: i > 0 ? recipe.steps[i - 1] : 'source',
+        fromSlug: i > 0 ? workflowStepId(recipe.steps[i - 1]) : 'source',
         toSlug: slug,
         prevOutput: format,
         nextInput: String(step.source),
@@ -253,10 +273,10 @@ export function validatePipeline(recipe: Recipe): {
 }
 
 /**
- * Parses and strictly validates a recipe JSON string. Preserves 100% backward compatibility with version 1 recipes.
+ * Validates legacy v1/v2 recipes and v3 definitions with declarative checks.
  */
 export function parseRecipe(raw: string): Recipe {
-  if (raw.length > 8000) throw new Error('Recipe is too large.');
+  if (raw.length > 32000) throw new Error('Recipe is too large.');
   let value: unknown;
   try {
     value = JSON.parse(raw);
@@ -273,10 +293,11 @@ export function parseRecipe(raw: string): Recipe {
     throw new Error('Use a version 1 recipe with a supported source and 1–6 tool steps. Input data is not accepted in recipes.');
   }
 
-  if (r.version !== 1 && r.version !== 2) {
+  if (r.version !== 1 && r.version !== 2 && r.version !== 3) {
     throw new Error('Use a version 1 recipe with a supported source and 1–6 tool steps. Input data is not accepted in recipes.');
   }
 
+  if (r.version !== 3 && raw.length > 8000) throw new Error('Recipe is too large.');
   const v1Sources = ['json', 'json-array', 'csv', 'yaml'];
   const allSources = ['json', 'json-array', 'csv', 'tsv', 'yaml', 'xml', 'toml', 'markdown', 'html', 'text'];
 
@@ -291,12 +312,19 @@ export function parseRecipe(raw: string): Recipe {
     if (!allSources.includes(String(r.source))) {
       throw new Error('Use a recipe with a supported source format.');
     }
-    if (!Array.isArray(r.steps) || !r.steps.length || r.steps.length > 12 || r.steps.some(s => typeof s !== 'string')) {
-      throw new Error('Use a recipe with 1–12 tool steps.');
+    if (!Array.isArray(r.steps) || !r.steps.length || r.steps.length > 12 || r.steps.some(s => typeof s !== 'string' && r.version !== 3)) {
+      throw new Error(r.version === 3 ? 'Use a recipe with 1–12 supported steps.' : 'Use a recipe with 1–12 tool steps.');
     }
   }
 
-  const recipe = r as Recipe;
+  const steps = (r.steps as unknown[]).map(step => typeof step === 'string' ? step : parseWorkflowCheck(step));
+  const recipe: Recipe = { version: r.version, source: r.source as RecipeSource, steps };
+  for (const key of ['name', 'id', 'description', 'createdAt'] as const) {
+    if (r[key] !== undefined) {
+      if (typeof r[key] !== 'string' || (r[key] as string).length > 500) throw new Error('Recipe display metadata must be strings of up to 500 characters.');
+      recipe[key] = r[key] as string;
+    }
+  }
   outputFormat(recipe);
   return recipe;
 }
@@ -358,6 +386,8 @@ export type StepExecutionResult = {
   status: 'idle' | 'running' | 'success' | 'error';
   durationMs: number;
   error?: string;
+  check?: { kind: WorkflowCheck['check']; status: 'passed' | 'failed' };
+  failure?: CheckFailure;
 };
 
 export type PipelineExecutionResult = {
@@ -373,12 +403,18 @@ export type PipelineExecutionResult = {
  * Executes a single tool step using its genuine client-side processing module.
  */
 export async function executeWorkflowStep(
-  slug: string,
+  instruction: WorkflowStep,
   input: string,
   options: Record<string, unknown> = {},
   signal?: AbortSignal
 ): Promise<string> {
   if (signal?.aborted) throw new Error('Processing cancelled.');
+
+  if (typeof instruction !== 'string') {
+    const { runWorkflowCheckClient } = await import('./workflow-checks-client');
+    return runWorkflowCheckClient(instruction, input, signal);
+  }
+  const slug = instruction;
 
   // 1. Markdown station tools
   const markdownSlugs = new Set([
@@ -498,25 +534,27 @@ export async function executePipeline(
     if (signal?.aborted) {
       throw new Error('Pipeline execution cancelled.');
     }
-    const slug = parsed.steps[index];
-    const def = workflowSteps.find(s => s.slug === slug);
-    const tool = getTool(slug);
+    const instruction = parsed.steps[index];
+    const slug = workflowStepId(instruction);
+    const def = workflowStepDefinition(instruction);
+    const toolName = workflowStepName(instruction);
     const stepTarget = def?.target === 'same' ? currentFormat : (def?.target ?? currentFormat);
 
     const stepStart = Date.now();
     try {
-      const output = await executeWorkflowStep(slug, currentInput, {}, signal);
+      const output = await executeWorkflowStep(instruction, currentInput, {}, signal);
       const durationMs = Date.now() - stepStart;
       const stepRes: StepExecutionResult = {
         stepIndex: index,
         slug,
-        toolName: tool?.name ?? slug,
+        toolName,
         sourceFormat: currentFormat,
         targetFormat: stepTarget,
         input: currentInput,
         output,
         status: 'success',
         durationMs,
+        ...(typeof instruction !== 'string' ? { check: { kind: instruction.check, status: 'passed' as const } } : {}),
       };
       stepResults.push(stepRes);
       onStepProgress?.(stepRes);
@@ -529,7 +567,7 @@ export async function executePipeline(
       const stepRes: StepExecutionResult = {
         stepIndex: index,
         slug,
-        toolName: tool?.name ?? slug,
+        toolName,
         sourceFormat: currentFormat,
         targetFormat: stepTarget,
         input: currentInput,
@@ -537,6 +575,8 @@ export async function executePipeline(
         status: 'error',
         durationMs,
         error: errorMessage,
+        ...(typeof instruction !== 'string' ? { check: { kind: instruction.check, status: 'failed' as const } } : {}),
+        ...(err instanceof WorkflowCheckError ? { failure: err.failure } : {}),
       };
       stepResults.push(stepRes);
       onStepProgress?.(stepRes);
@@ -546,7 +586,7 @@ export async function executePipeline(
         finalOutput: index > 0 ? stepResults[index - 1].output : '',
         totalDurationMs: Date.now() - startTime,
         steps: stepResults,
-        error: `Step ${index + 1} (${tool?.name ?? slug}) failed: ${errorMessage}`,
+        error: `Step ${index + 1} (${toolName}) failed: ${errorMessage}`,
         stoppedAtStep: index,
       };
     }
@@ -593,7 +633,11 @@ export function loadSavedRecipes(): SavedRecipe[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(item => item && item.id && item.name && item.recipe);
+    return parsed.flatMap(item => {
+      if (!item || typeof item.id !== 'string' || typeof item.name !== 'string' || typeof item.updatedAt !== 'string') return [];
+      try { return [{ id: item.id, name: item.name, updatedAt: item.updatedAt, recipe: parseRecipe(JSON.stringify(Object.fromEntries(Object.entries(item.recipe ?? {}).filter(([key]) => ['version', 'source', 'steps', 'name', 'id', 'description', 'createdAt'].includes(key))))) }]; }
+      catch { return []; }
+    });
   } catch {
     return [];
   }
@@ -612,6 +656,7 @@ export function saveRecipeToStorage(name: string, recipe: Recipe): SavedRecipe {
   const updated = [item, ...saved.filter(s => s.name !== item.name)].slice(0, 50);
   const storage = getStorage();
   storage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("codestation-recipes-change"));
   return item;
 }
 

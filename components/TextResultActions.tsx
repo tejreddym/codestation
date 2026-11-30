@@ -7,11 +7,13 @@ import { Button } from "./ui/Button";
 import { useCopy } from "./ui/useCopy";
 import { downloadBlob } from "./ui/useDownload";
 import ui from "./ui/ui.module.css";
+import { usePaneOutput } from "./PaneRuntime";
 
 export default function TextResultActions({ value, sourceSlug, onCopy, onDownload, downloadLabel = "Download", filename, mime = "text/plain;charset=utf-8", hideCopy = false, hideDownload = false }: {
   value: string; sourceSlug: string; onCopy?: () => void; onDownload?: () => void; downloadLabel?: string;
   filename?: string; mime?: string; hideCopy?: boolean; hideDownload?: boolean;
 }) {
+  usePaneOutput(sourceSlug, value);
   const { copy } = useCopy();
   const { queueInput } = useWorkbench();
   const router = useSafeRouter();

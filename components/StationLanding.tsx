@@ -8,7 +8,7 @@ import ToolCatalog, { type ToolCategoryFilter } from "./ToolCatalog";
 import BannerAd from "./BannerAd";
 
 const defaultNotices: Record<string, string> = {
-  "json-data": "Data is parsed and transformed locally. Previews are inert text and inputs are not uploaded or persisted.",
+  "json-data": "Data is parsed, transformed and reviewed locally. Redaction packs exclude original files and alias maps; review unselected data. Inputs are not uploaded or persisted.",
   encoding: "Encoding and decoding run locally in the browser. JWT decoding is structural only and never verifies signatures.",
   security: "Cryptographic operations use browser-local APIs. Secrets and generated values remain in this page and are not persisted.",
   regex: "Regular expressions run locally with bounded processing. No pattern or text is sent to a server.",

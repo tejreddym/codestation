@@ -16,7 +16,7 @@ describe("JSON & Data registry/routes", () => {
     expect(jsonDataTools.map(tool => tool.slug).sort()).toEqual(publicSlugs.sort());
     const extendedJson = extendedTools.filter(tool => tool.category === "JSON & Data");
     expect(extendedJson.map(tool => tool.id)).toEqual(["mock-data"]);
-    expect(tools.filter(tool => tool.category === "JSON & Data").map(tool => tool.id)).toEqual([...jsonDataTools.map(tool => tool.id), "mock-data"]);
+    expect(tools.filter(tool => tool.category === "JSON & Data").map(tool => tool.id)).toEqual([...jsonDataTools.map(tool => tool.id), "data-redactor", "mock-data"]);
     expect(new Set(tools.map(tool => tool.slug)).size).toBe(tools.length);
     expect(new Set(tools.map(tool => tool.id)).size).toBe(tools.length);
     expect(new Set(jsonDataTools.map(tool => tool.description)).size).toBe(46);

@@ -26,7 +26,7 @@ describe("MCP & CLI Documentation Catalog Drift Check", () => {
     const { catalog } = res;
     expect(catalog.counts.executableTotal).toBeGreaterThanOrEqual(320);
     expect(catalog.counts.freeExecutable).toBe(15);
-    expect(catalog.counts.nodePure).toBe(305);
+    expect(catalog.counts.nodePure).toBe(306);
     expect(catalog.counts.nodeFileWired).toBeGreaterThanOrEqual(25);
     expect(catalog.counts.directTotal).toBe(28);
 

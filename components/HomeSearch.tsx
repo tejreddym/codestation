@@ -75,10 +75,11 @@ export default function HomeSearch({ tools, children }: HomeSearchProps) {
   return (
     <>
       <section className={styles.hero} data-searching={Boolean(query.trim())} aria-labelledby="home-title">
+        <div className={styles.heroArtwork} aria-hidden="true"><StationAssembly /></div>
         <div className={styles.eyebrow}><span aria-hidden="true">[</span> 370+ PRIVATE TOOLS · WEBMCP BROWSER AI PROTOCOL · 30 STATIONS <span aria-hidden="true">]</span></div>
         <h1 id="home-title">Less friction.<br /><span>More building.</span></h1>
         <p className={styles.intro}>
-          Code Station is a free browser-based toolbox for developers, designers, and technical teams: 384 focused utilities across 30 stations for formatting, converting, generating, and inspecting data. Native <strong>WebMCP (<code>document.modelContext</code>)</strong> lets AI agents run supported tools in the page, and everything stays client-side with zero server uploads.
+          Code Station is a free browser-based toolbox for developers, designers, and technical teams: 385 focused utilities across 30 stations for formatting, converting, generating, and inspecting data. Native <strong>WebMCP (<code>document.modelContext</code>)</strong> lets AI agents run supported tools in the page, and everything stays client-side with zero server uploads.
         </p>
         <label className={styles.search} htmlFor="global-tool-search">
           <Search size={21} aria-hidden="true" />
@@ -143,7 +144,6 @@ export default function HomeSearch({ tools, children }: HomeSearchProps) {
         <SearchExamples onSelect={value => { setQuery(value); setActiveIndex(-1); }} inputId="global-tool-search" />
     <LocalFileDiscovery />
         <p className={styles.searchDetectHint} role="status">{discovery.message || "Search by name, or paste JSON, a URL, a token, or other structured text."}</p>
-        <div className={styles.stage}><StationAssembly /><div className={styles.stageCaption} aria-hidden="true"><span>DIFFERENT PARTS. ONE WORKSPACE.</span><span>ASSEMBLED FOR THE EVERYDAY.</span></div></div>
       </section>
 
       {!searchActive && children}

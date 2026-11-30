@@ -32,6 +32,8 @@ Usage:
 
 Universal Pipeable Registry CLI:
   codestation list [--station <name>] [--tier free|pro] [--search <q>]
+  codestation workflow --recipe <recipe.json> [--in <file>] [--out <file>] [--key <key>]
+    Run the same supported text recipe/checks as the browser; piped stdin is supported.
   codestation info <slug>
   codestation run <slug> [--input <text>] [--in <file>] [--out <file>] [--options '<json>']
     Example: cat data.json | codestation run json-to-yaml --key CS-PRO-YOURKEY

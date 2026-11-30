@@ -8,11 +8,11 @@
     "upgradeUrl": "https://codestation.in/pro"
   },
   "counts": {
-    "totalCatalogTools": 395,
-    "executableTotal": 333,
+    "totalCatalogTools": 396,
+    "executableTotal": 334,
     "freeExecutable": 15,
-    "proExecutable": 318,
-    "nodePure": 305,
+    "proExecutable": 319,
+    "nodePure": 306,
     "nodeFileWired": 28,
     "nodeFileTotal": 73,
     "browserOnly": 17,
@@ -402,10 +402,10 @@
     {
       "id": "json-data",
       "name": "JSON & Data",
-      "total": 47,
+      "total": 48,
       "free": 3,
-      "pro": 44,
-      "nodePure": 47,
+      "pro": 45,
+      "nodePure": 48,
       "nodeFile": 0,
       "sampleSlugs": [
         "csv-cleaner",
@@ -3355,6 +3355,31 @@
       "description": "Check CSV quoting and consistent row widths.",
       "options": [],
       "cliExample": "codestation run csv-validator"
+    },
+    {
+      "slug": "data-redactor",
+      "name": "Reviewed Data Redactor",
+      "mcpName": "codestation_data_redactor",
+      "tier": "pro",
+      "runtime": "node-pure",
+      "stationId": "json-data",
+      "stationName": "JSON & Data",
+      "category": "JSON & Data",
+      "description": "Select JSON/CSV fields to remove, mask or replace consistently, review transformed data locally, and export a reproduction pack without original files or private replacement maps.",
+      "options": [
+        {
+          "name": "format",
+          "type": "string",
+          "description": "Optional parameter 'format' (example: \"json\")"
+        },
+        {
+          "name": "rules",
+          "type": "string",
+          "description": "Optional parameter 'rules' (example: \"[{\\\"document\\\":\\\"document-1\\\",\\\"path\\\":[\\\"email\\\"],\\\"action\\\":\\\"mask\\\"}]\")"
+        }
+      ],
+      "cliExample": "codestation run data-redactor --input '{\"email\":\"ada@example.com\"}' --options '{\"format\":\"json\",\"rules\":\"[{\\\"document\\\":\\\"document-1\\\",\\\"path\\\":[\\\"email\\\"],\\\"action\\\":\\\"mask\\\"}]\"}'",
+      "pipeExample": "printf %s '{\"email\":\"ada@example.com\"}' | codestation run data-redactor"
     },
     {
       "slug": "json-array-to-object",

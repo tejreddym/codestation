@@ -37,6 +37,10 @@ export function detectTools(input: string): Detection[] {
   const text = input.trim();
   if (!text) return [];
 
+  if (/^curl(?:\s|$)/.test(text)) return [match("curl-to-fetch", "Possible literal cURL command; convert without sending a request", "cURL command", "possible", 92), match("curl-to-any-language", "Generate code from a supported cURL command locally", "cURL command", "possible", 90)];
+  if (/^(?:<\?xml[^>]*>\s*)?<svg(?:\s|>)/i.test(text) && /(?:<\/svg\s*>|\/>)$/i.test(text)) return [match("svg-formatter", "Possible SVG markup; inspect as inert text before processing", "SVG markup", "possible", 92), match("svg-minifier", "Minify the supported static SVG subset locally", "SVG markup", "possible", 90)];
+  if (/^Traceback \(most recent call last\):/.test(text) || (/^(?:[\w.$]*(?:Error|Exception))\b/.test(text.slice(0, 300)) && /^\s+at\s+\S+/m.test(text))) return [match("text-counter", "Possible stack trace; inspect its text and line counts. A dedicated stack parser is not available.", "Stack trace", "possible", 80)];
+
   // 1. Git Merge Conflict Markers (Highest priority structural signature)
   if (
     text.includes("<<<<<<<") &&
@@ -175,6 +179,7 @@ export function detectTools(input: string): Detection[] {
         match("json-formatter", "Valid JSON: format it", "JSON", "high", 98),
         match("json-tree-viewer", "Valid JSON: explore its structure", "JSON", "high", 95),
         match("json-validator", "Valid JSON: validate it", "JSON", "high", 93),
+        ...(/"(?:password|secret|token|authorization|email|api[_-]?key)"\s*:/i.test(text) ? [match("data-redactor", "Review JSON fields before sharing", "JSON", "possible", 90)] : []),
       ];
     } catch {
       return [match("json-validator", "Looks like JSON; check its syntax", "JSON", "possible", 65)];

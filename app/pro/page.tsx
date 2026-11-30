@@ -338,13 +338,13 @@ export default function ProPage() {
                     Web App (<code>codestation.in</code>)
                   </td>
                   <td className={styles.freeCol}>
-                    <span className={styles.check}>✔</span> 384 Browser Tools Free
+                    <span className={styles.check}>✔</span> 385 Browser Tools Free
                   </td>
                   <td className={styles.proCol}>
-                    <span className={styles.check}>✔</span> 384 Browser Tools Free
+                    <span className={styles.check}>✔</span> 385 Browser Tools Free
                   </td>
                   <td className={styles.proCol}>
-                    <span className={styles.check}>✔</span> 384 Browser Tools Free
+                    <span className={styles.check}>✔</span> 385 Browser Tools Free
                   </td>
                 </tr>
                 <tr>
@@ -522,7 +522,7 @@ export default function ProPage() {
                 Are all the tools on the website free?
               </h3>
               <p className={styles.faqAnswer}>
-                Yes! All 384 developer tools on codestation.in are 100% free with
+                Yes! All 385 developer tools on codestation.in are 100% free with
                 no paywalls or signups, plus 15 core CLI &amp; MCP utilities free
                 without a key. Code Station Pro unlocks all{" "}
                 {mcpCatalog.counts.executableTotal} local MCP &amp; CLI tools,

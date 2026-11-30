@@ -1,0 +1,20 @@
+.workbench { min-width: 0; margin: 24px 0; }
+.heading { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; align-items: flex-start; }
+.heading h2 { font-size: var(--text-xl); }
+.heading p { max-width: 600px; color: var(--secondary); }
+.panes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
+.panes[data-count="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.pane { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.paneHead { display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; justify-content: space-between; }
+.paneHead a { font-size: var(--text-xs); }
+.pane label, .saved label { min-width: 0; max-width: 100%; }
+.pane input, .pane select, .saved input, .saved select { min-width: 0; max-width: 100%; }
+.frame { width: 100%; min-width: 0; height: 760px; border: 0; border-top: 1px solid var(--line); background: var(--canvas); }
+.paneTabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.paneTabs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); border-color: var(--ink); }
+.saved { padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-alt); overflow-wrap: anywhere; }
+.saved summary { font-weight: 700; cursor: pointer; }
+.saved p { line-height: var(--leading-normal); }
+.importPreview { margin: var(--space-3) 0; padding: var(--space-3); border: 1px dashed var(--line-strong); }
+@media (max-width: 1024px) { .panes[data-count="3"] { grid-template-columns: repeat(2,minmax(0,1fr)); } .panes[data-count="3"] > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 720px) { .panes, .panes[data-count="3"] { grid-template-columns: minmax(0,1fr); } .pane[data-active="false"] { display: none; } .frame { height: 720px; } }

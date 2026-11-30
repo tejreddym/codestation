@@ -1,6 +1,6 @@
 # Code Station
 
-> Code Station is a free, browser-first developer toolbox: 384 focused utilities across 30 stations for formatting, converting, generating, hashing, and inspecting data. Tools run locally in the browser with zero server uploads and no account required. Supported tools expose the browser-native WebMCP API (document.modelContext) so AI agents can discover and run them in the page.
+> Code Station is a free, browser-first developer toolbox: 385 focused utilities across 30 stations for formatting, converting, generating, hashing, and inspecting data. Tools run locally in the browser with zero server uploads and no account required. Supported tools expose the browser-native WebMCP API (document.modelContext) so AI agents can discover and run them in the page.
 
 Canonical site: https://codestation.in
 Tool directory: https://codestation.in/tools
@@ -63,4 +63,10 @@ https://codestation.in/stations/productivity
 
 Inputs and outputs stay in the browser. Code Station does not upload files or text, does not proxy tool inputs through a server, and does not require an account. The explicit API Request Tester is a documented opt-in network exception; Markdown previews may load remote images. Code Station Pro is an optional local MCP server for AI agent clients, not a cloud processing service.
 
-- [HAR Network Analyzer](https://codestation.in/tools/har-analyzer): Local HAR 1.2 waterfall, timings, HTTP errors and sanitized summaries; no replay or uploads.
+- [HAR Network Analyzer](https://codestation.in/tools/har-analyzer): Local HAR 1.2 waterfall, timings, HTTP errors, two-capture comparison and sanitized summaries; no replay or uploads.
+
+- [Connected workflows](https://codestation.in/workflows): Version 3 recipes support input-preserving JSON field/schema subset, CSV composite-key/row-count and nonempty checks. Batch local files with independent errors, retry and ZIP results. Export supported Node-pure text recipes for the local CLI source build; published package availability is separate. Browser-only and binary recipe steps are excluded.
+- [Multi-tool workbench](https://codestation.in/workbench): Open two or three independent tool panes and send supported text/file results between them. Named local workspaces save layouts in IndexedDB; text snapshots require explicit opt-in. Export/import .codestation.json files. Universal smart paste offers detected tools when pasting outside native editors; input remains in memory.
+- [Project collections](https://codestation.in/workbench#project-collections): Rename, order and transfer tool/workflow definitions without input or output data.
+
+- [Reviewed Data Redactor](https://codestation.in/tools/data-redactor): Explicit JSON/CSV field removal, masking and consistent local aliases; reviewed reproduction packs exclude original files and private lookup maps. Not guaranteed anonymization.

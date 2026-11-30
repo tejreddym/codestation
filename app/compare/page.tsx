@@ -13,10 +13,10 @@ const hubFaqs = [
   {
     question: "How is Code Station different from other developer toolboxes?",
     answer:
-      "Code Station combines 384 browser-local tools across 30 stations with browser-native WebMCP (document.modelContext), the codestation-mcp local stdio server, shareable #state= URL hash permalinks, embeddable widgets, and offline PWA support.",
+      "Code Station combines 385 browser-local tools across 30 stations with browser-native WebMCP (document.modelContext), the codestation-mcp local stdio server, shareable #state= URL hash permalinks, embeddable widgets, and offline PWA support.",
   },
   {
-    question: "Are all 384 Code Station tools free in the browser?",
+    question: "Are all 385 Code Station tools free in the browser?",
     answer:
       "Yes. Every web tool runs free and client-side with zero uploads or accounts required. Code Station Pro is strictly optional for unlocking extra tools in the local codestation-mcp server for AI assistants.",
   },
@@ -63,7 +63,7 @@ export default function CompareHubPage() {
             <section className={styles.card}>
               <h3>Code Station vs IT-Tools</h3>
               <p>
-                Compare IT-Tools&apos; lightweight self-hosted Docker toolbox with Code Station&apos;s 384 utilities, WebMCP, MCP CLI, permalinks, and embed widgets.
+                Compare IT-Tools&apos; lightweight self-hosted Docker toolbox with Code Station&apos;s 385 utilities, WebMCP, MCP CLI, permalinks, and embed widgets.
               </p>
               <Link href="/compare/it-tools" className={styles.cardLink}>Read IT-Tools comparison →</Link>
             </section>
@@ -107,7 +107,7 @@ export default function CompareHubPage() {
                 </tr>
                 <tr>
                   <td><strong>Tool coverage</strong></td>
-                  <td>384 tools across 30 stations</td>
+                  <td>385 tools across 30 stations</td>
                   <td>~75–85 general dev tools</td>
                   <td>300+ crypto/binary/encoding operations</td>
                   <td>~35–45 core desktop utilities + plugins</td>
@@ -148,7 +148,7 @@ export default function CompareHubPage() {
           </div>
 
           <div className={styles.ctaRow}>
-            <Link href="/tools" className={styles.ctaPrimary}>Try any of 384 tools free →</Link>
+            <Link href="/tools" className={styles.ctaPrimary}>Try any of 385 tools free →</Link>
             <Link href="/pro" className={styles.ctaSecondary}>Explore Code Station Pro (MCP)</Link>
           </div>
         </div>

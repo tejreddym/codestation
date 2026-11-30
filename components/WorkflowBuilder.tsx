@@ -1,9 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react';
-import { getTool } from '@/config/tools';
 import {
   checkStepCompatibility,
+  workflowStepDefinition,
+  workflowStepName,
+  workflowStepId,
+  workflowStepCompatibility,
+  type WorkflowStep,
   outputFormat,
   parseRecipe,
   recipePresets,
@@ -21,6 +25,9 @@ import {
 } from '@/lib/workbench/workflows';
 import { useWorkbench } from './WorkbenchProvider';
 import { useSafeRouter } from './useSafeNavigation';
+import { exportCliRecipe } from "@/lib/workbench/recipe-cli";
+import WorkflowCheckEditor from "./WorkflowCheckEditor";
+import BatchWorkflowRunner from "./BatchWorkflowRunner";
 import BannerAd from './BannerAd';
 import { useCopy } from './ui/useCopy';
 import { downloadBlob } from './ui/useDownload';
@@ -60,11 +67,12 @@ export default function WorkflowBuilder() {
   const [selectedNextTool, setSelectedNextTool] = useState<string>('');
   const [showIncompatible, setShowIncompatible] = useState(false);
   const [failedStep, setFailedStep] = useState<number | null>(null);
-  const checkpoint = useRef<{ index: number; data: string; input: string; source: string; prefix: string[]; results: StepExecutionState[] } | null>(null);
+  const checkpoint = useRef<{ index: number; data: string; input: string; source: string; prefix: WorkflowStep[]; results: StepExecutionState[] } | null>(null);
   const [importText, setImportText] = useState<string>('');
   const [savedRecipes, setSavedRecipes] = useState<SavedRecipe[]>([]);
   const [stepResults, setStepResults] = useState<StepExecutionState[]>([]);
   const [finalOutput, setFinalOutput] = useState<string>('');
+  const [cliCommand, setCliCommand] = useState('');
   const [totalDuration, setTotalDuration] = useState<number | null>(null);
 
   // Drag and drop state
@@ -79,19 +87,25 @@ export default function WorkflowBuilder() {
 
   // Load recipe from URL hash on mount and initialize saved recipes
   useEffect(() => {
-    try {
-      if (typeof window !== 'undefined' && location.hash.startsWith('#recipe=')) {
-        const decoded = decodeURIComponent(location.hash.slice(8));
-        const parsed = parseRecipe(decoded);
+    let lastHash: string | undefined;
+    const loadHash = () => {
+      if (location.hash === lastHash) return;
+      lastHash = location.hash;
+      try {
+        if (!location.hash.startsWith('#recipe=')) return;
+        const parsed = parseRecipe(decodeURIComponent(location.hash.slice(8)));
+        runController.current?.abort(); runController.current = null;
+        setBusy(false); setStepResults([]); setFinalOutput(''); setTotalDuration(null); setCliCommand('');
+        checkpoint.current = null; setFailedStep(null);
         setRecipe(parsed);
         if (parsed.name) setRecipeName(parsed.name);
-      }
-
-    } catch {
-      setMessage('This recipe link is invalid. No input was loaded.');
-    }
+        setMessage('Recipe instructions loaded. Review the current input and run explicitly.');
+      } catch { setMessage('This recipe link is invalid. No input was loaded.'); }
+    };
+    loadHash();
+    window.addEventListener('hashchange', loadHash);
     setSavedRecipes(loadSavedRecipes());
-    return () => runController.current?.abort();
+    return () => { window.removeEventListener('hashchange', loadHash); runController.current?.abort(); };
   }, []);
 
   function invalidateExecution() {
@@ -106,6 +120,7 @@ export default function WorkflowBuilder() {
   }
 
   function changeRecipe(next: Recipe) {
+    setCliCommand('');
     const saved = checkpoint.current;
     const canResume = saved && saved.source === next.source && saved.input === input && next.steps.length > saved.index
       && JSON.stringify(next.steps.slice(0, saved.index)) === JSON.stringify(saved.prefix);
@@ -131,10 +146,9 @@ export default function WorkflowBuilder() {
   let trackingFormat = recipe.source as string;
 
   for (let i = 0; i < recipe.steps.length; i++) {
-    const slug = recipe.steps[i];
-    const def = workflowSteps.find(s => s.slug === slug);
-    const expectedInput = def?.source ?? 'text';
-    const compat = checkStepCompatibility(trackingFormat, expectedInput);
+    const instruction = recipe.steps[i];
+    const def = workflowStepDefinition(instruction);
+    const compat = workflowStepCompatibility(trackingFormat, instruction);
     const stepTarget = def?.target === 'same' ? trackingFormat : (def?.target ?? trackingFormat);
 
     stepFormats.push({
@@ -231,9 +245,8 @@ export default function WorkflowBuilder() {
 
       for (let i = saved?.index ?? 0; i < recipe.steps.length; i++) {
         if (controller.signal.aborted) return;
-        const slug = recipe.steps[i];
-        const tool = getTool(slug);
-        const toolName = tool?.name ?? slug;
+        const instruction = recipe.steps[i];
+        const toolName = workflowStepName(instruction);
 
         setMessage(`Running step ${i + 1} of ${recipe.steps.length}: ${toolName}…`);
 
@@ -246,7 +259,7 @@ export default function WorkflowBuilder() {
 
         const stepStart = Date.now();
         let output: string;
-        try { output = await executeWorkflowStep(slug, currentData, {}, controller.signal); }
+        try { output = await executeWorkflowStep(instruction, currentData, {}, controller.signal); }
         catch (cause) {
           if (controller.signal.aborted) return;
           const error = cause instanceof Error ? cause.message : 'Processing failed.';
@@ -456,9 +469,10 @@ export default function WorkflowBuilder() {
 
         {/* Step List with Drag and Drop & Live Previews */}
         <ol className={styles.stepList} aria-label="Pipeline steps">
-          {recipe.steps.map((slug, index) => {
-            const stepDef = workflowSteps.find(s => s.slug === slug);
-            const tool = getTool(slug);
+          {recipe.steps.map((instruction, index) => {
+            const slug = workflowStepId(instruction);
+            const stepDef = workflowStepDefinition(instruction);
+            const toolName = workflowStepName(instruction);
             const formatMeta = stepFormats[index];
             const executionState = stepResults[index];
             const isDragging = draggedIndex === index;
@@ -475,7 +489,7 @@ export default function WorkflowBuilder() {
                 className={`${styles.stepCard} ${isDragging ? styles.stepCardDragging : ''} ${
                   isDragOver ? styles.stepCardDragOver : ''
                 }`}
-                aria-label={`Step ${index + 1}: ${tool?.name ?? slug}`}
+                aria-label={`Step ${index + 1}: ${toolName}`}
               >
                 <div className={styles.stepHeader}>
                   <div className={styles.stepHeaderLeft}>
@@ -483,7 +497,7 @@ export default function WorkflowBuilder() {
                       ⋮⋮
                     </span>
                     <span className={styles.stepNumber}>#{index + 1}</span>
-                    <strong className={styles.stepTitle}>{tool?.name ?? slug}</strong>
+                    <strong className={styles.stepTitle}>{toolName}</strong>
                     <span className={styles.badge}>{stepDef?.category ?? 'Utility'}</span>
                   </div>
 
@@ -536,6 +550,8 @@ export default function WorkflowBuilder() {
                   )}
                 </div>
 
+                {typeof instruction !== 'string' && <WorkflowCheckEditor key={JSON.stringify(instruction)} step={instruction} format={formatMeta.inputFormat} label={`Configure check at step ${index + 1}`} onApply={check => changeRecipe({ ...recipe, version: 3, steps: recipe.steps.map((item, position) => position === index ? check : item) })} />}
+
                 {/* Live Intermediate Step Preview */}
                 {executionState && executionState.status !== 'idle' && (
                   <div className={styles.outputPreview}>
@@ -554,7 +570,7 @@ export default function WorkflowBuilder() {
                           {executionState.status === 'running'
                             ? 'Executing…'
                             : executionState.status === 'success'
-                            ? `Output (${executionState.durationMs}ms, ${executionState.output.length} chars)`
+                            ? `${typeof instruction !== 'string' ? 'Check passed · input unchanged' : 'Output'} (${executionState.durationMs}ms, ${executionState.output.length} chars)`
                             : 'Step execution failed'}
                         </span>
                       </div>
@@ -576,7 +592,7 @@ export default function WorkflowBuilder() {
                       )}
                     </div>
                     {executionState.status === 'error' ? (
-                      <div style={{ padding: '10px 14px', color: 'var(--red)', fontSize: '12px' }}>
+                      <div style={{ padding: '10px 14px', color: 'var(--code-ink)', borderLeft: '3px solid var(--red)', fontSize: '12px', overflowWrap: 'anywhere' }}>
                         {executionState.error ?? 'Execution error.'}
                       </div>
                     ) : (
@@ -649,7 +665,7 @@ export default function WorkflowBuilder() {
                     if (stepFormats.every(item => item.compatible) && selectedNextTool && availableTools.some(tool => tool.slug === selectedNextTool && checkStepCompatibility(currentOutputFormat, tool.source).compatible)) {
                       changeRecipe({
                         ...recipe,
-                        version: 2,
+                        version: recipe.version === 3 ? 3 : 2,
                         name: recipeName,
                         steps: [...recipe.steps, selectedNextTool],
                       });
@@ -663,6 +679,7 @@ export default function WorkflowBuilder() {
             </div>
           </div>
         )}
+        {recipe.steps.length < 12 && <details className="workflow-check-add"><summary>Add a workflow check</summary><WorkflowCheckEditor key={currentOutputFormat} format={currentOutputFormat} label="Check the current output" disabled={!stepFormats.every(item => item.compatible)} onApply={check => changeRecipe({ ...recipe, version: 3, steps: [...recipe.steps, check] })} /></details>}
       </section>
 
       {/* ---------------- 2. Pipeline Execution Panel ---------------- */}
@@ -827,7 +844,7 @@ export default function WorkflowBuilder() {
 
         <p style={{ margin: '0 0 16px', fontSize: '13px', color: 'var(--secondary)' }}>
           Save recipes locally in browser storage, export as reusable JSON files, or share privacy-safe URL links.
-          No input data or results are ever stored or transmitted.
+          Input data and results are excluded. Field names and schema constraints are recipe instructions and are included when sharing.
         </p>
 
         {/* Action Buttons: Save, Export, Import File, Copy Link */}
@@ -870,6 +887,12 @@ export default function WorkflowBuilder() {
             🔗 Copy Share Link
           </button>
         </div>
+
+        <div className="actions"><button type="button" className={ui.button} disabled={!recipe.steps.length} onClick={() => {
+          try { const exported = exportCliRecipe(recipe); downloadBlob(exported.recipeJson, 'recipe.json', 'application/json'); setCliCommand(exported.command); setMessage('Recipe instructions exported without input data. Use the updated local CLI build to run the command.'); }
+          catch (cause) { setCliCommand(''); setMessage(`CLI export unavailable: ${(cause as Error).message}`); }
+        }}>Export recipe + CLI command</button></div>
+        {cliCommand && <div><label className={styles.fieldGroup}>CLI command<textarea className={ui.codeArea} rows={3} style={{ minHeight: '90px' }} readOnly value={cliCommand} /></label><button type="button" className={ui.button} onClick={() => void copy(cliCommand)}>Copy CLI command</button><p className={ui.hint}>Save the downloaded recipe.json beside your input.txt. Run this with the updated local CLI source build; package publication is separate. Pro tool steps keep their existing license requirements. No input data or keys are embedded in this command.</p></div>}
 
         {/* Saved Recipes in Local Storage */}
         {savedRecipes.length > 0 && (
@@ -956,6 +979,7 @@ export default function WorkflowBuilder() {
           </div>
         </details>
       </section>
+      <BatchWorkflowRunner key={JSON.stringify([recipe.source, recipe.steps])} recipe={recipe} onRecipeChange={changeRecipe} />
     </div>
   );
 }

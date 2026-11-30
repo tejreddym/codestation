@@ -1,4 +1,5 @@
 "use client";
+import { usePaneSnapshot } from "./PaneRuntime";
 import TextResultActions from "./TextResultActions";
 import { useToolHandoff } from "./WorkbenchProvider";
 
@@ -75,6 +76,7 @@ function Station({ definition }: { definition: JsonDataDefinition }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [definition.slug]);
   useToolHandoff(definition.slug, text => edit("input", text));
+  usePaneSnapshot(definition.slug, inputs, restored => { for (const [key, value] of Object.entries(restored)) edit(key, String(value)); });
 
   function invalidate() {
     processing.current?.abort();

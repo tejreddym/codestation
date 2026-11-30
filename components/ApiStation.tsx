@@ -1,6 +1,7 @@
 "use client";
 
 import TextResultActions from "./TextResultActions";
+import { useToolHandoff } from "./WorkbenchProvider";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { getApiDefinition, type ApiToolId } from "@/config/api-tools";
 import { ApiError, type ApiResult, type ApiValues } from "@/lib/tools/api/types";
@@ -59,6 +60,7 @@ function Station({ definition }: { definition: Definition }) {
   const controller = useRef<AbortController | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
+  useToolHandoff(definition.slug, text => change(definition.slug === "fetch-to-curl" ? "code" : "command", text), conversionTools.has(definition.slug));
 
   useEffect(() => {
     mounted.current = true;

@@ -5,10 +5,9 @@
 }
 .container { max-width: 1240px; }
 .page :is(a, button, input):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.hero { text-align: center; padding-top: 40px; }
+.hero { position: relative; isolation: isolate; text-align: center; padding: 40px 0 36px; }
 .hero[data-searching="true"] { padding-bottom: 24px; }
-.hero[data-searching="true"] .stage { display: none; }
-.eyebrow, .kicker, .previewLabel, .stageCaption, .indexCount, .count { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.eyebrow, .kicker, .previewLabel, .indexCount, .count { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .eyebrow { display: flex; align-items: center; justify-content: center; gap: 13px; color: var(--muted); font-size: 10px; letter-spacing: .13em; }
 .eyebrow > span { color: var(--ink); font-size: 19px; }
 .hero h1 { max-width: none; margin: 20px 0; font-size: clamp(48px, 6.1vw, 80px); line-height: .99; letter-spacing: -.065em; font-weight: 600; }
@@ -216,9 +215,9 @@
   background: var(--surface-alt);
   border-color: var(--line-strong);
 }
-.stage { position: relative; pointer-events: none; margin: 8px auto 0; max-width: 1050px; }
+.heroArtwork { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .08; }
+.heroArtwork .assembly { position: absolute; top: 60px; left: 50%; width: max(100%, 950px); max-width: none; transform: translateX(-50%); }
 .assembly { display: block; width: 100%; height: auto; aspect-ratio: 4; pointer-events: none; }
-.stageCaption { display: flex; justify-content: space-between; padding: 0 5% 20px; color: var(--muted); font-size: 9px; letter-spacing: .09em; }
 .settle { animation: settle .65s cubic-bezier(.2,.7,.2,1) both; }
 .delayOne { animation-delay: .07s; }
 .delayTwo { animation-delay: .13s; }
@@ -357,10 +356,8 @@
   .searchResult { padding: 9px 10px; gap: 9px; }
   .searchResultBody h3 { font-size: 12px; }
   .searchResultBody p { font-size: 10px; }
-  .stage { margin-top: 18px; }
-  .assembly { height: 148px; aspect-ratio: auto; }
-  .stageCaption { justify-content: center; padding: 0 0 19px; font-size: 8px; }
-  .stageCaption span:last-child { display: none; }
+  .heroArtwork { opacity: .06; }
+  .heroArtwork .assembly { top: 72px; width: 780px; }
   .quick { padding: 20px 0; }
   .quickList { grid-template-columns: minmax(0,1fr); }
   .quickLink { padding: 12px 0; }

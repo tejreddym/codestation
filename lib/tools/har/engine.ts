@@ -9,7 +9,7 @@ function record(value: unknown, label: string): Row {
   return value as Row;
 }
 const text = (value: unknown, limit = 4096) => typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, limit) : "";
-const known = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
+const known = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER ? value : null;
 function headers(value: unknown): { name: string; value: string }[] {
   if (!Array.isArray(value)) return [];
   return value.slice(0, 2000).flatMap(value => {

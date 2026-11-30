@@ -19,9 +19,9 @@ const stationIdOverrides: Record<string, string> = {
 };
 const stationId = (name: string) => stationIdOverrides[name] ?? name.toLowerCase().replace(/ & /g, "-").replace(/[^a-z0-9]+/g, "-");
 const localStations: Record<string, { description: string; related: string[]; shared?: string[] }> = {
-  "JSON & Data": { description: "Format, validate, compare, transform, and inspect structured data locally in your browser.", related: ["encoding", "spreadsheet", "text"] },
+  "JSON & Data": { description: "Format, validate, compare, transform, and inspect structured data locally in your browser.", related: ["encoding", "spreadsheet", "text", "security"] },
   Encoding: { description: "Encode, decode, inspect, and transform text and byte representations locally.", related: ["json-data", "security", "text", "compression"] },
-  Security: { description: "Generate, hash, compare, and inspect security values locally with browser cryptography.", related: ["encoding", "regex", "date-time", "crypto-pki"] },
+  Security: { description: "Generate, hash, compare, and inspect security values locally with browser cryptography.", related: ["encoding", "regex", "date-time", "crypto-pki", "json-data"] },
   Regex: { description: "Test, inspect, build, and transform regular expressions locally in your browser.", related: ["text", "security", "json-data"] },
   "Date & Time": { description: "Convert, compare, format, and inspect dates, times, timestamps, and timezones locally.", related: ["cron", "text", "encoding"] },
   Text: { description: "Count, transform, generate, compare, and inspect text locally in your browser.", related: ["regex", "encoding", "markdown", "ai-prompts"] },

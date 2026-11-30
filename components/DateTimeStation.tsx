@@ -1,4 +1,5 @@
 "use client";
+import { usePaneSnapshot, usePaneOutput } from "./PaneRuntime";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -55,6 +56,9 @@ function Station({ definition }: { definition: DateTimeToolDefinition }) {
     invalidate();
     setValues(current => ({ ...current, [field.name]: text, ...(contract.fields.some(field => field.name === "unit") ? { unit: "Seconds" } : {}) }));
   });
+
+  usePaneSnapshot(definition.slug, values, restored => { for (const [key, value] of Object.entries(restored)) change(key, String(value)); });
+  usePaneOutput(definition.slug, result ? result.rows.map(row => row.value).join("\n") : undefined);
 
   function load(next: Readonly<DateTimeValues>) {
     invalidate();

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import type { RegisteredToolId } from "@/config/tools";
 import ToolWorkspace from "./ToolWorkspace";
 import styles from "./Embed.module.css";
+import PaneSession from "./PaneSession";
 
 export interface EmbedToolViewProps {
   slug: string;
@@ -42,7 +43,8 @@ export default function EmbedToolView({
       </header>
 
       <div className={styles.embedMain}>
-        <ToolWorkspace toolId={toolId} />
+        {searchParams.get("workbench") === "1" && <p className={styles.previewNote}>This pane keeps working data in memory. Optional workspace input snapshots are saved locally only when you enable them in the main workbench; files and outputs are excluded.</p>}
+        {searchParams.get("workbench") === "1" ? <PaneSession slug={slug}><ToolWorkspace toolId={toolId} /></PaneSession> : <ToolWorkspace toolId={toolId} />}
       </div>
 
       <footer className={styles.embedFooter} data-testid="embed-footer">

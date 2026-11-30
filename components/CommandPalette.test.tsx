@@ -89,7 +89,7 @@ describe("CommandPalette", () => {
 
     fireEvent.change(combobox, { target: { value: "workbench" } });
     expect(screen.getByText("Workbench")).toBeDefined();
-    expect(screen.getByText("Collect favorites, recents, and queued input.")).toBeDefined();
+    expect(screen.getByText("Open split tool panes, send outputs and save local workspace layouts or optional text snapshots.")).toBeDefined();
   });
 
   it("shows a documented empty state for unmatched queries", async () => {

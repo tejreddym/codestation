@@ -14,7 +14,7 @@ let initialized = false;
 export const LIST_TOOLS_MCP: WebMcpTool = {
   name: "codestation_list_tools",
   description:
-    "Discover and search available Code Station utilities (384 tools across 30 developer stations) executable in-browser.",
+    "Discover and search available Code Station utilities (385 tools across 30 developer stations) executable in-browser.",
   inputSchema: {
     type: "object",
     properties: {
@@ -249,6 +249,8 @@ export function createWebMcpToolForDefinition(tool: ToolDefinition): WebMcpTool 
         options: {
           type: "object",
           description: "Optional tool execution parameters.",
+          ...(tool.id === "data-redactor" ? { properties: { format: { type: "string", enum: ["json", "csv"], default: "json" }, rules: { type: "string", description: "Optional JSON array of explicit rules: document is document-1, path contains string keys or null for each array element, action is mask/remove/replace; replace needs a public group label." }, csvSafe: { type: "boolean", default: true } } } : {}),
+          ...(tool.id === "har-analyzer" ? { properties: { baseline: { type: "string", description: "Optional HAR 1.2 before capture. Input is the after capture; comparison is local and sanitized." } } } : {}),
         },
       },
       required: isGenerator ? [] : ["input"],

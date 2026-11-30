@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { tools } from "@/config/tools";
 import { defaultPreferences, parsePreferences, preferenceKey, type Preferences } from "@/lib/workbench/preferences";
 import { useSafePathname } from "./useSafeNavigation";
+import { PaneRuntimeContext } from "./PaneRuntime";
 
 type Handoff = { slug: string; text: string; file?: File; token: number; from: string };
 type ContextValue = { preferences: Preferences; ready: boolean; storageError: boolean; update: (patch: Partial<Preferences>) => void; toggleFavorite: (slug: string) => void; pending: Handoff | null; queueInput: (slug: string, text: string) => void; queueFile: (slug: string, file: File) => void; clearInput: () => void };
@@ -14,7 +15,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const [storageError, setStorageError] = useState(false);
   const [pending, setPending] = useState<Handoff | null>(null);
   const sequence = useRef(0);
-  const pathname = useSafePathname();
+  const pathname = useSafePathname().replace(/^\/embed\//, "/tools/");
   useEffect(() => {
     // Retire the previous triage UI's content-bearing session records.
     try {
@@ -46,19 +47,23 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
 }
 export function useWorkbench() { return useContext(Context); }
 /** Tool adapters use their own edit/invalidation path, never DOM mutation. */
-export function useToolHandoff(slug: string, apply: (text: string) => void) {
+export function useToolHandoff(slug: string, apply: (text: string) => void, enabled = true) {
+  const pane = useContext(PaneRuntimeContext);
+  useEffect(() => enabled ? pane?.receiver(slug, false) : undefined, [pane, slug, enabled]);
   const { pending, clearInput } = useWorkbench();
   const handler = useRef(apply); handler.current = apply;
   const applied = useRef<number | null>(null);
   useEffect(() => {
-    if (pending?.slug === slug && !pending.file && applied.current !== pending.token) {
+    if (enabled && pending?.slug === slug && !pending.file && applied.current !== pending.token) {
       applied.current = pending.token; handler.current(pending.text); clearInput();
     }
-  }, [slug, pending, clearInput]);
+  }, [slug, pending, clearInput, enabled]);
 }
 
 /** Local files are transferred as File objects, never encoded into URLs or storage. */
 export function useFileHandoff(slug: string, apply: (file: File) => void) {
+  const pane = useContext(PaneRuntimeContext);
+  useEffect(() => pane?.receiver(slug, true), [pane, slug]);
   const { pending, clearInput } = useWorkbench();
   const handler = useRef(apply); handler.current = apply;
   const applied = useRef<number | null>(null);

@@ -52,7 +52,7 @@
 
 .badgeSuccess {
   background: color-mix(in srgb, var(--green) 12%, transparent);
-  color: var(--green);
+  color: var(--ink);
   border-color: var(--green);
 }
 
@@ -249,6 +249,11 @@
   overflow-wrap: anywhere;
 }
 
+.previewHeader button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .statusDot {
   width: 6px;
   height: 6px;
@@ -308,6 +313,7 @@
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
   color: var(--secondary);
+  overflow-wrap: anywhere;
 }
 
 .savedList {

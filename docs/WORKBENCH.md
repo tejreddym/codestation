@@ -85,3 +85,18 @@ Workflow coverage is seven operations and six steps, batch coverage is PNG→JPG
 Workbench can now create project collections containing names and canonical tool IDs only. Tool pages offer **Save to collection**. Inputs, outputs, options and files are excluded from collection storage. Shared text-result controls provide Copy, Download and **Send output to** with compatible destinations; transfers remain in memory and require the next tool's processing action.
 
 The workflow builder hides incompatible next steps by default, ranks compatible ones, and can retry a failed step using successful earlier results kept only in memory. Editing original input or a successful prefix invalidates that checkpoint. See [feature contracts, limits and verification](FEATURE_BATCH_2026_11_30.md).
+
+## Connected files and batch workflows
+
+Processed file outputs can open compatible tools directly; workflows can run over multiple local files with independent retry and ZIP results. Collections can be renamed, reordered and transferred with sanitized workflow definitions. The HAR analyzer compares two captures locally. See [contracts and verification](CONNECTED_WORKFLOWS.md).
+
+
+## Declarative checks — 2026-11-30
+
+Version 3 recipes add input-preserving JSON field/schema, CSV key/row-count and nonempty checks to the existing pipeline and batch executor. Earlier string-only recipes remain supported. See [contracts, format limits, portability and verification](WORKFLOW_CHECKS.md).
+
+## Workspace superpowers — 2026-11-30
+
+`/workbench` now opens two or three independent tools with supported text/file result handoffs. Desktop and tablet layouts display columns; phones switch panes without discarding their working state. Named local layouts use IndexedDB and `.codestation.json` import/export. Inputs are excluded by default; explicitly selecting the text snapshot option is required to save/export supported input controls. Loading is explicit and does not run tools. Outputs, file bytes and private alias maps are excluded.
+
+Universal smart paste offers supported destinations outside native editors. Existing recipe sharing stays metadata-only; the workflow builder also exports compatible text definitions and a command for the local CLI source build. See [Workspace Superpowers](WORKSPACE_SUPERPOWERS.md) for complete contracts, supported adapters, privacy boundaries and validation.

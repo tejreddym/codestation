@@ -4,7 +4,7 @@ import { CompareVersusPage } from "@/components/ComparePage";
 export const metadata = metadataForRoute(
   "/compare/it-tools",
   "Code Station vs IT-Tools — Honest Comparison",
-  "Compare Code Station and IT-Tools objectively: Docker self-hosting vs 384 browser-local utilities, WebMCP & codestation-mcp AI integration, #state= permalinks, and embeddable widgets."
+  "Compare Code Station and IT-Tools objectively: Docker self-hosting vs 385 browser-local utilities, WebMCP & codestation-mcp AI integration, #state= permalinks, and embeddable widgets."
 );
 
 export default function CompareItToolsPage() {
@@ -17,7 +17,7 @@ export default function CompareItToolsPage() {
       rows={[
         {
           criterion: "Tool catalog",
-          codeStation: "384 tools across 30 stations (JSON, SQL, Cron, PDF, Video/Audio, WebPKI, Git, AI Prompts, Finance)",
+          codeStation: "385 tools across 30 stations (JSON, SQL, Cron, PDF, Video/Audio, WebPKI, Git, AI Prompts, Finance)",
           competitor: "~75–85 focused web utilities (tokens, converters, hash, networking basics)",
         },
         {
@@ -47,7 +47,7 @@ export default function CompareItToolsPage() {
         "Clean open-source repository focused purely on lightweight browser snippets.",
       ]}
       whereCodeStationStandsOut={[
-        "384 specialized tools spanning WebPKI/x509, PDF, Audio/Video, TypeScript/Zod codegen, Git conflict parsing, and Cron.",
+        "385 specialized tools spanning WebPKI/x509, PDF, Audio/Video, TypeScript/Zod codegen, Git conflict parsing, and Cron.",
         "Native WebMCP (document.modelContext) plus the codestation-mcp npm package for Cursor, Claude Desktop, and Windsurf.",
         "Compressed #state= URL permalinks, embeddable /embed/[slug] widgets, and offline PWA support.",
       ]}

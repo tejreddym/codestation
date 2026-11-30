@@ -228,7 +228,8 @@ export async function dispatchToolExecution(
   const normId = toolId.toLowerCase().trim().replace(/^codestation[-_]/, "").replace(/_/g, "-");
 
   switch (normId) {
-    case "har-analyzer": { const { analyzeHar } = await import("../tools/har/engine"); return JSON.stringify(analyzeHar(input), null, 2); }
+    case "data-redactor": { const { executeRedaction } = await import("../tools/redaction/engine"); return JSON.stringify(executeRedaction(input, options), null, 2); }
+    case "har-analyzer": { if (typeof options.baseline === "string") { const { compareHar } = await import("../tools/har/comparison"); return JSON.stringify(compareHar(options.baseline, input), null, 2); } const { analyzeHar } = await import("../tools/har/engine"); return JSON.stringify(analyzeHar(input), null, 2); }
     // ----------------- JSON & Data -----------------
     case "json-formatter":
       return formatJson(input, Number(options.indent ?? 2));

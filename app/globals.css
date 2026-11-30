@@ -457,3 +457,31 @@ main, .shell, .shell > *, .footer-grid > * { min-width: 0; }
 .local-file-drop label { display: flex; flex-direction: column; gap: 8px; }
 .local-file-drop input { max-width: 100%; min-width: 0; }
 .local-file-name { overflow-wrap: anywhere; }
+
+.har-comparison { margin: 16px 0; min-width: 0; }
+.har-comparison > summary { cursor: pointer; padding: 12px 0; font-weight: 700; }
+.comparison-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.comparison-inputs > div { min-width: 0; }
+.comparison-inputs input[type=file] { width: 100%; min-width: 0; }
+@media (max-width: 720px) { .comparison-inputs { grid-template-columns: minmax(0,1fr); } }
+.collection-card ol { padding-left: 20px; }
+.collection-card .actions, .collection-import-preview .actions { flex-wrap: wrap; }
+.collection-card .section-head { flex-wrap: wrap; }
+.collection-card label, .collection-import-preview { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.collection-card input, .collection-card select, #project-collections input[type=file], #batch-workflow input[type=file] { min-width: 0; max-width: 100%; }
+.collection-card .section-head h3 { overflow-wrap: anywhere; }
+.batch-workflow-list { padding-left: 20px; }
+.batch-workflow-list li { padding: 16px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.batch-workflow-list h3 { font-size: var(--text-md); }
+.redaction-source, .redaction-field { min-width: 0; margin: 16px 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.redaction-source input[type=file] { max-width: 100%; min-width: 0; }
+.redaction-source label, .redaction-field label { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.redaction-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.redaction-output { max-width: 100%; max-height: 480px; overflow: auto; white-space: pre; }
+@media (max-width: 720px) { .redaction-fields { grid-template-columns: minmax(0,1fr); } }
+.workflow-check-editor { min-width: 0; max-width: 100%; margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.workflow-check-editor legend { font-weight: 700; padding: 0 6px; overflow-wrap: anywhere; }
+.workflow-check-editor label { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.workflow-check-editor input, .workflow-check-editor select, .workflow-check-editor textarea { min-width: 0; max-width: 100%; }
+.workflow-check-editor textarea { min-height: 100px; }
+.workflow-check-add > summary { cursor: pointer; padding: 12px 0; font-weight: 700; }

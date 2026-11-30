@@ -15,6 +15,8 @@ import {
 import styles from "./CodeGenStation.module.css";
 import { downloadBlob } from "./ui/useDownload";
 import { useCopy } from "./ui/useCopy";
+import { useToolHandoff } from "./WorkbenchProvider";
+import { usePaneOutput, usePaneSnapshot } from "./PaneRuntime";
 
 interface CodeGenStationProps {
   toolId: CodeToolId;
@@ -35,6 +37,9 @@ export default function CodeGenStation({ toolId }: CodeGenStationProps) {
   const [copied, setCopied] = useState(false);
   const { copy } = useCopy();
   const [isPending, startTransition] = useTransition();
+  useToolHandoff(toolId, text => { setInput(text); setOutput(""); setError(null); });
+  usePaneOutput(toolId, output || undefined);
+  usePaneSnapshot(toolId, { input, customName }, value => { setInput(String(value.input ?? "")); setCustomName(String(value.customName ?? "Root")); setOutput(""); setError(null); });
 
   function generateCode(source: string, name: string) {
     if (!source.trim()) {

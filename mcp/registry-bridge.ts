@@ -718,6 +718,8 @@ export function getToolSampleArgs(tool: ToolDefinition): BridgeToolSample {
       return { input: '{"default-src":["\'self\'"],"script-src":["\'self\'"]}' };
 
     // AI & Prompt Engineering
+    case "data-redactor":
+      return { input: '{"email":"ada@example.com"}', options: { format: "json", rules: '[{"document":"document-1","path":["email"],"action":"mask"}]' } };
     case "har-analyzer":
       return { input: '{"log":{"version":"1.2","entries":[]}}' };
     case "ai-token-counter":
@@ -1169,6 +1171,7 @@ export async function executeNodePureTool(
 
   switch (def.category) {
     case "JSON & Data": {
+      if (id === "data-redactor") { const { executeRedaction } = await import("../lib/tools/redaction/engine"); return JSON.stringify(executeRedaction(input, opts), null, 2); }
       if (id === "mock-data") {
         const res = generateMockDataset({
           template: (opts.template ? String(opts.template) : "users") as MockTemplate,
@@ -1364,7 +1367,7 @@ export async function executeNodePureTool(
     }
 
     case "API": {
-      if (id === "har-analyzer") { const { analyzeHar } = await import("../lib/tools/har/engine"); return JSON.stringify(analyzeHar(input), null, 2); }
+      if (id === "har-analyzer") { if (typeof opts.baseline === "string") { const { compareHar } = await import("../lib/tools/har/comparison"); return JSON.stringify(compareHar(opts.baseline, input), null, 2); } const { analyzeHar } = await import("../lib/tools/har/engine"); return JSON.stringify(analyzeHar(input), null, 2); }
       if (id === "curl-to-any-language") {
         const res = await curlToCode(input || String(opts.curl ?? ""), (opts.target ? String(opts.target) : "fetch") as CurlTargetLanguage);
         return res.code;

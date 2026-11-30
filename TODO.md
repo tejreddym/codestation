@@ -1,5 +1,41 @@
 # TODO
 
+
+## Workspace superpowers — 2026-11-30
+
+- [x] Prepare the validated source delivery for the user-authorized push to `origin/main`; npm package publication remains separate.
+
+- [x] Two/three independent tool panes with compatible text/file output transfers and responsive pane switching.
+- [x] Universal smart paste outside native editors; source stays in memory and tools run explicitly.
+- [x] Named IndexedDB workspaces: layout-only default, explicit text snapshots, reviewed .codestation.json import/export and deletion.
+- [x] Export validated text recipes and fixed CLI commands; source-build execution uses shared engines/checks, license gates and bounded files/stdin.
+- [x] Unit, browser, accessibility/layout, web/MCP build, type/lint and catalog verification. See [contracts and limits](docs/WORKSPACE_SUPERPOWERS.md).
+- [ ] **Next proposed section-2 step: logs/.env redaction.** Extend reviewed JSON/CSV redaction with explicit findings, previews and local-only replacement maps; no silent anonymization claim.
+
+- [x] Move the standalone homepage artwork into a faint, non-interactive responsive hero background; verify both themes and native search.
+
+## Workflow checks — 2026-11-30
+
+- [x] Input-preserving JSON path/schema subset, CSV composite-key/row-count and nonempty checks; explicit compatible controls and version 3 recipes.
+- [x] Per-file batch failures, checkpoint correction/resume, metadata-only recipe/collection/reproduction-pack portability and same-page recipe-link updates.
+- [x] Reject oversized UTF-8 collection edits/exports without clearing existing definitions.
+- [x] **Supported browser/terminal/CI text-recipe parity.** Implemented in the Workspace Superpowers batch; binary/DOM/media steps remain excluded.
+
+## Reviewed redaction and next USP — 2026-11-30
+
+- [x] Explicit JSON/CSV field rules, consistent session aliases and reviewed reproduction packs with optional workflow definitions and issue notes.
+- [x] Canonical station/search/agent/SEO integration; privacy, ZIP bytes, stale-state, phone/tablet/desktop and accessibility verification. See [contracts](docs/REVIEWED_REDACTION.md).
+- [x] **Declarative workflow checks.** Input-preserving JSON path/schema assertions, CSV uniqueness/row-count checks and per-file batch errors. Version recipe contracts without arbitrary code execution.
+
+## Connected file/workflow batch — 2026-11-30
+
+- [x] Processed image/XLSX/retained PDF results handed to compatible file tools.
+- [x] Current/saved recipe batch execution with per-file status, replacement, retry, cancellation and ZIP output.
+- [x] Local HAR comparison, grouping, unknown measurements, redaction and browser/Node MCP options.
+- [x] Rename/reorder/import/export collections with portable workflow definitions; no working data in setup exports.
+- [x] Complete final checks: 55 combined Chromium tests, 12 final new-feature tests, 16 clean axe/layout checks, web/MCP builds, lint/typecheck and updated documentation.
+
+
 ## Authorized discovery/workflow batch — 2026-11-30
 
 - [x] Search examples and curated aliases across native discovery surfaces.
@@ -50,5 +86,8 @@ Active, uncompleted items only. Shipped milestones are tracked in [`CHANGELOG.md
 - [ ] Verify the Speed product, About, and privacy links on the production custom domain after its deployment and DNS configuration are complete.
 
 ## Future Product Candidates (When Explicitly Scoped)
+
+- [ ] Select and scope the next differentiator from [Product Differentiation](docs/PRODUCT_DIFFERENTIATION.md): reviewed redaction, workflow checks, API compatibility reports or cross-runtime recipe execution. These are proposals, not implemented features.
+- [ ] Refresh stale comparison-page claims (removed detection UI, MCP counts, unsupported exclusivity claims) using current primary sources before promoting the new positioning.
 
 - [ ] Expand Productivity / Business tools if prioritized (e.g., `quote-generator`, `receipt-generator`, `timesheet-calculator`) and expand connected workflow source formats based on user feedback.

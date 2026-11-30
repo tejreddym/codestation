@@ -5,6 +5,7 @@ import { useFileHandoff, useToolHandoff } from "./WorkbenchProvider";
 import { Button } from "./ui/Button";
 import { Panel } from "./ui/Panel";
 import { Textarea } from "./ui/controls";
+import HarComparisonPanel from "./HarComparisonPanel";
 import TextResultActions from "./TextResultActions";
 import ui from "./ui/ui.module.css";
 
@@ -14,6 +15,7 @@ export const harExample = JSON.stringify({ log: { version: "1.2", creator: { nam
 ] } }, null, 2);
 
 export default function HarAnalyzerTool() {
+  const [comparisonReset, setComparisonReset] = useState(0);
   const [input, setInput] = useState("");
   const [report, setReport] = useState<HarReport | null>(null);
   const [error, setError] = useState("");
@@ -60,9 +62,10 @@ export default function HarAnalyzerTool() {
       <p>Open a local HAR 1.2 capture or paste JSON. Up to 10 MiB and 10,000 requests. Analysis stays in this browser; requests are never replayed.</p>
       <label className={ui.field}>Local HAR file<input type="file" accept=".har,.json,application/json" onChange={event => { const file = event.target.files?.[0]; if (file) void load(file); event.target.value = ""; }} /></label>
       <label className={ui.field}>HAR 1.2 JSON<Textarea value={input} onChange={event => change(event.target.value)} rows={12} spellCheck={false} /></label>
-      <div className="actions"><Button variant="primary" disabled={busy || !input.trim()} onClick={analyze}>{busy ? "Analyzing…" : "Analyze HAR"}</Button><Button onClick={() => change(harExample)}>Load example</Button><Button onClick={() => change("")}>Clear</Button></div>
+      <div className="actions"><Button variant="primary" disabled={busy || !input.trim()} onClick={analyze}>{busy ? "Analyzing…" : "Analyze HAR"}</Button><Button onClick={() => change(harExample)}>Load example</Button><Button onClick={() => { change(""); setComparisonReset(value => value + 1); }}>Clear</Button></div>
       {busy && <p role="status">Analyzing locally…</p>}{error && <p role="alert">{error}</p>}
     </Panel>
+    <HarComparisonPanel key={comparisonReset} analyzerInput={input} example={harExample} />
     {report && <Panel title="Network capture summary" headingId="har-summary-title" padded>
       <dl className="har-stats"><div><dt>Requests</dt><dd>{report.requestCount}</dd></div><div><dt>HTTP errors</dt><dd>{report.httpErrors}</dd></div><div><dt>No HTTP status</dt><dd>{report.noStatus}</dd></div><div><dt>Recorded span</dt><dd>{ms(report.recordedSpanMs)}</dd></div><div><dt>Known body bytes</dt><dd>{report.knownBodyBytes.toLocaleString()}</dd></div><div><dt>Unknown body sizes</dt><dd>{report.unknownBodySizeCount}</dd></div></dl>
       <p className={ui.hint}>{report.redaction}</p>

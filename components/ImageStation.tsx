@@ -1,5 +1,6 @@
 "use client";
-import { useFileHandoff } from "./WorkbenchProvider";
+import FileResultActions from "./FileResultActions";
+import { useFileHandoff, useToolHandoff } from "./WorkbenchProvider";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSafePathname, useSafeRouter } from "./useSafeNavigation";
@@ -66,6 +67,7 @@ function Station({ definition }: { definition: Definition }) {
   const isCropper = definition.id === "image-cropper";
   const isResizer = definition.id === "image-resizer";
   const svgAlternative = contract.fields.some(field => field.name === "file") && contract.fields.some(field => field.name === "source");
+  useToolHandoff(definition.slug, text => change("source", text), contract.fields.some(field => field.name === "source"));
   const capability = capabilityForRoute(pathname);
   const converterFamily = imageFamily(definition);
   const converter = capability?.family === converterFamily ? capability : undefined;
@@ -371,6 +373,7 @@ function Station({ definition }: { definition: Definition }) {
           >
             {result ? (
               <div className={styles.result}>
+                {result.blob && result.extension && <FileResultActions blob={result.blob} filename={`${definition.slug}-output.${result.extension}`} sourceSlug={definition.slug} />}
                 {!!result.warnings?.length && (
                   <div role="alert" className={cx(ui.callout, ui.calloutWarning)}>
                     {result.warnings.map((warning, index) => <p key={index}>{warning}</p>)}

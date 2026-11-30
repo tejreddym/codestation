@@ -1388,7 +1388,7 @@ describe("E2E Contract: Feature 17 - adaptToolToEngine Legacy Adapter", () => {
   });
 });
 
-describe("E2E Contract: Feature 18 - Full 384 Tool Registry Unification", () => {
+describe("E2E Contract: Feature 18 - Full 385 Tool Registry Unification", () => {
   beforeEach(() => {
     setupTestEnvironment();
   });
@@ -1399,10 +1399,10 @@ describe("E2E Contract: Feature 18 - Full 384 Tool Registry Unification", () => 
 
   // --- Tier 1: Feature Coverage (Happy Path) ---
 
-  it("TIER1-F18-01: verifies exactly 384 registered tools in authoritative catalog", () => {
+  it("TIER1-F18-01: verifies exactly 385 registered tools in authoritative catalog", () => {
     expect(tools).toBeDefined();
     expect(Array.isArray(tools)).toBe(true);
-    expect(tools.length).toBe(384);
+    expect(tools.length).toBe(385);
   });
 
   it("TIER1-F18-02: verifies exactly 30 unique tool categories", () => {
@@ -1422,7 +1422,7 @@ describe("E2E Contract: Feature 18 - Full 384 Tool Registry Unification", () => 
     }
 
     expect(duplicates).toEqual([]);
-    expect(ids.size).toBe(384);
+    expect(ids.size).toBe(385);
   });
 
   it("TIER1-F18-04: verifies local tools and exactly 1 network-opt-in tool (api-request-tester)", () => {
@@ -1431,8 +1431,8 @@ describe("E2E Contract: Feature 18 - Full 384 Tool Registry Unification", () => 
     expect(networkOptInTools[0].id).toBe("api-request-tester");
   });
 
-  it("TIER1-F18-05: verifies category distribution and station route mapping across all 384 registered tools", () => {
-    expect(tools.length).toBe(384);
+  it("TIER1-F18-05: verifies category distribution and station route mapping across all 385 registered tools", () => {
+    expect(tools.length).toBe(385);
 
     for (const tool of tools) {
       expect(tool.id).toBeDefined();
@@ -1516,7 +1516,7 @@ describe("E2E Contract: Feature 18 - Full 384 Tool Registry Unification", () => 
     }
   });
 
-  it("TIER2-F18-05: verifies all 384 tools have non-empty description and valid keywords array", () => {
+  it("TIER2-F18-05: verifies all 385 tools have non-empty description and valid keywords array", () => {
     for (const tool of tools) {
       expect(tool.description.trim().length).toBeGreaterThan(0);
       expect(Array.isArray(tool.keywords)).toBe(true);

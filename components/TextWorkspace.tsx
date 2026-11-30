@@ -1,4 +1,5 @@
 "use client";
+import { usePaneSnapshot, usePaneOutput } from "./PaneRuntime";
 import TextResultActions from "./TextResultActions";
 import { useToolHandoff } from "./WorkbenchProvider";
 
@@ -37,6 +38,8 @@ function Workspace({ definition }: { definition: TextToolDefinition }) {
   const errorRef = useRef<HTMLParagraphElement>(null);
 
   useToolHandoff(definition.slug, text => change("text", text));
+  usePaneSnapshot(definition.slug, values, restored => { for (const [key, value] of Object.entries(restored)) change(key, typeof value === "boolean" ? value : String(value)); });
+  usePaneOutput(definition.slug, result ? result.rows.map(row => row.value).join("\n") : undefined);
 
   useEffect(() => {
     mounted.current = true;

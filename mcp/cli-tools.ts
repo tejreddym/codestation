@@ -187,6 +187,8 @@ export async function handleCliSubcommand(
 
   const cmd = command.toLowerCase();
 
+  if (cmd === 'workflow') { const { runWorkflowCli } = await import('./workflow-cli'); return runWorkflowCli(args, io); }
+
   switch (cmd) {
     // -------------------------------------------------------------
     // LOGIN (Verify & Cache Pro/Team License Key)

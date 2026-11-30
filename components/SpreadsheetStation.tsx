@@ -1,4 +1,5 @@
 "use client";
+import FileResultActions from "./FileResultActions";
 import { useFileHandoff } from "./WorkbenchProvider";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
@@ -215,7 +216,7 @@ function Station({ definition }: { definition: Definition }) {
           {result.text !== undefined && <pre className={ui.output} tabIndex={0} aria-label="Generated text">{result.text}</pre>}
           {result.preview && <SpreadsheetPreview id={id} preview={result.preview} switching={busy} onSheet={isViewer ? sheet => void process({ ...values, sheet }, true) : undefined} />}
           {Object.keys(result.data).length > 0 && <div aria-label={`${outputs} values`}><SpreadsheetData value={result.data} /></div>}
-          {!!result.files?.length && <div className={ui.actions} aria-label="Generated files">{result.files.map((file, index) => <Button size="sm" key={index} onClick={() => download(file)}>Download {file.name}</Button>)}</div>}
+          {!!result.files?.length && <div aria-label="Generated files">{result.files.map((file, index) => <div key={index}><Button size="sm" onClick={() => download(file)}>Download {file.name}</Button><FileResultActions blob={file.blob} filename={file.name} sourceSlug={definition.slug} /></div>)}</div>}
         </div> : <EmptyState>Your result will appear after you {contract.action.toLowerCase()}. Editing an input clears the previous result.</EmptyState>}
       </Panel>
     </ToolLayout>

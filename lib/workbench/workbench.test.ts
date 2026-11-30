@@ -16,7 +16,7 @@ describe('Preference storage',()=>{
  it.each([null,'{','null','[]'])('recovers malformed preference %s',raw=>expect(parsePreferences(raw,new Set())).toEqual(defaultPreferences));
 });
 describe('Recipes use real engines',()=>{
- it.each(recipePresets)('$name runs in order without modifying source',async preset=>{let value=preset.sample;const recipe=parseRecipe(JSON.stringify(preset.recipe));for(const slug of recipe.steps){const tool=getTool(slug)!;const defaults=Object.fromEntries(tool.dataContract!.fields.map(f=>[f.name,f.defaultValue??'']));value=(await runDataTool(slug,{...defaults,input:value})).text;}expect(()=>JSON.parse(value)).not.toThrow();expect(outputFormat(recipe)).toMatch(/^json/);});
+ it.each(recipePresets)('$name runs in order without modifying source',async preset=>{let value=preset.sample;const recipe=parseRecipe(JSON.stringify(preset.recipe));for(const slug of recipe.steps){if(typeof slug!=='string')throw new Error('Legacy preset unexpectedly contains a check');const tool=getTool(slug)!;const defaults=Object.fromEntries(tool.dataContract!.fields.map(f=>[f.name,f.defaultValue??'']));value=(await runDataTool(slug,{...defaults,input:value})).text;}expect(()=>JSON.parse(value)).not.toThrow();expect(outputFormat(recipe)).toMatch(/^json/);});
  it.each([{version:1,source:'csv',steps:['json-minifier']},{version:1,source:'json',steps:['imaginary-tool']},{version:1,source:'json',steps:['json-minifier'],input:'secret'},{version:1,source:'json',steps:Array(7).fill('json-minifier')}])('rejects invalid or content-bearing recipes',recipe=>expect(()=>parseRecipe(JSON.stringify(recipe))).toThrow());
 });
 describe('Batch boundaries',()=>{

@@ -1,4 +1,5 @@
 "use client";
+import { usePaneSnapshot, usePaneOutput } from "./PaneRuntime";
 import TextResultActions from "./TextResultActions";
 import { useToolHandoff } from "./WorkbenchProvider";
 
@@ -37,6 +38,8 @@ function Station({ definition }: { definition: EncodingDefinition }) {
   const isJwt = definition.slug === "jwt-decoder";
 
   useToolHandoff(definition.slug, text => edit("input", text));
+  usePaneSnapshot(definition.slug, inputs, restored => { for (const [key, value] of Object.entries(restored)) edit(key as EncodingInputField["name"], String(value)); });
+  usePaneOutput(definition.slug, result?.text);
 
   useEffect(() => () => { revision.current += 1; processing.current?.abort(); }, []);
 

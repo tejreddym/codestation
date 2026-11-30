@@ -4,6 +4,9 @@ import { capabilityForRoute, conversionCapabilities } from "@/config/conversion-
 export function canReceiveText(slug: string): boolean {
   const tool = getTool(slug);
   if (!tool) return false;
+  if (["unix-timestamp-converter", "unix-milliseconds-converter", "timestamp-to-date", "epoch-converter"].includes(slug)) return true;
+  if (["curl-to-fetch", "curl-to-axios", "curl-to-python-requests", "fetch-to-curl", "svg-formatter", "svg-minifier"].includes(slug)) return true;
+  if (tool.category === "Code Generation" && tool.localContract?.fields.some(field => field.name === "input")) return true;
   if (tool.dataContract?.fields.some(field => field.name === "input" && ["text", "textarea"].includes(field.control))) return true;
   if (tool.encodingContract?.fields.some(field => field.name === "input")) return true;
   if (tool.textContract?.fields.some(field => field.name === "text" && field.control === "textarea")) return true;

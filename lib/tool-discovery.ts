@@ -9,7 +9,8 @@ const textDestinations = new Set([
   "unix-timestamp-converter", "unix-milliseconds-converter", "timestamp-to-date", "epoch-converter",
   "cron-explainer", "cron-validator", "cron-next-run", "sql-formatter", "sql-validator",
   "sql-to-json", "markdown-preview", "markdown-formatter", "markdown-to-html",
-  "har-analyzer", "conflict-parse", "cidr-calculator", "ipv4-to-ipv6", "cert-inspector",
+  "data-redactor", "har-analyzer", "conflict-parse", "cidr-calculator", "ipv4-to-ipv6", "cert-inspector",
+  "curl-to-fetch", "curl-to-any-language", "svg-formatter", "svg-minifier", "text-counter",
 ]);
 
 export type DiscoveryTool = ToolSearchMetadata & { slug: string };

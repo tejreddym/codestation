@@ -1,5 +1,6 @@
 /** Intent aliases point to canonical tools; they never execute a tool. */
 export const searchAliases: Readonly<Record<string, readonly string[]>> = {
+  "redact json": ["data-redactor"], "sanitize csv": ["data-redactor"], "mask secrets": ["data-redactor"], "safe repro": ["data-redactor"],
   "pretty json": ["json-formatter"], "prettify json": ["json-formatter"], "beautify json": ["json-formatter"],
   "check json": ["json-validator"], "decode jwt": ["jwt-decoder"], "inspect token": ["jwt-decoder"],
   "decode base64": ["base64-decoder"], "encode base64": ["base64-encoder"],

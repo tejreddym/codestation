@@ -47,6 +47,16 @@ codestation run pdf-merge --in a.pdf --in b.pdf --out merged.pdf
 
 > Stdio MCP mode never runs update checks or prints status text to `stdout`, keeping JSON-RPC streams strictly clean. Disable update checks in CLI mode with `--no-update-check` or `CODESTATION_NO_UPDATE_CHECK=1`.
 
+### Local workflow recipes (source build)
+
+Export a supported text recipe from Code Station's `/workflows` page, then run it locally:
+
+```bash
+codestation-mcp workflow --recipe ./recipe.json --in ./input.txt --out ./output.txt --no-update-check
+```
+
+Build the current source with `npm run build:mcp`; published package availability is separate. Versions 1–3 and declarative checks use the browser's shared processing engine. All steps must be registered Node-pure text operations; binary/DOM/media pipelines are rejected. Pro steps retain their license gates. Input is bounded UTF-8 (2 MiB / 1,000,000 characters); recipe files are limited to 128,000 bytes. Omit `--in` for stdin and `--out` for exact stdout bytes. Failed checks return nonzero without partial output or overwriting the requested output file. The output path cannot alias the input or recipe. This command does not register a workflow MCP tool.
+
 ---
 
 ## Quick Start (Stdio MCP Server)
@@ -152,10 +162,10 @@ Add to `.vscode/mcp.json`:
 <!-- BEGIN_MCP_CATALOG -->
 <!-- Auto-generated from mcp/registry-bridge.ts via `npm run generate:mcp-docs`. Do not edit manually. -->
 
-## Registered MCP & CLI Tool Surface (333 Local Tools)
+## Registered MCP & CLI Tool Surface (334 Local Tools)
 
-- **Executable Local Tools:** **333** (305 `node-pure` in-memory + 28 local `node-file` handlers across 28 stations)
-- **Full Registry Coverage:** 395 catalog entries (17 browser-only UI/Canvas/WebAudio + 45 browser-only file tools fall back cleanly with direct links)
+- **Executable Local Tools:** **334** (306 `node-pure` in-memory + 28 local `node-file` handlers across 28 stations)
+- **Full Registry Coverage:** 396 catalog entries (17 browser-only UI/Canvas/WebAudio + 45 browser-only file tools fall back cleanly with direct links)
 - **Default Context-Safe MCP Surface:** **3** Universal Meta-Tools + **25** Top Developer Tools = **28** compact schemas (plus optional `--stations=` expansion for Pro/Team)
 
 ### Universal Discovery & Direct Tools (28)
@@ -229,7 +239,7 @@ Add to `.vscode/mcp.json`:
 | Frontend & CSS | 2 | 0 | 2 | 2 | 0 | `css-grid-generator`, `glassmorphism-generator` |
 | Git & Version Control | 7 | 0 | 7 | 7 | 0 | `changelog-generator`, `conflict-parse`, `conventional-commit-builder`, `conventional-commit-validator` |
 | Image | 6 | 0 | 6 | 2 | 4 | `image-dimension-inspector`, `image-inspect`, `image-metadata-viewer`, `svg-formatter` |
-| JSON & Data | 47 | 3 | 44 | 47 | 0 | `csv-cleaner`, `csv-column-analyzer`, `csv-column-reorderer`, `csv-data-deduplicator` |
+| JSON & Data | 48 | 3 | 45 | 48 | 0 | `csv-cleaner`, `csv-column-analyzer`, `csv-column-reorderer`, `csv-data-deduplicator` |
 | Markdown | 18 | 1 | 17 | 18 | 0 | `csv-to-markdown-table`, `html-to-markdown`, `markdown-blockquote-generator`, `markdown-code-block-generator` |
 | Network & DevOps | 8 | 0 | 8 | 8 | 0 | `cert-inspector`, `cidr-calculator`, `docker-run-to-compose`, `dockerfile-generator` |
 | PDF | 8 | 0 | 8 | 0 | 8 | `pdf-compressor`, `pdf-inspect`, `pdf-merge`, `pdf-page-deleter` |
@@ -245,7 +255,7 @@ Add to `.vscode/mcp.json`:
 | WebPKI & Advanced Cryptography | 5 | 0 | 5 | 5 | 0 | `aes-crypto`, `csp-builder`, `csr-inspector`, `jwt-signer-verifier` |
 
 <details>
-<summary>Complete Auto-Generated Catalog (333 MCP &amp; CLI Tools)</summary>
+<summary>Complete Auto-Generated Catalog (334 MCP &amp; CLI Tools)</summary>
 
 | Slug | MCP Name | Station | Tier | Runtime | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -394,6 +404,7 @@ Add to `.vscode/mcp.json`:
 | `csv-to-tsv` | `codestation_csv_to_tsv` | JSON & Data | Pro | `node-pure` | Convert comma-separated records into tab-separated values. |
 | `csv-transposer` | `codestation_csv_transposer` | JSON & Data | Pro | `node-pure` | Swap CSV rows and columns, including the header row. |
 | `csv-validator` | `codestation_csv_validator` | JSON & Data | Pro | `node-pure` | Check CSV quoting and consistent row widths. |
+| `data-redactor` | `codestation_data_redactor` | JSON & Data | Pro | `node-pure` | Select JSON/CSV fields to remove, mask or replace consistently, review transformed data locally, and export a reproduction pack without original files or private replacement maps. |
 | `json-array-to-object` | `codestation_json_array_to_object` | JSON & Data | Pro | `node-pure` | Index JSON records by a chosen unique property. |
 | `json-diff` | `codestation_json_diff` | JSON & Data | Pro | `node-pure` | Compare two JSON documents by structure and changed values. |
 | `json-escape` | `codestation_json_escape` | JSON & Data | Pro | `node-pure` | Encode text as a quoted JSON string literal. |
@@ -603,6 +614,6 @@ Ways to activate:
 
 ## Licensing
 
-`codestation-mcp` (`mcp/` and `packages/codestation-mcp/`) and Code Station's **384 client-side browser utilities** are open source under the **[MIT License](LICENSE)** (see the root [`LICENSE`](https://github.com/tejreddym/codestation/blob/main/LICENSE)).
+`codestation-mcp` (`mcp/` and `packages/codestation-mcp/`) and Code Station's **385 client-side browser utilities** are open source under the **[MIT License](LICENSE)** (see the root [`LICENSE`](https://github.com/tejreddym/codestation/blob/main/LICENSE)).
 
 - Official managed Pro/Team license keys for hosted verification and support are available at [codestation.in/pro](https://codestation.in/pro); the hosted billing and license-issuance backend endpoints (`app/api/`) are governed separately by [`COMMERCIAL_LICENSE.md`](https://github.com/tejreddym/codestation/blob/main/COMMERCIAL_LICENSE.md).

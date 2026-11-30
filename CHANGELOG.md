@@ -1,5 +1,55 @@
 # Changelog
 
+## Source Delivery — 2026-11-30
+
+- This delivery bundles the completed workspace superpowers, connected file/batch workflows, HAR comparison, portable collections, reviewed JSON/CSV redaction, declarative checks and hero-background changes since `4e50f59`.
+- The user authorized committing and pushing this validated source to `origin/main`. Earlier entries describe each batch before this source delivery. No npm package publication was requested; the workflow CLI requires the updated source build until a separate package release.
+- Recorded validation: 7,096 unit/component tests passed (20 existing skips), 28 subsequent focused tests passed, 86 Chromium browser tests passed and 24 axe/layout scans passed. Web/MCP builds, TypeScript, strict lint, generated catalog drift and whitespace checks passed. See [workspace contracts and limits](docs/WORKSPACE_SUPERPOWERS.md).
+
+## Workspace Superpowers — 2026-11-30
+
+- `/workbench` supports two or three independent tool panes, supported text/file output transfers, responsive pane switching and preserved converter source sessions. Canonical tool identities and independent browser WebMCP registries remain intact (**385 tools / 30 stations**).
+- Named IndexedDB workspaces save **layouts by default**, with explicitly selected text snapshots as authorized by the user. Load/import never autorun restored inputs. Export/import uses `.codestation.json`; files, outputs and private replacement maps are excluded. Save without inputs removes an older snapshot for the selected workspace; deletion removes both saved stores.
+- Universal smart paste offers compatible destinations outside native editors, including possible cURL/SVG patterns. Native input/search paste is preserved. No clipboard polling, source URLs, uploads or automatic execution. Stack traces currently open Text Counter, not a dedicated stack parser.
+- Workflow export downloads input-free instructions and a fixed CLI command. The local source build supports `codestation-mcp workflow` for validated v1–v3 Node-pure text recipes/checks, preserving license gates and exact result bytes. Binary/DOM/media pipelines and a workflow MCP execution tool remain unsupported. Existing metadata-only `#recipe=` sharing is retained. Published package availability is separate.
+- Full regression: **7,096 passed / 20 existing skips**. A subsequent **28-test focused run**, including the new file-alias regression, passed; these overlap and are not added to the full-run count. **11 new Chromium browser tests passed** for phone/tablet/desktop handoffs, saved input boundaries, import, real image output bytes, pane navigation, simulated WebMCP registrations and message rejection.
+- Existing browser regression: **75 Chromium tests passed**, including all **437 routes** at 310/768/1440px and both-theme header checks. Together with the 11 new flows, **86 browser tests passed** on the final build.
+- **24 final light/dark axe/layout checks passed**, covering 2/3 panes, open workspace controls, smart-paste dialogs and CLI export controls. Zero WCAG A/AA violations or horizontal overflow. A 310px saved-control overflow and missing iframe form permission found during testing were fixed. A synthetic pane-paste test was corrected to scroll the target frame into view; no forced clicks or weakened assertions were used.
+- Final web build: **834 generated pages / 248 offline assets**. MCP bundle, bundled CLI success/failure smoke checks, TypeScript, strict lint, generated catalog drift and whitespace checks passed. UI audit: **0 errors / 29 existing advisories**. Existing CSS/autoprefixer warnings remain. Chromium automation only; Firefox/WebKit, physical devices, OS-level paste and a native experimental WebMCP host were not tested.
+- Preview: `http://localhost:3101/workbench`. No push, deployment or package publication. See [contracts and limits](docs/WORKSPACE_SUPERPOWERS.md). Next proposed section-2 step: extend reviewed redaction to logs and `.env`, retaining explicit preview/review and local processing.
+
+## Hero Background Illustration — 2026-11-30
+
+- Removed the standalone homepage illustration/caption block and placed the existing SVG behind the hero, at 8% opacity on larger screens and 6% on phones. The clipped decorative layer does not intercept controls or reserve layout space; search behavior, branding and theme tokens are preserved.
+- Verification: 17 existing discovery/metadata tests, TypeScript and production build passed. Four native-search browser tests passed. Six light/dark hero checks at 390/768/1440px found no overflow or WCAG A/AA violations; screenshots were inspected. Local preview: `http://localhost:3101/`. No deployment or push.
+
+## Declarative Workflow Checks — 2026-11-30
+
+- Added explicit input-preserving checks in `/workflows`: required JSON Pointer fields (root/each array item), a bounded JSON Schema subset, exact composite CSV keys, inclusive CSV data-row ranges and nonempty text. Passing checks forward the exact string; failing checks stop that file with structured locations and clear errors.
+- Version 3 recipes retain checks through save/import/export, share links, collections and reviewed reproduction packs. Existing v1/v2 string-only recipes remain supported. Same-page recipe hash changes replace instructions and invalidate previous execution/checkpoints. Inputs/results stay in memory; no new dependency, environment variable, upload endpoint or canonical tool/station was added (**385 tools / 30 stations**).
+- Explicit check controls support editing/reordering, valid-prefix recovery and independent batch retry. Corrected mobile Copy Output squeezing, long-field error wrapping and failed-step text contrast. Oversized UTF-8 collection saves/exports now fail explicitly and keep existing collections instead of producing an empty setup.
+- Full regression passed **7,083 tests / 20 existing skips**. Final focused engine/worker/editor/recovery/redactor/catalog checks passed 45 tests, isolated command-palette checks passed 15, and the subsequent capacity fix passed 36 focused tests including its new boundary regression. These overlap and are not added to the full-run total. Earlier contended timing failures passed on recheck; no test thresholds were loosened.
+- **51 Chromium browser tests passed on the final build**, including all 12 new check/capacity flows at phone/tablet/desktop widths. **12 light/dark axe/layout checks** found zero WCAG A/AA violations and zero page overflow. Firefox/WebKit, physical devices and native experimental WebMCP-host execution were not run. See [Workflow Checks](docs/WORKFLOW_CHECKS.md). Production build: **834 generated pages / 254 offline assets**. MCP bundle, TypeScript, strict lint and generated catalog drift passed. UI audit: 0 errors / 29 existing advisories; existing CSS/autoprefixer warnings remain.
+- Preview: `http://localhost:3101/workflows`. This batch remains local and unpushed; no publication or deployment. Next proposed work: **supported browser/terminal/CI recipe parity**. See [contracts and limits](docs/WORKFLOW_CHECKS.md).
+
+## Reviewed Redaction and Reproduction Packs — 2026-11-30
+
+- Added `/tools/data-redactor`: explicit JSON/CSV scalar-field inspection, remove/mask/replace rules, shared session aliases across documents, output preview and a required review gate.
+- Reviewed ZIPs contain generic transformed files, applied-rule reports, instructions, optional validated workflow definitions and reviewed issue notes. Original files/names and private alias maps are excluded; unselected values and public field/group names still require review. No input persistence, upload endpoint, dependency or environment changes.
+- Catalog: **385 tools / 30 stations**, JSON & Data: **48**. Native search, related stations, docs/site directory, browser WebMCP and stateless Node MCP/CLI use canonical `data-redactor` identity.
+- Verification: full unit regression **7,052 passed / 20 skipped**; final focused engine/component/metadata/catalog checks **16 passed**. **55 existing Chromium tests and all 8 redactor tests passed** after correcting test selectors. All **437 routes** fit at 310/768/1440px; 8 scoped light/dark axe/layout checks had zero WCAG A/AA violations or page overflow. Firefox/WebKit, physical devices and a native experimental WebMCP host were not run.
+- Production build (**834 generated pages / 252 offline assets**), MCP bundle, TypeScript, strict lint and generated catalog drift checks passed. UI audit: 0 errors / 29 existing advisories. Existing CSS/autoprefixer warnings remain. Preview: `http://localhost:3101/tools/data-redactor`.
+- [Contracts and limits](docs/REVIEWED_REDACTION.md). This work remains local and unpushed; no deployment or package publication. Next proposed work: **declarative workflow checks**, followed by supported browser/CLI/CI recipe parity.
+
+## Connected Files and Batch Workflows — 2026-11-30
+
+- Implemented processed image/XLSX/retained PDF output handoffs, batch file recipes with independent retry and ZIP downloads, two-capture HAR comparison, and portable ordered collections containing workflow definitions.
+- Kept all working data in client memory. Collection persistence/export includes only setup metadata and validated workflow steps. Catalog remains 384 tools / 30 stations; no dependency or environment changes.
+- Verification: full regression **7,035 passed / 20 skipped**; two additional batch lifecycle tests and 16 final focused checks passed. **55 combined Chromium browser tests passed**, followed by all 12 new-feature tests on the final build. All 436 routes fit at 310/768/1440px. Final scoped axe/layout checks: **16 checks, zero WCAG A/AA violations, zero page overflow**.
+- Production build (832 generated pages / 247 offline assets), MCP bundle build, TypeScript, strict lint, generated catalog drift and `git diff --check` passed. UI audit: 0 errors / 29 advisories; existing CSS/autoprefixer warnings remain. Firefox/WebKit and physical devices were not run.
+- See [contracts and limits](docs/CONNECTED_WORKFLOWS.md). This batch remains local; no commit, push, package publication or deployment has been performed for it.
+
+
 ## Discovery and Tool Workflow Batch — 2026-11-30
 
 - Added search examples/intent aliases, shared text-result actions with compatible output handoffs, and project collections containing names/tool IDs only.

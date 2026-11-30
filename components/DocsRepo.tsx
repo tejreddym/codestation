@@ -376,7 +376,7 @@ export function DocsRepo() {
             <p>
               Authoritative developer reference manual for the Code Station
               Local Model Context Protocol (MCP) server, pipeable terminal
-              CLI ({mcpCatalog.counts.executableTotal} local tools), 384 client-side
+              CLI ({mcpCatalog.counts.executableTotal} local tools), 385 client-side
               web tools, AI coding agent workflows, and Freemium licensing.
             </p>
           </div>
@@ -476,7 +476,7 @@ export function DocsRepo() {
               <li>
                 <Link href="/tools" className={styles.sidebarLink}>
                   <span>Web Tools Directory</span>
-                  <span className={styles.sidebarCount}>384</span>
+                  <span className={styles.sidebarCount}>385</span>
                 </Link>
               </li>
               <li>
@@ -1573,8 +1573,7 @@ Always prioritize calling these local, deterministic tools instead of calculatin
                 <div className={styles.cardItem}>
                   <h4>1. JSON &amp; Data Station</h4>
                   <p>
-                    Formatting, validation, JSON-to-YAML, JSON-to-CSV, and
-                    schema validation.
+                    Formatting, schema validation, JSON/CSV conversion, and reviewed field redaction with local reproduction packs.
                   </p>
                   <Link
                     href="/stations/json-data"
@@ -1607,7 +1606,7 @@ Always prioritize calling these local, deterministic tools instead of calculatin
                 <div className={styles.cardItem}>
                   <h4>3. API &amp; Webhooks Station</h4>
                   <p>
-                    HTTP and GraphQL request tools, cURL conversion, and the local HAR Network Analyzer with request waterfall and sanitized summaries.
+                    HTTP and GraphQL request tools, cURL conversion, and the local HAR Network Analyzer with request waterfall, before/after capture comparison, and sanitized summaries.
                   </p>
                   <Link
                     href="/stations/api"

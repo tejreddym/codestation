@@ -65,15 +65,15 @@ export const paletteActions: readonly PaletteAction[] = [
   {
     id: "workbench",
     label: "Workbench",
-    description: "Collect favorites, recents, and queued input.",
-    keywords: ["workbench", "favorites", "clipboard", "recent"],
+    description: "Open split tool panes, send outputs and save local workspace layouts or optional text snapshots.",
+    keywords: ["workbench", "favorites", "clipboard", "recent", "collections", "project", "import", "export", "split pane", "side by side", "multi tool", "workspace", "scratchpad", "snapshot"],
     href: "/workbench",
   },
   {
     id: "workflows",
     label: "Workflows",
-    description: "Chain tools into a repeatable local workflow.",
-    keywords: ["workflows", "pipeline", "chain", "automation"],
+    description: "Chain tools with JSON/schema and CSV checks; batch, retry and export local file results.",
+    keywords: ["workflows", "pipeline", "chain", "automation", "batch", "files", "recipe", "retry", "checks", "schema", "required fields", "csv uniqueness", "row count", "validation", "cli export", "terminal", "ci"],
     href: "/workflows",
   },
   {

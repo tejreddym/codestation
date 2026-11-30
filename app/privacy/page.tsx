@@ -26,8 +26,20 @@ export default function PrivacyPage() {
       <h2>Browser-local processing</h2>
       <p>
         {operatorMetadata.hosting.applicationRetention} Tool inputs and results
-        stay in your browser tab. This does not restrict what an external
+        stay in your browser tab unless you explicitly save a local workspace
+        input snapshot or export data. This does not restrict what an external
         hosting provider, browser, network, or third-party destination may log.
+      </p>
+      <h2>Named local workspaces</h2>
+      <p>
+        Workbench layouts are saved only when you choose Save, in this browser’s
+        IndexedDB database <code>code-station-workspaces</code>. Layouts exclude
+        tool input by default. Selecting “Include current text inputs” stores
+        supported text controls separately in that local database; these may
+        include sensitive data. Outputs, files and private replacement maps are
+        excluded. Loading and deleting a workspace are explicit actions. Workspace
+        exports can include text inputs only when you choose that option; review
+        exported files before sharing. Clearing site data removes these local saves.
       </p>
       <h2>Hosting &amp; data retention disclosures</h2>
       <ul>

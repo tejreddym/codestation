@@ -52,3 +52,8 @@ workflow acceptance remains separate from these Chromium viewport checks.
 
 
 2026-11-30 feature follow-up: adding HAR brings the catalog to 384 tools / 30 stations. The registry-driven browser run covered all 436 routes at 310, 768 and 1440px with no page overflow. New feature flows also passed these widths, and the final new-panel light/dark accessibility scans passed. See [the feature batch](FEATURE_BATCH_2026_11_30.md) for exact checks and limits.
+
+
+## Hero background — 2026-11-30
+
+The homepage assembly SVG now sits in an absolute, clipped, pointer-inert hero background instead of a standalone illustration block. Opacity is 8% above 600px and 6% on phones. The decorative layer is hidden from assistive technology and does not clip search results or focus rings. Six light/dark Chromium checks at 390/768/1440px found no page overflow or scoped hero WCAG A/AA violations; native search and existing input handoffs remain unchanged. No assets, dependencies or tool metadata were added.

@@ -5,14 +5,14 @@ import { metadataForPage } from '@/config/site';
 export const metadata = metadataForPage(
   '/workflows',
   'Universal Recipe Pipeline Studio',
-  'Chain compatible Code Station tools across JSON, Text, Encoding, and Markdown with step reordering, live intermediate previews, and local recipe management.'
+  'Chain tools with input-preserving JSON/schema and CSV checks. Run saved recipes across local files with per-file errors, retry and ZIP downloads.'
 );
 
 export default function Page() {
   return (
     <FeaturePage
       title="Universal Recipe Pipeline Studio"
-      intro="Chain compatible Code Station tools sequentially across data, text, encoding, and markdown with drag-to-reorder steps and live intermediate previews."
+      intro="Chain compatible Code Station tools sequentially across data, text, encoding, and markdown with step reordering and intermediate previews. Add JSON field/schema, CSV key/row-count or nonempty checks that preserve passing data and stop failing files. Run the same recipe across local files with independent errors, retry and ZIP download."
     >
       <WorkflowBuilder />
     </FeaturePage>

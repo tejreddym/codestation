@@ -1,0 +1,2 @@
+.page.page { max-width: 1500px; padding-top: var(--space-6); }
+.page.page h1 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: var(--space-3); }

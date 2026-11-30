@@ -1,4 +1,5 @@
 "use client";
+import FileResultActions from "./FileResultActions";
 import { useFileHandoff } from "./WorkbenchProvider";
 
 import { useState, useRef, useEffect } from "react";
@@ -649,6 +650,7 @@ export default function PdfStation({ toolId }: { toolId: PdfToolId }) {
         {error && <Callout kind="error">{error}</Callout>}
         {successNotice && <Callout kind="success">{successNotice}</Callout>}
 
+        {processedBytes && <FileResultActions blob={new Blob([new Uint8Array(processedBytes)], { type: "application/pdf" })} filename={`${toolId}-output.pdf`} sourceSlug={toolId} />}
         {previewUrl && (
           <>
             <PreviewFrame title="In-Memory PDF Preview" src={`${previewUrl}#toolbar=0`} height={540} />
